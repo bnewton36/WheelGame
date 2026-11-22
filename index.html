@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#243b87">
+  <meta name="description" content="Forge an original character across 12 anime and fantasy universes. Spin your origin, awaken your powers, and discover your destiny.">
+  <title>FATEBOUND · The Multiverse Forge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23243b87' stroke-width='2.5'/%3E%3Cpath d='M16 3v13l11 7M16 16 5 23' fill='none' stroke='%23243b87' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/public/game.css">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the forge</a>
+  <header class="topbar">
+    <a class="brand" href="#forge" aria-label="FATEBOUND home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 3v13l11 7M16 16 5 23" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>FATEBOUND</span></a>
+    <nav aria-label="Main navigation"><button data-tab="forge" class="nav active">Forge</button><button data-tab="collection" class="nav">Collection <span id="collection-count">0</span></button><button data-tab="codex" class="nav">Universe codex</button><button data-tab="paths" class="nav">Ascension paths</button></nav>
+    <button id="rules-button" class="quiet top-help">Rules</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="loading" class="loading">Opening the multiverse…</div>
+    <section id="forge" class="view" hidden></section>
+    <section id="collection" class="view" hidden></section>
+    <section id="codex" class="view" hidden></section>
+    <section id="paths" class="view" hidden></section>
+  </main>
+  <footer><span>FATEBOUND is an unofficial fan project.</span><button id="footer-rules" class="quiet">Rules & ratings</button><span>Franchise names belong to their respective owners. No official affiliation.</span></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="forge-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="rules-dialog"><button class="close" aria-label="Close rules">×</button><h2>Rules & ratings</h2><p>Every spin draws from the eligible weighted pool. Your origin, ancestry, training, and earned abilities decide what appears next.</p><div class="rule-grid"><article><h3>Raw power</h3><p>60% power + 40% durability. A 0–100 output score.</p></article><article><h3>Combat effectiveness</h3><p>25% power, 20% speed, 15% durability, 15% control, 20% skill, 5% will. This determines your D–SS grade.</p></article><article><h3>Potential</h3><p>Inherited and trained growth capacity, independent of your current combat score.</p></article><article><h3>Statistical rarity</h3><p>The probability of this exact ordered roll path, conditioned on your selected origin. It is not the probability of all equivalent builds or a power score.</p></article></div><p>Only the strongest unlocked form in each family contributes. Up to three families can contribute at 45% of their listed bonuses. Extra energy systems cost 5 control each. Stats cap at 100.</p><p>Transformation costs describe encounter limitations; this character generator does not simulate battles. Cross-universe comparisons and all unlock gates are FATEBOUND rules, not canonical power rankings.</p><p>Clans are ancestries, not separate biological species. GT transformations use an alternate continuity. Rare crossovers are original fan-project concepts.</p><a href="/docs/CONDITIONAL_MAP.md" target="_blank" rel="noopener">Read the complete prerequisite map</a></dialog>
+  <noscript>This game needs JavaScript to roll characters and save your collection.</noscript>
+</body>
+</html>

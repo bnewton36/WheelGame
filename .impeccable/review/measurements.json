@@ -1,0 +1,31 @@
+{
+  "wheel": {
+    "x": 280,
+    "y": 324.59375,
+    "width": 500,
+    "height": 500
+  },
+  "spin": {
+    "x": 354.953125,
+    "y": 834.59375,
+    "width": 210,
+    "height": 48
+  },
+  "outcomes": {
+    "height": 432,
+    "scrollHeight": 432
+  },
+  "width": 1440,
+  "completionAction": {
+    "x": 1207.65625,
+    "y": 103.296875,
+    "width": 152.34375,
+    "height": 48
+  },
+  "toast": {
+    "x": 1056.984375,
+    "y": 822,
+    "width": 359.015625,
+    "height": 54
+  }
+}

@@ -1,0 +1,7370 @@
+{
+  "schemaVersion": 1,
+  "universes": [
+    {
+      "id": "db",
+      "name": "Dragon Ball",
+      "system": "Ki",
+      "color": "#efad54",
+      "description": "Cosmic martial arts",
+      "weight": 10
+    },
+    {
+      "id": "bleach",
+      "name": "Bleach",
+      "system": "Reiryoku",
+      "color": "#aa9aff",
+      "description": "Souls, spirit blades & resurrections",
+      "weight": 10
+    },
+    {
+      "id": "naruto",
+      "name": "Naruto",
+      "system": "Chakra",
+      "color": "#f49065",
+      "description": "Bloodlines, shinobi arts & sages",
+      "weight": 10
+    },
+    {
+      "id": "op",
+      "name": "One Piece",
+      "system": "Haki",
+      "color": "#60bfee",
+      "description": "Inherited will & the grand seas",
+      "weight": 10
+    },
+    {
+      "id": "hxh",
+      "name": "Hunter × Hunter",
+      "system": "Nen",
+      "color": "#84d7a2",
+      "description": "Aura, vows & personal expression",
+      "weight": 10
+    },
+    {
+      "id": "jjk",
+      "name": "Jujutsu Kaisen",
+      "system": "Cursed energy",
+      "color": "#ca95dd",
+      "description": "Innate techniques & binding vows",
+      "weight": 10
+    },
+    {
+      "id": "bc",
+      "name": "Black Clover",
+      "system": "Mana",
+      "color": "#a4c76b",
+      "description": "Grimoires, spirits & devils",
+      "weight": 10
+    },
+    {
+      "id": "ds",
+      "name": "Demon Slayer",
+      "system": "Breathing",
+      "color": "#e88894",
+      "description": "Sword forms & blood demon arts",
+      "weight": 10
+    },
+    {
+      "id": "ft",
+      "name": "Fairy Tail",
+      "system": "Magic",
+      "color": "#f5ca7e",
+      "description": "Guild magic & dragon legacies",
+      "weight": 10
+    },
+    {
+      "id": "fma",
+      "name": "Fullmetal Alchemist",
+      "system": "Alchemy",
+      "color": "#9eb3cd",
+      "description": "Equivalent exchange & transmutation",
+      "weight": 10
+    },
+    {
+      "id": "fantasy",
+      "name": "Mythic Realms",
+      "system": "Aether",
+      "color": "#7ed1c8",
+      "description": "Original fantasy lineages",
+      "weight": 10
+    },
+    {
+      "id": "rift",
+      "name": "Riftborn",
+      "system": "Convergence",
+      "color": "#e1bdf6",
+      "description": "Original crossover hybrids",
+      "weight": 2
+    }
+  ],
+  "races": [
+    {
+      "id": "db-earthling",
+      "name": "Earthling",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "human",
+        "ki"
+      ],
+      "weight": 30,
+      "appearance": "human martial artist",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-saiyan",
+      "name": "Saiyan",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "saiyan",
+        "ki",
+        "tail"
+      ],
+      "weight": 12,
+      "appearance": "wild hair and a brown simian tail",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-saiyan-earthling",
+      "name": "Saiyan–Earthling",
+      "universe": "db",
+      "kind": "hybrid",
+      "tags": [
+        "saiyan",
+        "human",
+        "ki"
+      ],
+      "weight": 8,
+      "appearance": "human face with a fierce Saiyan silhouette",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 85
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-namekian-warrior",
+      "name": "Namekian Warrior",
+      "universe": "db",
+      "kind": "ancestry",
+      "tags": [
+        "namekian",
+        "ki"
+      ],
+      "weight": 10,
+      "appearance": "green skin, antennae and pointed ears",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-namekian-dragon-clan",
+      "name": "Namekian Dragon Clan",
+      "universe": "db",
+      "kind": "clan",
+      "tags": [
+        "namekian",
+        "dragon-clan",
+        "ki"
+      ],
+      "weight": 6,
+      "appearance": "green skin and ceremonial layered robes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-frost-demon",
+      "name": "Frost Demon",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "frost",
+        "ki"
+      ],
+      "weight": 4,
+      "appearance": "smooth bio-armor, a long tail and gemstone plates",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-majin",
+      "name": "Majin",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "majin",
+        "ki"
+      ],
+      "weight": 4,
+      "appearance": "rose-colored skin and a head tendril",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-bio-android",
+      "name": "Bio-Android",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "bio-android",
+        "ki"
+      ],
+      "weight": 3,
+      "appearance": "insectoid bio-armor and luminous seams",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-android",
+      "name": "Android",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "android",
+        "ki"
+      ],
+      "weight": 9,
+      "appearance": "a subtle mechanical frame and human features",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-shinjin",
+      "name": "Shinjin",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "shinjin",
+        "ki",
+        "god-ki"
+      ],
+      "weight": 2,
+      "appearance": "pointed ears, pale skin and swept hair",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-yardratian",
+      "name": "Yardratian",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "yardratian",
+        "ki"
+      ],
+      "weight": 7,
+      "appearance": "a compact alien frame and layered travel clothes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-tuffle",
+      "name": "Tuffle",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "tuffle",
+        "ki"
+      ],
+      "weight": 7,
+      "appearance": "a small humanoid engineer with advanced tools",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-cerealian",
+      "name": "Cerealian",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "cerealian",
+        "ki"
+      ],
+      "weight": 5,
+      "appearance": "green hair and contrasting eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-heeter-clan",
+      "name": "Heeter Clan",
+      "universe": "db",
+      "kind": "clan",
+      "tags": [
+        "heeter",
+        "ki"
+      ],
+      "weight": 4,
+      "appearance": "blue skin and long textured hair",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-kanassan",
+      "name": "Kanassan",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "kanassan",
+        "ki"
+      ],
+      "weight": 5,
+      "appearance": "an aquatic face and scaled skin",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-metalman",
+      "name": "Metalman",
+      "universe": "db",
+      "kind": "species",
+      "tags": [
+        "metalman",
+        "ki"
+      ],
+      "weight": 5,
+      "appearance": "a riveted metal body and furnace glow",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-angel-lineage",
+      "name": "Angel Lineage",
+      "universe": "db",
+      "kind": "ancestry",
+      "tags": [
+        "angel",
+        "ki",
+        "god-ki"
+      ],
+      "weight": 1,
+      "appearance": "pale blue skin, white hair and a floating ring",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "db-legendary-saiyan-lineage",
+      "name": "Legendary Saiyan Lineage",
+      "universe": "db",
+      "kind": "ancestry",
+      "tags": [
+        "saiyan",
+        "legendary",
+        "ki",
+        "tail"
+      ],
+      "weight": 1,
+      "appearance": "a towering build and green aura sparks",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-human-medium",
+      "name": "Human Medium",
+      "universe": "bleach",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "reiryoku"
+      ],
+      "weight": 22,
+      "appearance": "a human with visible spirit particles",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-shinigami",
+      "name": "Shinigami",
+      "universe": "bleach",
+      "kind": "species",
+      "tags": [
+        "shinigami",
+        "reiryoku"
+      ],
+      "weight": 16,
+      "appearance": "layered black spirit robes and a sealed sword",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-hollow",
+      "name": "Hollow",
+      "universe": "bleach",
+      "kind": "species",
+      "tags": [
+        "hollow",
+        "reiryoku"
+      ],
+      "weight": 12,
+      "appearance": "a bone mask and a hollow chest opening",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-arrancar",
+      "name": "Arrancar",
+      "universe": "bleach",
+      "kind": "species",
+      "tags": [
+        "arrancar",
+        "reiryoku"
+      ],
+      "weight": 8,
+      "appearance": "a partial bone mask and a sheathed spirit blade",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-quincy",
+      "name": "Quincy",
+      "universe": "bleach",
+      "kind": "ancestry",
+      "tags": [
+        "quincy",
+        "reiryoku"
+      ],
+      "weight": 10,
+      "appearance": "white tailored clothing and a spirit bow",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-fullbringer",
+      "name": "Fullbringer",
+      "universe": "bleach",
+      "kind": "ancestry",
+      "tags": [
+        "fullbringer",
+        "reiryoku"
+      ],
+      "weight": 8,
+      "appearance": "a cherished object radiating spectral energy",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-visored",
+      "name": "Visored",
+      "universe": "bleach",
+      "kind": "hybrid",
+      "tags": [
+        "shinigami",
+        "hollow",
+        "visored",
+        "reiryoku"
+      ],
+      "weight": 3,
+      "appearance": "black spirit robes and a broken white mask",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-kuchiki-clan",
+      "name": "Kuchiki Clan",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "shinigami",
+        "kuchiki",
+        "reiryoku"
+      ],
+      "weight": 6,
+      "appearance": "a noble scarf and refined black robes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-shihoin-clan",
+      "name": "Shihoin Clan",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "shinigami",
+        "shihoin",
+        "reiryoku"
+      ],
+      "weight": 6,
+      "appearance": "sleek movement-ready spirit clothing",
+      "base": {
+        "power": 35,
+        "speed": 51,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-shiba-clan",
+      "name": "Shiba Clan",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "shinigami",
+        "shiba",
+        "reiryoku"
+      ],
+      "weight": 6,
+      "appearance": "rugged spirit robes and firework charms",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-tsunayashiro-clan",
+      "name": "Tsunayashiro Clan",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "shinigami",
+        "tsunayashiro",
+        "reiryoku"
+      ],
+      "weight": 3,
+      "appearance": "ornate noble spirit attire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-ishida-lineage",
+      "name": "Ishida Lineage",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "quincy",
+        "ishida",
+        "reiryoku"
+      ],
+      "weight": 5,
+      "appearance": "precise white attire and a luminous bow",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-kurosaki-mixed-lineage",
+      "name": "Kurosaki Mixed Lineage",
+      "universe": "bleach",
+      "kind": "hybrid",
+      "tags": [
+        "shinigami",
+        "quincy",
+        "hollow",
+        "human",
+        "stabilized",
+        "reiryoku"
+      ],
+      "weight": 1,
+      "appearance": "mixed spirit robes, a bone accent and blue light",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 39,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-modified-soul",
+      "name": "Modified Soul",
+      "universe": "bleach",
+      "kind": "species",
+      "tags": [
+        "modified-soul",
+        "reiryoku"
+      ],
+      "weight": 9,
+      "appearance": "an artificial soul housed in a humanlike vessel",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bleach-wolf-clan",
+      "name": "Wolf Clan",
+      "universe": "bleach",
+      "kind": "clan",
+      "tags": [
+        "wolf",
+        "reiryoku"
+      ],
+      "weight": 4,
+      "appearance": "a wolf head, fur and spirit armor",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-shinobi-human",
+      "name": "Shinobi Human",
+      "universe": "naruto",
+      "kind": "species",
+      "tags": [
+        "human",
+        "chakra"
+      ],
+      "weight": 25,
+      "appearance": "a practical shinobi outfit with an original insignia",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-uchiha-clan",
+      "name": "Uchiha Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "uchiha",
+        "chakra"
+      ],
+      "weight": 8,
+      "appearance": "dark hair and intense eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-hyuga-clan",
+      "name": "Hyuga Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "hyuga",
+        "chakra"
+      ],
+      "weight": 8,
+      "appearance": "pale eyes and flowing shinobi clothing",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-uzumaki-clan",
+      "name": "Uzumaki Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "uzumaki",
+        "chakra"
+      ],
+      "weight": 8,
+      "appearance": "red hair and spiral-patterned accessories",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-senju-clan",
+      "name": "Senju Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "senju",
+        "chakra"
+      ],
+      "weight": 7,
+      "appearance": "sturdy armor and a grounded martial stance",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-nara-clan",
+      "name": "Nara Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "nara",
+        "chakra"
+      ],
+      "weight": 10,
+      "appearance": "dark tied hair and shadow motifs",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-akimichi-clan",
+      "name": "Akimichi Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "akimichi",
+        "chakra"
+      ],
+      "weight": 10,
+      "appearance": "a broad build and patterned protective gear",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-yamanaka-clan",
+      "name": "Yamanaka Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "yamanaka",
+        "chakra"
+      ],
+      "weight": 10,
+      "appearance": "light hair and a poised expression",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-aburame-clan",
+      "name": "Aburame Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "aburame",
+        "chakra"
+      ],
+      "weight": 8,
+      "appearance": "high-collared attire and tiny beetles",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-inuzuka-clan",
+      "name": "Inuzuka Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "inuzuka",
+        "chakra"
+      ],
+      "weight": 10,
+      "appearance": "fanglike face markings and a canine companion",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-kaguya-clan",
+      "name": "Kaguya Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kaguya",
+        "chakra"
+      ],
+      "weight": 3,
+      "appearance": "pale skin and sculpted bone ornaments",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-hozuki-clan",
+      "name": "Hozuki Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "hozuki",
+        "chakra"
+      ],
+      "weight": 7,
+      "appearance": "waterlike translucent accents",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-yuki-clan",
+      "name": "Yuki Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "yuki",
+        "chakra"
+      ],
+      "weight": 5,
+      "appearance": "cool-toned hair and ice crystals",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-otsutsuki",
+      "name": "Otsutsuki",
+      "universe": "naruto",
+      "kind": "species",
+      "tags": [
+        "otsutsuki",
+        "chakra"
+      ],
+      "weight": 1,
+      "appearance": "pale skin, horns and ceremonial white clothing",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-jugo-lineage",
+      "name": "Jugo Lineage",
+      "universe": "naruto",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "jugo",
+        "chakra"
+      ],
+      "weight": 4,
+      "appearance": "asymmetric natural-energy markings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-kurama-clan",
+      "name": "Kurama Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kurama-clan",
+        "chakra"
+      ],
+      "weight": 4,
+      "appearance": "a dreamlike painterly aura",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-sarutobi-clan",
+      "name": "Sarutobi Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "sarutobi",
+        "chakra"
+      ],
+      "weight": 9,
+      "appearance": "practical armor and a staff",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "naruto-hatake-clan",
+      "name": "Hatake Clan",
+      "universe": "naruto",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "hatake",
+        "chakra"
+      ],
+      "weight": 6,
+      "appearance": "silver hair and a travel-worn shinobi cloak",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-sea-human",
+      "name": "Sea Human",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "human",
+        "haki"
+      ],
+      "weight": 30,
+      "appearance": "weathered seafarer clothing",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-fish-man",
+      "name": "Fish-Man",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "fishman",
+        "haki"
+      ],
+      "weight": 12,
+      "appearance": "fins, gills and aquatic skin",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-merfolk",
+      "name": "Merfolk",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "merfolk",
+        "haki"
+      ],
+      "weight": 9,
+      "appearance": "a flowing aquatic tail and ocean ornaments",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-giant",
+      "name": "Giant",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "giant",
+        "haki"
+      ],
+      "weight": 7,
+      "appearance": "a colossal stature and island-forged armor",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-ancient-giant",
+      "name": "Ancient Giant",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "giant",
+        "ancient-giant",
+        "haki"
+      ],
+      "weight": 1,
+      "appearance": "an enormous horned silhouette",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-mink",
+      "name": "Mink",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "mink",
+        "haki"
+      ],
+      "weight": 9,
+      "appearance": "animal features, fur and electric sparks",
+      "base": {
+        "power": 35,
+        "speed": 51,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-lunarian",
+      "name": "Lunarian",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "lunarian",
+        "haki"
+      ],
+      "weight": 1,
+      "appearance": "dark skin, white hair, black wings and back flames",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-longarm-tribe",
+      "name": "Longarm Tribe",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "longarm",
+        "haki"
+      ],
+      "weight": 8,
+      "appearance": "unusually long double-jointed arms",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-longleg-tribe",
+      "name": "Longleg Tribe",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "longleg",
+        "haki"
+      ],
+      "weight": 8,
+      "appearance": "very long legs and tailored boots",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-longneck-tribe",
+      "name": "Longneck Tribe",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "longneck",
+        "haki"
+      ],
+      "weight": 6,
+      "appearance": "a tall neck with layered necklaces",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-three-eye-tribe",
+      "name": "Three-Eye Tribe",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "three-eye",
+        "haki"
+      ],
+      "weight": 3,
+      "appearance": "a third eye on the forehead",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-tontatta",
+      "name": "Tontatta",
+      "universe": "op",
+      "kind": "species",
+      "tags": [
+        "tontatta",
+        "haki"
+      ],
+      "weight": 7,
+      "appearance": "a tiny humanoid frame and fluffy tail",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-skypiean",
+      "name": "Skypiean",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "skyfolk",
+        "haki"
+      ],
+      "weight": 8,
+      "appearance": "small white back wings and cloud ornaments",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-shandian",
+      "name": "Shandian",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "skyfolk",
+        "shandian",
+        "haki"
+      ],
+      "weight": 7,
+      "appearance": "small wings and patterned warrior gear",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-birkan",
+      "name": "Birkan",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "skyfolk",
+        "birkan",
+        "haki"
+      ],
+      "weight": 6,
+      "appearance": "downturned small wings and long earrings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-buccaneer",
+      "name": "Buccaneer",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "buccaneer",
+        "haki"
+      ],
+      "weight": 2,
+      "appearance": "an unusually large powerful humanoid frame",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-wotan",
+      "name": "Wotan",
+      "universe": "op",
+      "kind": "hybrid",
+      "tags": [
+        "fishman",
+        "giant",
+        "haki"
+      ],
+      "weight": 2,
+      "appearance": "a huge aquatic humanoid frame",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "op-kuja-lineage",
+      "name": "Kuja Lineage",
+      "universe": "op",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "kuja",
+        "haki"
+      ],
+      "weight": 7,
+      "appearance": "serpent motifs and island warrior clothing",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-hunter-human",
+      "name": "Hunter Human",
+      "universe": "hxh",
+      "kind": "species",
+      "tags": [
+        "human",
+        "nen"
+      ],
+      "weight": 30,
+      "appearance": "adventurer clothing and aura wisps",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-kurta-clan",
+      "name": "Kurta Clan",
+      "universe": "hxh",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kurta",
+        "nen"
+      ],
+      "weight": 4,
+      "appearance": "scarlet eyes when emotionally awakened",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-zoldyck-family",
+      "name": "Zoldyck Family",
+      "universe": "hxh",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "zoldyck",
+        "nen"
+      ],
+      "weight": 5,
+      "appearance": "assassin travelwear and a controlled gaze",
+      "base": {
+        "power": 35,
+        "speed": 51,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-chimera-ant-soldier",
+      "name": "Chimera Ant Soldier",
+      "universe": "hxh",
+      "kind": "species",
+      "tags": [
+        "ant",
+        "nen"
+      ],
+      "weight": 10,
+      "appearance": "mixed insect and animal features",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-chimera-ant-officer",
+      "name": "Chimera Ant Officer",
+      "universe": "hxh",
+      "kind": "ancestry",
+      "tags": [
+        "ant",
+        "officer",
+        "nen"
+      ],
+      "weight": 6,
+      "appearance": "insect armor and a commanding stance",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-chimera-ant-royal-lineage",
+      "name": "Chimera Ant Royal Lineage",
+      "universe": "hxh",
+      "kind": "ancestry",
+      "tags": [
+        "ant",
+        "royal-ant",
+        "nen"
+      ],
+      "weight": 1,
+      "appearance": "regal chitin armor and intense aura",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-kiriko",
+      "name": "Kiriko",
+      "universe": "hxh",
+      "kind": "species",
+      "tags": [
+        "kiriko",
+        "nen"
+      ],
+      "weight": 6,
+      "appearance": "a foxlike shapeshifter silhouette",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "hxh-magical-beast",
+      "name": "Magical Beast",
+      "universe": "hxh",
+      "kind": "species",
+      "tags": [
+        "magical-beast",
+        "nen"
+      ],
+      "weight": 8,
+      "appearance": "an intelligent fantastical beast form",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-sorcerer-human",
+      "name": "Sorcerer Human",
+      "universe": "jjk",
+      "kind": "species",
+      "tags": [
+        "human",
+        "cursed-energy"
+      ],
+      "weight": 25,
+      "appearance": "modern layered clothes and curse wisps",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-gojo-clan",
+      "name": "Gojo Clan",
+      "universe": "jjk",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "gojo",
+        "cursed-energy"
+      ],
+      "weight": 3,
+      "appearance": "pale hair and intricate eye highlights",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-zenin-clan",
+      "name": "Zenin Clan",
+      "universe": "jjk",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "zenin",
+        "cursed-energy"
+      ],
+      "weight": 7,
+      "appearance": "traditional martial clothing and a cursed tool",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-kamo-clan",
+      "name": "Kamo Clan",
+      "universe": "jjk",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kamo",
+        "cursed-energy"
+      ],
+      "weight": 7,
+      "appearance": "deep red accents and ritual sleeves",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-inumaki-clan",
+      "name": "Inumaki Clan",
+      "universe": "jjk",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "inumaki",
+        "cursed-energy"
+      ],
+      "weight": 5,
+      "appearance": "mouth sigils and a high collar",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-cursed-spirit",
+      "name": "Cursed Spirit",
+      "universe": "jjk",
+      "kind": "species",
+      "tags": [
+        "curse",
+        "cursed-energy"
+      ],
+      "weight": 10,
+      "appearance": "an uncanny spirit body and violet haze",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-disaster-curse",
+      "name": "Disaster Curse",
+      "universe": "jjk",
+      "kind": "ancestry",
+      "tags": [
+        "curse",
+        "disaster",
+        "cursed-energy"
+      ],
+      "weight": 2,
+      "appearance": "a body shaped by a natural catastrophe",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-death-painting",
+      "name": "Death Painting",
+      "universe": "jjk",
+      "kind": "hybrid",
+      "tags": [
+        "human",
+        "curse",
+        "death-painting",
+        "cursed-energy"
+      ],
+      "weight": 3,
+      "appearance": "dark face markings and a blood-red aura",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-cursed-corpse",
+      "name": "Cursed Corpse",
+      "universe": "jjk",
+      "kind": "species",
+      "tags": [
+        "cursed-corpse",
+        "cursed-energy"
+      ],
+      "weight": 8,
+      "appearance": "a constructed body with glowing core seams",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "jjk-incarnated-vessel",
+      "name": "Incarnated Vessel",
+      "universe": "jjk",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "vessel",
+        "cursed-energy"
+      ],
+      "weight": 5,
+      "appearance": "subtle ritual markings and a second shadow",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-clover-commoner",
+      "name": "Clover Commoner",
+      "universe": "bc",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "mana"
+      ],
+      "weight": 24,
+      "appearance": "a simple cloak and weathered grimoire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-clover-noble",
+      "name": "Clover Noble",
+      "universe": "bc",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "noble",
+        "mana"
+      ],
+      "weight": 12,
+      "appearance": "fine robes and an ornate grimoire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-silva-royal-family",
+      "name": "Silva Royal Family",
+      "universe": "bc",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "royal",
+        "silva",
+        "mana"
+      ],
+      "weight": 5,
+      "appearance": "silver hair and elegant armor",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-vermillion-royal-family",
+      "name": "Vermillion Royal Family",
+      "universe": "bc",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "royal",
+        "vermillion",
+        "mana"
+      ],
+      "weight": 5,
+      "appearance": "red hair and flame-colored trim",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-kira-royal-family",
+      "name": "Kira Royal Family",
+      "universe": "bc",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "royal",
+        "kira",
+        "mana"
+      ],
+      "weight": 4,
+      "appearance": "golden trim and aristocratic robes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-elf",
+      "name": "Elf",
+      "universe": "bc",
+      "kind": "species",
+      "tags": [
+        "elf",
+        "mana"
+      ],
+      "weight": 7,
+      "appearance": "pointed ears and natural mana markings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-human-elf",
+      "name": "Human–Elf",
+      "universe": "bc",
+      "kind": "hybrid",
+      "tags": [
+        "human",
+        "elf",
+        "mana"
+      ],
+      "weight": 3,
+      "appearance": "subtle pointed ears and luminous markings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 39,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-dwarf",
+      "name": "Dwarf",
+      "universe": "bc",
+      "kind": "species",
+      "tags": [
+        "dwarf",
+        "mana"
+      ],
+      "weight": 5,
+      "appearance": "a compact build and crystal ornaments",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-devil",
+      "name": "Devil",
+      "universe": "bc",
+      "kind": "species",
+      "tags": [
+        "devil",
+        "mana"
+      ],
+      "weight": 2,
+      "appearance": "dark horns, shadow wings and a jagged tail",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-witch",
+      "name": "Witch",
+      "universe": "bc",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "witch",
+        "mana"
+      ],
+      "weight": 8,
+      "appearance": "a wide hat and a floating grimoire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-spade-lineage",
+      "name": "Spade Lineage",
+      "universe": "bc",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "spade",
+        "mana"
+      ],
+      "weight": 7,
+      "appearance": "winter clothing and a dark grimoire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "bc-hino-lineage",
+      "name": "Hino Lineage",
+      "universe": "bc",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "hino",
+        "mana"
+      ],
+      "weight": 7,
+      "appearance": "layered robes and a spell scroll",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-slayer-human",
+      "name": "Slayer Human",
+      "universe": "ds",
+      "kind": "species",
+      "tags": [
+        "human",
+        "breathing"
+      ],
+      "weight": 30,
+      "appearance": "a patterned haori and a nichirin blade",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-kamado-lineage",
+      "name": "Kamado Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kamado",
+        "breathing"
+      ],
+      "weight": 5,
+      "appearance": "warm eyes and an original sun-patterned accessory",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-tsugikuni-lineage",
+      "name": "Tsugikuni Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "tsugikuni",
+        "breathing"
+      ],
+      "weight": 2,
+      "appearance": "a flame-shaped forehead mark",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-rengoku-lineage",
+      "name": "Rengoku Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "rengoku",
+        "breathing"
+      ],
+      "weight": 6,
+      "appearance": "flame-toned hair and a warm cloak",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-kocho-lineage",
+      "name": "Kocho Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "kocho",
+        "breathing"
+      ],
+      "weight": 6,
+      "appearance": "butterfly-patterned haori and a slender sword",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-uzui-lineage",
+      "name": "Uzui Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "uzui",
+        "breathing"
+      ],
+      "weight": 6,
+      "appearance": "decorative gems and twin blades",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-shinazugawa-lineage",
+      "name": "Shinazugawa Lineage",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "shinazugawa",
+        "breathing"
+      ],
+      "weight": 5,
+      "appearance": "pale hair and weathered slayer gear",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-ubuyashiki-family",
+      "name": "Ubuyashiki Family",
+      "universe": "ds",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "ubuyashiki",
+        "breathing"
+      ],
+      "weight": 4,
+      "appearance": "formal robes and a serene expression",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-demon",
+      "name": "Demon",
+      "universe": "ds",
+      "kind": "species",
+      "tags": [
+        "demon",
+        "blood-art"
+      ],
+      "weight": 12,
+      "appearance": "unusual irises, fangs and organic markings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ds-tamayo-altered-demon",
+      "name": "Tamayo-Altered Demon",
+      "universe": "ds",
+      "kind": "ancestry",
+      "tags": [
+        "demon",
+        "altered-demon",
+        "blood-art"
+      ],
+      "weight": 3,
+      "appearance": "restrained demon features and medicinal ornaments",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-guild-human",
+      "name": "Guild Human",
+      "universe": "ft",
+      "kind": "species",
+      "tags": [
+        "human",
+        "magic"
+      ],
+      "weight": 25,
+      "appearance": "adventurer clothing and an original guild emblem",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-dragon",
+      "name": "Dragon",
+      "universe": "ft",
+      "kind": "species",
+      "tags": [
+        "dragon",
+        "magic"
+      ],
+      "weight": 3,
+      "appearance": "scales, broad wings and a powerful tail",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 75
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-exceed",
+      "name": "Exceed",
+      "universe": "ft",
+      "kind": "species",
+      "tags": [
+        "exceed",
+        "magic"
+      ],
+      "weight": 8,
+      "appearance": "a small winged feline body",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-celestial-spirit",
+      "name": "Celestial Spirit",
+      "universe": "ft",
+      "kind": "species",
+      "tags": [
+        "celestial",
+        "magic"
+      ],
+      "weight": 5,
+      "appearance": "starlit skin and constellation jewelry",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-etherious",
+      "name": "Etherious",
+      "universe": "ft",
+      "kind": "species",
+      "tags": [
+        "etherious",
+        "magic"
+      ],
+      "weight": 3,
+      "appearance": "demonic features and glowing script",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-dragon-slayer-lineage",
+      "name": "Dragon-Slayer Lineage",
+      "universe": "ft",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "dragon-slayer",
+        "magic"
+      ],
+      "weight": 5,
+      "appearance": "subtle scales and a dragon-themed scarf",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-strauss-family",
+      "name": "Strauss Family",
+      "universe": "ft",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "strauss",
+        "magic"
+      ],
+      "weight": 6,
+      "appearance": "white hair and transformation sigils",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "ft-heartfilia-family",
+      "name": "Heartfilia Family",
+      "universe": "ft",
+      "kind": "clan",
+      "tags": [
+        "human",
+        "heartfilia",
+        "magic"
+      ],
+      "weight": 6,
+      "appearance": "golden keys and elegant traveling attire",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-amestrian-human",
+      "name": "Amestrian Human",
+      "universe": "fma",
+      "kind": "species",
+      "tags": [
+        "human",
+        "alchemy"
+      ],
+      "weight": 30,
+      "appearance": "a long coat and alchemical gloves",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-ishvalan",
+      "name": "Ishvalan",
+      "universe": "fma",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "ishvalan",
+        "alchemy"
+      ],
+      "weight": 8,
+      "appearance": "dark skin, pale hair and red eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-xingese",
+      "name": "Xingese",
+      "universe": "fma",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "xingese",
+        "alchemy"
+      ],
+      "weight": 12,
+      "appearance": "layered traveling clothes and medicine tools",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-xerxesian-lineage",
+      "name": "Xerxesian Lineage",
+      "universe": "fma",
+      "kind": "ancestry",
+      "tags": [
+        "human",
+        "xerxesian",
+        "alchemy"
+      ],
+      "weight": 4,
+      "appearance": "golden hair and golden eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-homunculus",
+      "name": "Homunculus",
+      "universe": "fma",
+      "kind": "species",
+      "tags": [
+        "homunculus",
+        "alchemy"
+      ],
+      "weight": 3,
+      "appearance": "a humanlike body with an original alchemical sigil",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-human-chimera",
+      "name": "Human Chimera",
+      "universe": "fma",
+      "kind": "hybrid",
+      "tags": [
+        "human",
+        "chimera",
+        "alchemy"
+      ],
+      "weight": 8,
+      "appearance": "human and animal features blended together",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fma-soul-bound-armor",
+      "name": "Soul-Bound Armor",
+      "universe": "fma",
+      "kind": "species",
+      "tags": [
+        "soul-armor",
+        "alchemy"
+      ],
+      "weight": 5,
+      "appearance": "an empty suit of armor with a glowing soul seal",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-high-elf",
+      "name": "High Elf",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "elf",
+        "aether"
+      ],
+      "weight": 12,
+      "appearance": "long ears and silver-thread robes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-wood-elf",
+      "name": "Wood Elf",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "elf",
+        "wood-elf",
+        "aether"
+      ],
+      "weight": 14,
+      "appearance": "leaf ornaments and woodland leathers",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-dark-elf",
+      "name": "Dark Elf",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "elf",
+        "dark-elf",
+        "aether"
+      ],
+      "weight": 10,
+      "appearance": "violet skin and moonlit eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 47,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-mountain-dwarf",
+      "name": "Mountain Dwarf",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "dwarf",
+        "aether"
+      ],
+      "weight": 15,
+      "appearance": "a broad compact frame and engraved armor",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-orc",
+      "name": "Orc",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "orc",
+        "aether"
+      ],
+      "weight": 15,
+      "appearance": "tusks, green skin and forged iron armor",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-goblin",
+      "name": "Goblin",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "goblin",
+        "aether"
+      ],
+      "weight": 18,
+      "appearance": "green skin, long ears and salvaged equipment",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-halfling",
+      "name": "Halfling",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "halfling",
+        "aether"
+      ],
+      "weight": 16,
+      "appearance": "a small frame and comfortable travel clothing",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-tiefling",
+      "name": "Tiefling",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "tiefling",
+        "aether"
+      ],
+      "weight": 8,
+      "appearance": "curved horns and a slender tail",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-aasimar",
+      "name": "Aasimar",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "aasimar",
+        "aether"
+      ],
+      "weight": 5,
+      "appearance": "luminous eyes and faint feathered light",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-dragonborn",
+      "name": "Dragonborn",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "dragonborn",
+        "aether"
+      ],
+      "weight": 7,
+      "appearance": "a draconic head, scales and a sturdy frame",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-fae",
+      "name": "Fae",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "fae",
+        "aether"
+      ],
+      "weight": 6,
+      "appearance": "delicate wings and iridescent skin",
+      "base": {
+        "power": 35,
+        "speed": 51,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-vampire",
+      "name": "Vampire",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "vampire",
+        "aether"
+      ],
+      "weight": 5,
+      "appearance": "pale skin, fangs and dark velvet",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-werewolf",
+      "name": "Werewolf",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "werewolf",
+        "aether"
+      ],
+      "weight": 7,
+      "appearance": "wolf ears, fur and clawed hands",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-lich",
+      "name": "Lich",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "lich",
+        "aether"
+      ],
+      "weight": 2,
+      "appearance": "an arcane skeleton and floating runes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-slime",
+      "name": "Slime",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "slime",
+        "aether"
+      ],
+      "weight": 14,
+      "appearance": "a translucent gelatinous body",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-phoenixkin",
+      "name": "Phoenixkin",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "phoenix",
+        "aether"
+      ],
+      "weight": 3,
+      "appearance": "ember feathers and glowing eyes",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-golem",
+      "name": "Golem",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "golem",
+        "aether"
+      ],
+      "weight": 10,
+      "appearance": "a carved stone body and a crystal core",
+      "base": {
+        "power": 35,
+        "speed": 27,
+        "durability": 53,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-merrow",
+      "name": "Merrow",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "merrow",
+        "aether"
+      ],
+      "weight": 9,
+      "appearance": "deep-sea scales and bioluminescent fins",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-centaur",
+      "name": "Centaur",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "centaur",
+        "aether"
+      ],
+      "weight": 12,
+      "appearance": "a humanoid torso and a powerful equine body",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "fantasy-kitsune",
+      "name": "Kitsune",
+      "universe": "fantasy",
+      "kind": "species",
+      "tags": [
+        "kitsune",
+        "aether"
+      ],
+      "weight": 5,
+      "appearance": "fox ears and multiple soft tails",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 35,
+        "skill": 35,
+        "will": 40,
+        "potential": 55
+      },
+      "note": "Franchise-inspired identity; access and balance are FATEBOUND rules."
+    },
+    {
+      "id": "rift-saiyan-shinigami",
+      "name": "Saiyan–Shinigami",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "saiyan",
+        "shinigami",
+        "ki",
+        "reiryoku",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "a brown tail, wild hair and black spirit robes",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 85
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-uchiha-quincy",
+      "name": "Uchiha–Quincy",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "human",
+        "uchiha",
+        "quincy",
+        "chakra",
+        "reiryoku",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "dark hair, red eye accents and a white spirit mantle",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 39,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-mink-chimera-ant",
+      "name": "Mink–Chimera Ant",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "mink",
+        "ant",
+        "haki",
+        "nen",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "fur and insect chitin with electric highlights",
+      "base": {
+        "power": 35,
+        "speed": 51,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-arrancar-devil",
+      "name": "Arrancar–Devil",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "arrancar",
+        "devil",
+        "reiryoku",
+        "mana",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "broken bone mask, curved horns and shadow wings",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-namekian-elf",
+      "name": "Namekian–Elf",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "namekian",
+        "elf",
+        "ki",
+        "mana",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "green skin, antennae and elegant pointed ears",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 39,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-quincy-hollow-stabilized",
+      "name": "Quincy–Hollow (Stabilized)",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "quincy",
+        "hollow",
+        "reiryoku",
+        "stabilized",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "a bone visor, white mantle and blue spirit circuitry",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 39,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-saiyan-uzumaki",
+      "name": "Saiyan–Uzumaki",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "saiyan",
+        "human",
+        "uzumaki",
+        "ki",
+        "chakra",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "wild red hair, a tail and spiral charms",
+      "base": {
+        "power": 53,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 85
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    },
+    {
+      "id": "rift-dragonborn-slayer",
+      "name": "Dragonborn–Slayer",
+      "universe": "rift",
+      "kind": "hybrid",
+      "tags": [
+        "dragonborn",
+        "human",
+        "breathing",
+        "aether",
+        "riftborn"
+      ],
+      "weight": 1,
+      "appearance": "a draconic face, scales and a patterned haori",
+      "base": {
+        "power": 35,
+        "speed": 35,
+        "durability": 35,
+        "control": 27,
+        "skill": 35,
+        "will": 40,
+        "potential": 65
+      },
+      "note": "Original FATEBOUND crossover; not canon."
+    }
+  ],
+  "wheels": [
+    {
+      "id": "aptitude",
+      "name": "Innate potential",
+      "requires": {},
+      "options": [
+        {
+          "id": "steady",
+          "name": "Steady spirit",
+          "weight": 42,
+          "tags": [],
+          "bonus": {
+            "power": 5,
+            "skill": 5,
+            "potential": 5
+          },
+          "requires": {},
+          "description": "Reliable foundations; growth comes through practice.",
+          "appearance": ""
+        },
+        {
+          "id": "gifted",
+          "name": "Gifted",
+          "weight": 30,
+          "tags": [],
+          "bonus": {
+            "power": 10,
+            "control": 10,
+            "potential": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "prodigy",
+          "name": "Prodigy",
+          "weight": 20,
+          "tags": [
+            "prodigy"
+          ],
+          "bonus": {
+            "power": 18,
+            "control": 18,
+            "skill": 18,
+            "will": 15,
+            "potential": 25
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "singularity",
+          "name": "Singularity",
+          "weight": 8,
+          "tags": [
+            "prodigy"
+          ],
+          "bonus": {
+            "power": 30,
+            "control": 30,
+            "skill": 30,
+            "will": 25,
+            "potential": 35
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "name": "A life before the rift",
+      "requires": {},
+      "options": [
+        {
+          "id": "wanderer",
+          "name": "Wandering apprentice",
+          "weight": 30,
+          "tags": [],
+          "bonus": {
+            "skill": 8,
+            "speed": 8
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "disciple",
+          "name": "Temple disciple",
+          "weight": 30,
+          "tags": [
+            "discipline"
+          ],
+          "bonus": {
+            "control": 20,
+            "will": 15,
+            "skill": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "veteran",
+          "name": "Battlefield veteran",
+          "weight": 25,
+          "tags": [
+            "discipline"
+          ],
+          "bonus": {
+            "power": 15,
+            "durability": 15,
+            "skill": 22,
+            "will": 20
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "master",
+          "name": "Otherworld master",
+          "weight": 15,
+          "tags": [
+            "discipline",
+            "mastery"
+          ],
+          "bonus": {
+            "power": 22,
+            "control": 25,
+            "skill": 28,
+            "will": 25
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "catalyst",
+      "name": "Destiny catalyst",
+      "requires": {},
+      "options": [
+        {
+          "id": "resolve",
+          "name": "Unbroken resolve",
+          "weight": 35,
+          "tags": [
+            "resolve"
+          ],
+          "bonus": {
+            "will": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "moon",
+          "name": "Moonlit awakening",
+          "weight": 15,
+          "tags": [
+            "full-moon"
+          ],
+          "bonus": {
+            "control": 8
+          },
+          "requires": {},
+          "description": "Moon exposure enables lunar forms.",
+          "appearance": ""
+        },
+        {
+          "id": "ritual",
+          "name": "Divine mentorship",
+          "weight": 8,
+          "tags": [
+            "god-ki",
+            "divine-training"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "A FATEBOUND pathway to divine ki, not an automatic transformation.",
+          "appearance": ""
+        },
+        {
+          "id": "spirit-bond",
+          "name": "Spirit contract",
+          "weight": 12,
+          "tags": [
+            "spirit-bond"
+          ],
+          "bonus": {
+            "control": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "devil-pact",
+          "name": "Devil-binding pact",
+          "weight": 7,
+          "tags": [
+            "devil-pact"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "A pact grants access; control is still required.",
+          "appearance": ""
+        },
+        {
+          "id": "sage-mentor",
+          "name": "Sage mentorship",
+          "weight": 10,
+          "tags": [
+            "sage-training"
+          ],
+          "bonus": {
+            "will": 10,
+            "control": 10
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "beast-seal",
+          "name": "Tailed-beast seal",
+          "weight": 5,
+          "tags": [
+            "jinchuriki"
+          ],
+          "bonus": {
+            "power": 18
+          },
+          "requires": {},
+          "description": "Original host; beast cooperation remains a prerequisite.",
+          "appearance": ""
+        },
+        {
+          "id": "soul-trial",
+          "name": "Soul reconciliation",
+          "weight": 8,
+          "tags": [
+            "soul-bond",
+            "stabilized"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {},
+          "description": "Stabilizes conflicting soul energies.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "ki",
+      "name": "Ki discipline",
+      "requires": {
+        "tags": [
+          "ki"
+        ]
+      },
+      "options": [
+        {
+          "id": "ki-wave",
+          "name": "Ki wave",
+          "weight": 40,
+          "tags": [
+            "ki-wave"
+          ],
+          "bonus": {
+            "power": 8
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "kamehameha",
+          "name": "Kamehameha",
+          "weight": 25,
+          "tags": [
+            "ki-wave"
+          ],
+          "bonus": {
+            "power": 12
+          },
+          "requires": {
+            "min": {
+              "control": 45
+            }
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "instant-transmission",
+          "name": "Instant Transmission",
+          "weight": 12,
+          "tags": [
+            "teleport"
+          ],
+          "bonus": {
+            "speed": 20
+          },
+          "requires": {
+            "min": {
+              "control": 60
+            }
+          },
+          "description": "Requires a sensed energy signature.",
+          "appearance": ""
+        },
+        {
+          "id": "spirit-control",
+          "name": "Spirit Control",
+          "weight": 15,
+          "tags": [
+            "spirit-control"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "kaioken",
+          "name": "Kaioken",
+          "weight": 8,
+          "tags": [
+            "kaioken"
+          ],
+          "bonus": {
+            "power": 22,
+            "durability": -8
+          },
+          "requires": {
+            "all": [
+              {
+                "tags": [
+                  "discipline"
+                ]
+              },
+              {
+                "min": {
+                  "control": 60
+                }
+              }
+            ]
+          },
+          "description": "Strains the body; durability penalty.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "spirit-art",
+      "name": "Spiritual discipline",
+      "requires": {
+        "tags": [
+          "reiryoku"
+        ]
+      },
+      "options": [
+        {
+          "id": "spirit-sense",
+          "name": "Spiritual perception",
+          "weight": 45,
+          "tags": [
+            "spirit-sense"
+          ],
+          "bonus": {
+            "skill": 12
+          },
+          "requires": {},
+          "description": "Senses spiritual pressure without granting an inherited lineage.",
+          "appearance": ""
+        },
+        {
+          "id": "kido",
+          "name": "Kido barrier craft",
+          "weight": 30,
+          "tags": [
+            "kido"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {
+            "tags": [
+              "discipline"
+            ]
+          },
+          "description": "Trained spiritual arts; FATEBOUND allows compatible foreign souls to study them.",
+          "appearance": ""
+        },
+        {
+          "id": "reishi-step",
+          "name": "Reishi foothold",
+          "weight": 25,
+          "tags": [
+            "spirit-step"
+          ],
+          "bonus": {
+            "speed": 12
+          },
+          "requires": {},
+          "description": "A platform of gathered spirit particles.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "zanpakuto",
+      "name": "Zanpakuto spirit",
+      "requires": {
+        "tags": [
+          "shinigami"
+        ]
+      },
+      "options": [
+        {
+          "id": "flame-blade",
+          "name": "Cinder heron",
+          "weight": 25,
+          "tags": [
+            "sword-bond"
+          ],
+          "bonus": {
+            "power": 12
+          },
+          "requires": {},
+          "description": "Original fire-aspected Zanpakuto.",
+          "appearance": "a black sword shedding ember feathers"
+        },
+        {
+          "id": "frost-blade",
+          "name": "Winter lantern",
+          "weight": 25,
+          "tags": [
+            "sword-bond"
+          ],
+          "bonus": {
+            "control": 12
+          },
+          "requires": {},
+          "description": "Original ice-aspected Zanpakuto.",
+          "appearance": "an icy sword with a lantern-shaped guard"
+        },
+        {
+          "id": "mirror-blade",
+          "name": "Mirror moth",
+          "weight": 25,
+          "tags": [
+            "sword-bond"
+          ],
+          "bonus": {
+            "skill": 15
+          },
+          "requires": {},
+          "description": "Original illusion-aspected Zanpakuto.",
+          "appearance": "a reflective sword with a moth-shaped guard"
+        },
+        {
+          "id": "storm-blade",
+          "name": "Thunder orchard",
+          "weight": 25,
+          "tags": [
+            "sword-bond"
+          ],
+          "bonus": {
+            "speed": 15
+          },
+          "requires": {},
+          "description": "Original lightning-aspected Zanpakuto.",
+          "appearance": "a lightning-veined spirit sword"
+        }
+      ]
+    },
+    {
+      "id": "hollow-art",
+      "name": "Hollow instinct",
+      "requires": {
+        "any": [
+          {
+            "tags": [
+              "hollow"
+            ]
+          },
+          {
+            "tags": [
+              "arrancar"
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "id": "cero",
+          "name": "Cero",
+          "weight": 45,
+          "tags": [
+            "cero"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "hierro",
+          "name": "Hierro",
+          "weight": 30,
+          "tags": [
+            "hierro"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "sonido",
+          "name": "Sonido",
+          "weight": 25,
+          "tags": [
+            "sonido"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "quincy-art",
+      "name": "Quincy discipline",
+      "requires": {
+        "tags": [
+          "quincy"
+        ]
+      },
+      "options": [
+        {
+          "id": "heilig-bogen",
+          "name": "Heilig Bogen",
+          "weight": 50,
+          "tags": [
+            "spirit-weapon"
+          ],
+          "bonus": {
+            "power": 12
+          },
+          "requires": {},
+          "description": "A reishi bow.",
+          "appearance": "a luminous blue spirit bow"
+        },
+        {
+          "id": "blut",
+          "name": "Blut",
+          "weight": 35,
+          "tags": [
+            "blut",
+            "spirit-weapon"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "schrift",
+          "name": "Schrift: The Compass",
+          "weight": 5,
+          "tags": [
+            "schrift",
+            "spirit-weapon"
+          ],
+          "bonus": {
+            "skill": 25
+          },
+          "requires": {
+            "all": [
+              {
+                "tags": [
+                  "divine-training"
+                ]
+              },
+              {
+                "min": {
+                  "control": 65
+                }
+              }
+            ]
+          },
+          "description": "Original bestowed Schrift; redirects a marked trajectory.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "fullbring",
+      "name": "Fullbring focus",
+      "requires": {
+        "tags": [
+          "fullbringer"
+        ]
+      },
+      "options": [
+        {
+          "id": "pendant",
+          "name": "Prism pendant",
+          "weight": 50,
+          "tags": [
+            "object-bond"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "A loved object reshapes nearby surfaces.",
+          "appearance": "a glowing prism pendant"
+        },
+        {
+          "id": "boots",
+          "name": "Wayfarer boots",
+          "weight": 50,
+          "tags": [
+            "object-bond"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {},
+          "description": "Object affinity enables bursts of movement.",
+          "appearance": "spectral reinforced boots"
+        }
+      ]
+    },
+    {
+      "id": "chakra",
+      "name": "Chakra nature",
+      "requires": {
+        "tags": [
+          "chakra"
+        ]
+      },
+      "options": [
+        {
+          "id": "fire",
+          "name": "Fire Release",
+          "weight": 20,
+          "tags": [
+            "fire"
+          ],
+          "bonus": {
+            "power": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "water",
+          "name": "Water Release",
+          "weight": 20,
+          "tags": [
+            "water"
+          ],
+          "bonus": {
+            "control": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "wind",
+          "name": "Wind Release",
+          "weight": 20,
+          "tags": [
+            "wind"
+          ],
+          "bonus": {
+            "speed": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "earth",
+          "name": "Earth Release",
+          "weight": 20,
+          "tags": [
+            "earth"
+          ],
+          "bonus": {
+            "durability": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "lightning",
+          "name": "Lightning Release",
+          "weight": 20,
+          "tags": [
+            "lightning"
+          ],
+          "bonus": {
+            "speed": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "wood",
+          "name": "Wood Release",
+          "weight": 2,
+          "tags": [
+            "wood"
+          ],
+          "bonus": {
+            "control": 20
+          },
+          "requires": {
+            "all": [
+              {
+                "tags": [
+                  "senju"
+                ]
+              },
+              {
+                "min": {
+                  "potential": 80
+                }
+              }
+            ]
+          },
+          "description": "Rare FATEBOUND inheritance; Senju ancestry alone does not guarantee it.",
+          "appearance": ""
+        },
+        {
+          "id": "ice",
+          "name": "Ice Release",
+          "weight": 10,
+          "tags": [
+            "ice"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {
+            "tags": [
+              "yuki"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "clan-art",
+      "name": "Inherited shinobi art",
+      "requires": {
+        "tags": [
+          "chakra"
+        ]
+      },
+      "options": [
+        {
+          "id": "chakra-control",
+          "name": "Chakra control",
+          "weight": 12,
+          "tags": [],
+          "bonus": {
+            "control": 10
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "shadow",
+          "name": "Shadow Possession",
+          "weight": 30,
+          "tags": [
+            "shadow-art"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "nara"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "mind",
+          "name": "Mind Transfer",
+          "weight": 30,
+          "tags": [
+            "mind-art"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "yamanaka"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "expansion",
+          "name": "Multi-Size Technique",
+          "weight": 30,
+          "tags": [
+            "expansion"
+          ],
+          "bonus": {
+            "power": 18
+          },
+          "requires": {
+            "tags": [
+              "akimichi"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "insects",
+          "name": "Parasitic Insects",
+          "weight": 30,
+          "tags": [
+            "insects"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "aburame"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "fang",
+          "name": "Fang Over Fang",
+          "weight": 30,
+          "tags": [
+            "fang"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {
+            "tags": [
+              "inuzuka"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "bone",
+          "name": "Shikotsumyaku",
+          "weight": 30,
+          "tags": [
+            "bone"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {
+            "tags": [
+              "kaguya"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "hydrification",
+          "name": "Hydrification",
+          "weight": 30,
+          "tags": [
+            "hydrification"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {
+            "tags": [
+              "hozuki"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "sealing",
+          "name": "Adamantine Sealing Chains",
+          "weight": 20,
+          "tags": [
+            "chains"
+          ],
+          "bonus": {
+            "control": 20
+          },
+          "requires": {
+            "all": [
+              {
+                "tags": [
+                  "uzumaki"
+                ]
+              },
+              {
+                "min": {
+                  "control": 55
+                }
+              }
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "fruit",
+      "name": "Devil Fruit",
+      "requires": {
+        "tags": [
+          "haki"
+        ]
+      },
+      "options": [
+        {
+          "id": "fruitless",
+          "name": "No Devil Fruit",
+          "weight": 50,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "paramecia",
+          "name": "Paramecia: Thread-Thread",
+          "weight": 20,
+          "tags": [
+            "fruit",
+            "paramecia"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "One fruit maximum. Seawater and seastone suppress the user.",
+          "appearance": "thin luminous threads"
+        },
+        {
+          "id": "zoan",
+          "name": "Zoan: Falcon",
+          "weight": 18,
+          "tags": [
+            "fruit",
+            "zoan"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {},
+          "description": "One fruit maximum; aquatic weakness.",
+          "appearance": "falcon feathers"
+        },
+        {
+          "id": "logia",
+          "name": "Logia: Smoke",
+          "weight": 10,
+          "tags": [
+            "fruit",
+            "logia"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {},
+          "description": "Haki can bypass intangibility; aquatic weakness.",
+          "appearance": "smoke curling around the body"
+        },
+        {
+          "id": "mythical-zoan",
+          "name": "Mythical Zoan: Phoenix",
+          "weight": 2,
+          "tags": [
+            "fruit",
+            "zoan",
+            "phoenix-fruit"
+          ],
+          "bonus": {
+            "power": 22
+          },
+          "requires": {},
+          "description": "Regeneration costs stamina; aquatic weakness.",
+          "appearance": "blue flame feathers"
+        }
+      ]
+    },
+    {
+      "id": "haki-art",
+      "name": "Haki aptitude",
+      "requires": {
+        "tags": [
+          "haki"
+        ]
+      },
+      "options": [
+        {
+          "id": "observation",
+          "name": "Observation Haki",
+          "weight": 45,
+          "tags": [
+            "observation"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "armament",
+          "name": "Armament Haki",
+          "weight": 45,
+          "tags": [
+            "armament"
+          ],
+          "bonus": {
+            "power": 12,
+            "durability": 12
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "conqueror",
+          "name": "Conqueror’s Haki",
+          "weight": 10,
+          "tags": [
+            "conqueror"
+          ],
+          "bonus": {
+            "will": 20
+          },
+          "requires": {
+            "min": {
+              "will": 65
+            }
+          },
+          "description": "Innate disposition; advanced coating still needs mastery.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "nen",
+      "name": "Nen category",
+      "requires": {
+        "tags": [
+          "nen"
+        ]
+      },
+      "options": [
+        {
+          "id": "enhancement",
+          "name": "Enhancement",
+          "weight": 24,
+          "tags": [
+            "nen-trained",
+            "enhancement"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "transmutation",
+          "name": "Transmutation",
+          "weight": 20,
+          "tags": [
+            "nen-trained",
+            "transmutation"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "emission",
+          "name": "Emission",
+          "weight": 20,
+          "tags": [
+            "nen-trained",
+            "emission"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "conjuration",
+          "name": "Conjuration",
+          "weight": 16,
+          "tags": [
+            "nen-trained",
+            "conjuration"
+          ],
+          "bonus": {
+            "skill": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "manipulation",
+          "name": "Manipulation",
+          "weight": 16,
+          "tags": [
+            "nen-trained",
+            "manipulation"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "specialization",
+          "name": "Specialization",
+          "weight": 4,
+          "tags": [
+            "nen-trained",
+            "specialization"
+          ],
+          "bonus": {
+            "potential": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "hatsu",
+      "name": "Personal Hatsu",
+      "requires": {
+        "tags": [
+          "nen-trained"
+        ]
+      },
+      "options": [
+        {
+          "id": "iron-vow",
+          "name": "Iron Vow",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "power": 18
+          },
+          "requires": {
+            "tags": [
+              "enhancement"
+            ]
+          },
+          "description": "Power rises while defending a named ally.",
+          "appearance": ""
+        },
+        {
+          "id": "storm-thread",
+          "name": "Storm Thread",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {
+            "tags": [
+              "transmutation"
+            ]
+          },
+          "description": "Aura mimics charged silk.",
+          "appearance": ""
+        },
+        {
+          "id": "echo-shot",
+          "name": "Echo Shot",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "power": 18
+          },
+          "requires": {
+            "tags": [
+              "emission"
+            ]
+          },
+          "description": "A second shot follows the first trajectory.",
+          "appearance": ""
+        },
+        {
+          "id": "oath-key",
+          "name": "Oath Key",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "conjuration"
+            ]
+          },
+          "description": "Creates a key only for a lock studied for one hour.",
+          "appearance": ""
+        },
+        {
+          "id": "puppet-note",
+          "name": "Puppet Note",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {
+            "tags": [
+              "manipulation"
+            ]
+          },
+          "description": "Requires an audible melody and prior touch.",
+          "appearance": ""
+        },
+        {
+          "id": "memory-tithe",
+          "name": "Memory Tithe",
+          "weight": 30,
+          "tags": [
+            "hatsu"
+          ],
+          "bonus": {
+            "skill": 22
+          },
+          "requires": {
+            "tags": [
+              "specialization"
+            ]
+          },
+          "description": "Borrows a witnessed skill at the cost of a cherished memory.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "curse-art",
+      "name": "Innate cursed technique",
+      "requires": {
+        "tags": [
+          "cursed-energy"
+        ]
+      },
+      "options": [
+        {
+          "id": "barrier",
+          "name": "Barrier craft",
+          "weight": 35,
+          "tags": [
+            "barrier"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ratio",
+          "name": "Ratio Technique",
+          "weight": 15,
+          "tags": [
+            "innate-technique"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "limitless",
+          "name": "Limitless",
+          "weight": 20,
+          "tags": [
+            "innate-technique",
+            "limitless"
+          ],
+          "bonus": {
+            "control": 20
+          },
+          "requires": {
+            "tags": [
+              "gojo"
+            ]
+          },
+          "description": "Without Six Eyes, the efficiency cost remains severe.",
+          "appearance": ""
+        },
+        {
+          "id": "ten-shadows",
+          "name": "Ten Shadows",
+          "weight": 20,
+          "tags": [
+            "innate-technique",
+            "ten-shadows"
+          ],
+          "bonus": {
+            "skill": 20
+          },
+          "requires": {
+            "tags": [
+              "zenin"
+            ]
+          },
+          "description": "Shikigami require individual subjugation.",
+          "appearance": ""
+        },
+        {
+          "id": "blood",
+          "name": "Blood Manipulation",
+          "weight": 25,
+          "tags": [
+            "innate-technique",
+            "blood-manipulation"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {
+            "any": [
+              {
+                "tags": [
+                  "kamo"
+                ]
+              },
+              {
+                "tags": [
+                  "death-painting"
+                ]
+              }
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "speech",
+          "name": "Cursed Speech",
+          "weight": 30,
+          "tags": [
+            "innate-technique"
+          ],
+          "bonus": {
+            "skill": 20
+          },
+          "requires": {
+            "tags": [
+              "inumaki"
+            ]
+          },
+          "description": "Stronger commands damage the user’s throat.",
+          "appearance": ""
+        },
+        {
+          "id": "disaster-art",
+          "name": "Disaster manifestation",
+          "weight": 30,
+          "tags": [
+            "innate-technique"
+          ],
+          "bonus": {
+            "power": 20
+          },
+          "requires": {
+            "tags": [
+              "disaster"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "grimoire",
+      "name": "Grimoire bond",
+      "requires": {
+        "tags": [
+          "mana"
+        ]
+      },
+      "options": [
+        {
+          "id": "three-leaf",
+          "name": "Three-leaf grimoire",
+          "weight": 70,
+          "tags": [
+            "grimoire"
+          ],
+          "bonus": {
+            "control": 10
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "four-leaf",
+          "name": "Four-leaf grimoire",
+          "weight": 25,
+          "tags": [
+            "grimoire",
+            "four-leaf"
+          ],
+          "bonus": {
+            "potential": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "five-leaf",
+          "name": "Five-leaf grimoire",
+          "weight": 5,
+          "tags": [
+            "grimoire",
+            "five-leaf"
+          ],
+          "bonus": {
+            "will": 15
+          },
+          "requires": {
+            "tags": [
+              "devil-pact"
+            ]
+          },
+          "description": "A devil-linked grimoire; anti-magic is not automatic.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "magic-attribute",
+      "name": "Magic attribute",
+      "requires": {
+        "tags": [
+          "grimoire"
+        ]
+      },
+      "options": [
+        {
+          "id": "flame-magic",
+          "name": "Flame Magic",
+          "weight": 20,
+          "tags": [
+            "elemental-magic"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "wind-magic",
+          "name": "Wind Magic",
+          "weight": 20,
+          "tags": [
+            "elemental-magic"
+          ],
+          "bonus": {
+            "speed": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "water-magic",
+          "name": "Water Magic",
+          "weight": 20,
+          "tags": [
+            "elemental-magic"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "earth-magic",
+          "name": "Earth Magic",
+          "weight": 20,
+          "tags": [
+            "elemental-magic"
+          ],
+          "bonus": {
+            "durability": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "spatial",
+          "name": "Spatial Magic",
+          "weight": 10,
+          "tags": [
+            "spatial"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "anti-magic",
+          "name": "Anti-Magic",
+          "weight": 2,
+          "tags": [
+            "anti-magic"
+          ],
+          "bonus": {
+            "skill": 25
+          },
+          "requires": {
+            "all": [
+              {
+                "tags": [
+                  "five-leaf",
+                  "devil-pact"
+                ]
+              },
+              {
+                "min": {
+                  "will": 70
+                }
+              }
+            ]
+          },
+          "description": "Suppresses personal spellcasting while active; cannot stack with Spirit Dive.",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing style",
+      "requires": {
+        "tags": [
+          "breathing"
+        ]
+      },
+      "options": [
+        {
+          "id": "water-breath",
+          "name": "Water Breathing",
+          "weight": 25,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "flame-breath",
+          "name": "Flame Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "thunder-breath",
+          "name": "Thunder Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "speed": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "wind-breath",
+          "name": "Wind Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "skill": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "stone-breath",
+          "name": "Stone Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "durability": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "insect-breath",
+          "name": "Insect Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "kocho"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "sound-breath",
+          "name": "Sound Breathing",
+          "weight": 20,
+          "tags": [
+            "breath-trained"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {
+            "tags": [
+              "uzui"
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "sun-breath",
+          "name": "Sun Breathing",
+          "weight": 5,
+          "tags": [
+            "breath-trained",
+            "sun-breath"
+          ],
+          "bonus": {
+            "power": 22
+          },
+          "requires": {
+            "any": [
+              {
+                "tags": [
+                  "kamado"
+                ]
+              },
+              {
+                "tags": [
+                  "tsugikuni"
+                ]
+              }
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "blood-art",
+      "name": "Blood Demon Art",
+      "requires": {
+        "tags": [
+          "blood-art"
+        ]
+      },
+      "options": [
+        {
+          "id": "crimson-garden",
+          "name": "Crimson Garden",
+          "weight": 40,
+          "tags": [
+            "demon-art"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "Original blood thorns grow from marked surfaces.",
+          "appearance": "crimson thorn-like energy"
+        },
+        {
+          "id": "night-silk",
+          "name": "Night Silk",
+          "weight": 40,
+          "tags": [
+            "demon-art"
+          ],
+          "bonus": {
+            "skill": 15
+          },
+          "requires": {},
+          "description": "Original web art; sunlight remains lethal.",
+          "appearance": "dark silk threads"
+        },
+        {
+          "id": "mirror-blood",
+          "name": "Mirror Blood",
+          "weight": 20,
+          "tags": [
+            "demon-art"
+          ],
+          "bonus": {
+            "speed": 18
+          },
+          "requires": {},
+          "description": "Original short-range reflection travel.",
+          "appearance": "floating red mirror shards"
+        }
+      ]
+    },
+    {
+      "id": "guild-magic",
+      "name": "Guild magic",
+      "requires": {
+        "tags": [
+          "magic"
+        ]
+      },
+      "options": [
+        {
+          "id": "requip",
+          "name": "Requip",
+          "weight": 35,
+          "tags": [
+            "requip"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "celestial-keys",
+          "name": "Celestial Spirit Magic",
+          "weight": 25,
+          "tags": [
+            "celestial-keys"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "takeover",
+          "name": "Take Over",
+          "weight": 25,
+          "tags": [
+            "takeover"
+          ],
+          "bonus": {
+            "power": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "dragon-slaying",
+          "name": "Dragon Slayer Magic",
+          "weight": 25,
+          "tags": [
+            "dragon-slaying"
+          ],
+          "bonus": {
+            "power": 20
+          },
+          "requires": {
+            "any": [
+              {
+                "tags": [
+                  "dragon-slayer"
+                ]
+              },
+              {
+                "tags": [
+                  "dragon"
+                ]
+              }
+            ]
+          },
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemical discipline",
+      "requires": {
+        "tags": [
+          "alchemy"
+        ]
+      },
+      "options": [
+        {
+          "id": "transmutation",
+          "name": "Material transmutation",
+          "weight": 45,
+          "tags": [
+            "transmutation"
+          ],
+          "bonus": {
+            "control": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "alkahestry",
+          "name": "Alkahestry",
+          "weight": 35,
+          "tags": [
+            "alkahestry"
+          ],
+          "bonus": {
+            "skill": 18
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "automail",
+          "name": "Automail engineering",
+          "weight": 20,
+          "tags": [
+            "automail"
+          ],
+          "bonus": {
+            "durability": 18
+          },
+          "requires": {},
+          "description": "Mechanical equipment; no free matter creation.",
+          "appearance": "an articulated metal prosthetic arm"
+        }
+      ]
+    },
+    {
+      "id": "aether",
+      "name": "Aether calling",
+      "requires": {
+        "tags": [
+          "aether"
+        ]
+      },
+      "options": [
+        {
+          "id": "runekeeper",
+          "name": "Runekeeper",
+          "weight": 25,
+          "tags": [
+            "runes"
+          ],
+          "bonus": {
+            "control": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "oathkeeper",
+          "name": "Oathkeeper",
+          "weight": 25,
+          "tags": [
+            "oath"
+          ],
+          "bonus": {
+            "will": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "wildspeaker",
+          "name": "Wildspeaker",
+          "weight": 25,
+          "tags": [
+            "wild"
+          ],
+          "bonus": {
+            "skill": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "spellblade",
+          "name": "Spellblade",
+          "weight": 25,
+          "tags": [
+            "spellblade"
+          ],
+          "bonus": {
+            "power": 15
+          },
+          "requires": {},
+          "description": "",
+          "appearance": ""
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "Relic of the crossing",
+      "requires": {},
+      "options": [
+        {
+          "id": "wanderer-blade",
+          "name": "Wayfarer blade",
+          "weight": 30,
+          "tags": [
+            "blade"
+          ],
+          "bonus": {
+            "skill": 8
+          },
+          "requires": {},
+          "description": "A balanced, unbranded weapon.",
+          "appearance": "a weathered sword with a jade cord"
+        },
+        {
+          "id": "ward-cloak",
+          "name": "Astral ward cloak",
+          "weight": 25,
+          "tags": [
+            "ward"
+          ],
+          "bonus": {
+            "durability": 10
+          },
+          "requires": {},
+          "description": "A protective mantle.",
+          "appearance": "a midnight cloak lined with tiny stars"
+        },
+        {
+          "id": "focus-gauntlet",
+          "name": "Resonance gauntlet",
+          "weight": 25,
+          "tags": [
+            "focus"
+          ],
+          "bonus": {
+            "control": 10
+          },
+          "requires": {},
+          "description": "Focuses unstable energy.",
+          "appearance": "a brass gauntlet with a violet crystal"
+        },
+        {
+          "id": "soul-anchor",
+          "name": "Soul anchor",
+          "weight": 15,
+          "tags": [
+            "stabilized"
+          ],
+          "bonus": {
+            "control": 12
+          },
+          "requires": {},
+          "description": "Stabilizes incompatible soul energies.",
+          "appearance": "a glowing silver talisman"
+        },
+        {
+          "id": "rift-crown",
+          "name": "Crown of the rift",
+          "weight": 5,
+          "tags": [
+            "rift-crown"
+          ],
+          "bonus": {
+            "potential": 10,
+            "will": 10
+          },
+          "requires": {},
+          "description": "An original convergence relic.",
+          "appearance": "a floating broken halo of black crystal"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "great-ape",
+      "name": "Great Ape",
+      "family": "saiyan",
+      "requires": {
+        "tags": [
+          "saiyan",
+          "tail",
+          "full-moon"
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "durability": 20
+      },
+      "cost": "Requires full moon; poor control below 60.",
+      "appearance": "a giant ape form with a brown tail",
+      "chance": 40
+    },
+    {
+      "id": "ssj",
+      "name": "Super Saiyan",
+      "family": "saiyan",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "saiyan"
+            ]
+          },
+          {
+            "min": {
+              "power": 55
+            }
+          },
+          {
+            "min": {
+              "will": 55
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 28,
+        "speed": 18
+      },
+      "cost": "Sustained ki drain.",
+      "appearance": "golden upright hair and a golden aura",
+      "chance": 50
+    },
+    {
+      "id": "ssj2",
+      "name": "Super Saiyan 2",
+      "family": "saiyan",
+      "requires": {
+        "min": {
+          "control": 65
+        }
+      },
+      "parents": [
+        "ssj"
+      ],
+      "bonus": {
+        "power": 38,
+        "speed": 25
+      },
+      "cost": "Higher ki drain.",
+      "appearance": "golden hair and crackling lightning",
+      "chance": 40
+    },
+    {
+      "id": "ssj3",
+      "name": "Super Saiyan 3",
+      "family": "saiyan",
+      "requires": {
+        "min": {
+          "control": 80
+        }
+      },
+      "parents": [
+        "ssj2"
+      ],
+      "bonus": {
+        "power": 48,
+        "speed": 30
+      },
+      "cost": "Severe stamina drain.",
+      "appearance": "very long golden hair and a fierce golden aura",
+      "chance": 20
+    },
+    {
+      "id": "ssj-god",
+      "name": "Super Saiyan God",
+      "family": "saiyan",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "saiyan",
+              "god-ki"
+            ]
+          },
+          {
+            "min": {
+              "control": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 45,
+        "speed": 35,
+        "control": 10
+      },
+      "cost": "Needs divine ki; independent of SSJ3.",
+      "appearance": "red hair and a calm crimson aura",
+      "chance": 40
+    },
+    {
+      "id": "ssj-blue",
+      "name": "Super Saiyan Blue",
+      "family": "saiyan",
+      "requires": {
+        "min": {
+          "control": 80
+        }
+      },
+      "parents": [
+        "ssj",
+        "ssj-god"
+      ],
+      "bonus": {
+        "power": 58,
+        "speed": 40
+      },
+      "cost": "Divine ki control and stamina management.",
+      "appearance": "cyan hair and a blue flame aura",
+      "chance": 25
+    },
+    {
+      "id": "ssj-blue-evolved",
+      "name": "Super Saiyan Blue Evolved",
+      "family": "saiyan",
+      "requires": {
+        "all": [
+          {
+            "min": {
+              "will": 90
+            }
+          },
+          {
+            "tags": [
+              "mastery"
+            ]
+          }
+        ]
+      },
+      "parents": [
+        "ssj-blue"
+      ],
+      "bonus": {
+        "power": 65,
+        "speed": 45
+      },
+      "cost": "Extreme energy expenditure.",
+      "appearance": "deep sapphire hair and dense blue light",
+      "chance": 15
+    },
+    {
+      "id": "golden-ape",
+      "name": "Golden Great Ape",
+      "family": "saiyan",
+      "requires": {},
+      "parents": [
+        "great-ape",
+        "ssj"
+      ],
+      "bonus": {
+        "power": 45,
+        "durability": 30
+      },
+      "cost": "GT-inspired alternate branch; requires lunar access.",
+      "appearance": "golden ape fur",
+      "chance": 30
+    },
+    {
+      "id": "ssj4",
+      "name": "Super Saiyan 4",
+      "family": "saiyan",
+      "requires": {
+        "min": {
+          "control": 80
+        }
+      },
+      "parents": [
+        "golden-ape"
+      ],
+      "bonus": {
+        "power": 55,
+        "speed": 35,
+        "durability": 25
+      },
+      "cost": "GT alternate continuity, normalized by FATEBOUND.",
+      "appearance": "crimson body fur, dark hair and a brown tail",
+      "chance": 25
+    },
+    {
+      "id": "legendary-ssj",
+      "name": "Legendary Super Saiyan",
+      "family": "saiyan",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "saiyan",
+              "legendary"
+            ]
+          },
+          {
+            "min": {
+              "will": 65
+            }
+          }
+        ]
+      },
+      "parents": [
+        "ssj"
+      ],
+      "bonus": {
+        "power": 65,
+        "durability": 30,
+        "control": -10
+      },
+      "cost": "Power surges threaten control.",
+      "appearance": "green-tinted upright hair and emerald aura",
+      "chance": 30
+    },
+    {
+      "id": "ui-sign",
+      "name": "Ultra Instinct Sign",
+      "family": "divine",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "ki",
+              "divine-training"
+            ]
+          },
+          {
+            "min": {
+              "control": 85
+            }
+          },
+          {
+            "min": {
+              "skill": 80
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "speed": 35,
+        "skill": 25
+      },
+      "cost": "Technique state, not a Saiyan racial evolution.",
+      "appearance": "silver eyes and a silver mist aura",
+      "chance": 15
+    },
+    {
+      "id": "ui",
+      "name": "Mastered Ultra Instinct",
+      "family": "divine",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "control": 95
+            }
+          }
+        ]
+      },
+      "parents": [
+        "ui-sign"
+      ],
+      "bonus": {
+        "speed": 50,
+        "skill": 35
+      },
+      "cost": "Calm concentration; limited duration.",
+      "appearance": "silver hair and a calm white aura",
+      "chance": 10
+    },
+    {
+      "id": "golden-frost",
+      "name": "Golden Form",
+      "family": "frost",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "frost"
+            ]
+          },
+          {
+            "min": {
+              "control": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 38,
+        "speed": 25
+      },
+      "cost": "Requires conditioning.",
+      "appearance": "polished golden bio-armor",
+      "chance": 35
+    },
+    {
+      "id": "black-frost",
+      "name": "Black Form",
+      "family": "frost",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "potential": 90
+            }
+          }
+        ]
+      },
+      "parents": [
+        "golden-frost"
+      ],
+      "bonus": {
+        "power": 60,
+        "durability": 35
+      },
+      "cost": "Extended mastery gate.",
+      "appearance": "black and silver bio-armor",
+      "chance": 15
+    },
+    {
+      "id": "namek-awaken",
+      "name": "Namekian Potential Unlocked",
+      "family": "namekian",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "namekian"
+            ]
+          },
+          {
+            "min": {
+              "will": 60
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "control": 15
+      },
+      "cost": "Requires earned potential awakening.",
+      "appearance": "a luminous green aura",
+      "chance": 40
+    },
+    {
+      "id": "orange-namek",
+      "name": "Orange Namekian",
+      "family": "namekian",
+      "requires": {
+        "tags": [
+          "divine-training"
+        ]
+      },
+      "parents": [
+        "namek-awaken"
+      ],
+      "bonus": {
+        "power": 50,
+        "durability": 40
+      },
+      "cost": "Divine catalyst.",
+      "appearance": "orange skin and a broad imposing frame",
+      "chance": 20
+    },
+    {
+      "id": "shikai",
+      "name": "Shikai",
+      "family": "shinigami",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "shinigami",
+              "sword-bond"
+            ]
+          },
+          {
+            "min": {
+              "control": 50
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 20,
+        "skill": 15
+      },
+      "cost": "Know and bond with the blade spirit.",
+      "appearance": "a released spirit sword",
+      "chance": 65
+    },
+    {
+      "id": "bankai",
+      "name": "Bankai",
+      "family": "shinigami",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "discipline"
+            ]
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          },
+          {
+            "min": {
+              "skill": 65
+            }
+          }
+        ]
+      },
+      "parents": [
+        "shikai"
+      ],
+      "bonus": {
+        "power": 40,
+        "skill": 25
+      },
+      "cost": "Spirit manifestation and mastery.",
+      "appearance": "an expanded spectral weapon and dramatic spirit armor",
+      "chance": 30
+    },
+    {
+      "id": "true-bankai",
+      "name": "True Bankai",
+      "family": "shinigami",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "soul-bond",
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "control": 90
+            }
+          }
+        ]
+      },
+      "parents": [
+        "bankai"
+      ],
+      "bonus": {
+        "power": 55,
+        "skill": 30
+      },
+      "cost": "Exceptional soul reconciliation; a FATEBOUND unlock rule.",
+      "appearance": "a reforged dual-aspect spirit weapon",
+      "chance": 15
+    },
+    {
+      "id": "hollow-mask",
+      "name": "Hollow Mask",
+      "family": "mask",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "shinigami",
+              "hollow"
+            ]
+          },
+          {
+            "min": {
+              "control": 60
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "speed": 20
+      },
+      "cost": "Inner Hollow control; temporary.",
+      "appearance": "a white bone mask with original markings",
+      "chance": 45
+    },
+    {
+      "id": "resurreccion",
+      "name": "Resurrección",
+      "family": "arrancar",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "arrancar"
+            ]
+          },
+          {
+            "min": {
+              "control": 55
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 32,
+        "durability": 20
+      },
+      "cost": "Release the sealed Hollow nature.",
+      "appearance": "bone armor and animalistic released features",
+      "chance": 50
+    },
+    {
+      "id": "segunda",
+      "name": "Segunda Etapa",
+      "family": "arrancar",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "potential": 90
+            }
+          }
+        ]
+      },
+      "parents": [
+        "resurreccion"
+      ],
+      "bonus": {
+        "power": 52,
+        "speed": 30
+      },
+      "cost": "Exceptional second release; rare fan-project access.",
+      "appearance": "elongated horns, shadow wings and pale bone armor",
+      "chance": 10
+    },
+    {
+      "id": "gillian",
+      "name": "Gillian",
+      "family": "hollow",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "hollow"
+            ]
+          },
+          {
+            "not": {
+              "tags": [
+                "shinigami"
+              ]
+            }
+          },
+          {
+            "min": {
+              "power": 45
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 15,
+        "durability": 20
+      },
+      "cost": "Retain an individual ego.",
+      "appearance": "a towering cloaked Hollow silhouette",
+      "chance": 60
+    },
+    {
+      "id": "adjuchas",
+      "name": "Adjuchas",
+      "family": "hollow",
+      "requires": {
+        "min": {
+          "will": 65
+        }
+      },
+      "parents": [
+        "gillian"
+      ],
+      "bonus": {
+        "power": 30,
+        "speed": 20
+      },
+      "cost": "Evolution requires a dominant identity.",
+      "appearance": "a compact bestial mask and armored limbs",
+      "chance": 40
+    },
+    {
+      "id": "vasto-lorde",
+      "name": "Vasto Lorde",
+      "family": "hollow",
+      "requires": {
+        "all": [
+          {
+            "min": {
+              "potential": 85
+            }
+          },
+          {
+            "min": {
+              "control": 70
+            }
+          }
+        ]
+      },
+      "parents": [
+        "adjuchas"
+      ],
+      "bonus": {
+        "power": 45,
+        "skill": 20
+      },
+      "cost": "Rare humanoid evolution.",
+      "appearance": "a sleek humanoid bone mask and white armor",
+      "chance": 20
+    },
+    {
+      "id": "arrancarization",
+      "name": "Arrancarization",
+      "family": "hollow",
+      "requires": {
+        "min": {
+          "control": 75
+        }
+      },
+      "parents": [
+        "vasto-lorde"
+      ],
+      "bonus": {
+        "power": 48,
+        "skill": 25
+      },
+      "cost": "Mask removal; grants the Arrancar tag for later release.",
+      "appearance": "a partial mask and sealed sword",
+      "chance": 30,
+      "tags": [
+        "arrancar"
+      ]
+    },
+    {
+      "id": "evolved-resurreccion",
+      "name": "Evolved Resurrección",
+      "family": "hollow",
+      "requires": {
+        "min": {
+          "control": 85
+        }
+      },
+      "parents": [
+        "arrancarization"
+      ],
+      "bonus": {
+        "power": 58,
+        "durability": 30
+      },
+      "cost": "Sealed former Hollow power released.",
+      "appearance": "an evolved bone-armored release",
+      "chance": 25
+    },
+    {
+      "id": "letz-stil",
+      "name": "Letzt Stil",
+      "family": "quincy",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "quincy",
+              "spirit-weapon"
+            ]
+          },
+          {
+            "min": {
+              "will": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 38,
+        "speed": 25
+      },
+      "cost": "Last-resort release; temporarily loses Quincy powers after battle.",
+      "appearance": "a brilliant one-wing reishi mantle",
+      "chance": 25
+    },
+    {
+      "id": "vollstandig",
+      "name": "Vollständig",
+      "family": "quincy",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "quincy",
+              "spirit-weapon",
+              "discipline"
+            ]
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 42,
+        "speed": 28
+      },
+      "cost": "Cannot stack with Letzt Stil; a trained alternative.",
+      "appearance": "blue reishi wings and a geometric halo",
+      "chance": 35
+    },
+    {
+      "id": "fullbring-complete",
+      "name": "Completed Fullbring",
+      "family": "fullbring",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "fullbringer",
+              "object-bond"
+            ]
+          },
+          {
+            "min": {
+              "control": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 30,
+        "skill": 25
+      },
+      "cost": "Deepened affinity with the focus object.",
+      "appearance": "spectral armor themed around the cherished object",
+      "chance": 40
+    },
+    {
+      "id": "sharingan",
+      "name": "Sharingan",
+      "family": "ocular",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "uchiha"
+            ]
+          },
+          {
+            "min": {
+              "will": 55
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "skill": 20,
+        "speed": 12
+      },
+      "cost": "Emotional awakening.",
+      "appearance": "red eyes with an original tomoe arrangement",
+      "chance": 55
+    },
+    {
+      "id": "mangekyo",
+      "name": "Mangekyo Sharingan",
+      "family": "ocular",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "resolve"
+            ]
+          },
+          {
+            "min": {
+              "will": 75
+            }
+          }
+        ]
+      },
+      "parents": [
+        "sharingan"
+      ],
+      "bonus": {
+        "skill": 35,
+        "power": 20
+      },
+      "cost": "Eye strain; vision deteriorates with use.",
+      "appearance": "intricately patterned red eyes",
+      "chance": 25
+    },
+    {
+      "id": "susanoo",
+      "name": "Susanoo",
+      "family": "susanoo",
+      "requires": {
+        "min": {
+          "control": 85
+        }
+      },
+      "parents": [
+        "mangekyo"
+      ],
+      "bonus": {
+        "durability": 35,
+        "power": 25
+      },
+      "cost": "Both-eye mastery; heavy chakra cost.",
+      "appearance": "a translucent armored guardian",
+      "chance": 20
+    },
+    {
+      "id": "byakugan",
+      "name": "Byakugan",
+      "family": "ocular",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "hyuga"
+            ]
+          },
+          {
+            "min": {
+              "control": 50
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "skill": 22,
+        "control": 15
+      },
+      "cost": "Broad perception with a blind spot.",
+      "appearance": "bright pale eyes and subtle temple veins",
+      "chance": 60
+    },
+    {
+      "id": "sage-mode",
+      "name": "Sage Mode",
+      "family": "sage",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "chakra",
+              "sage-training"
+            ]
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "skill": 20
+      },
+      "cost": "Must balance natural energy; recharge needed.",
+      "appearance": "natural-energy markings around the eyes",
+      "chance": 35
+    },
+    {
+      "id": "beast-cloak",
+      "name": "Tailed-Beast Cloak",
+      "family": "beast",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "chakra",
+              "jinchuriki"
+            ]
+          },
+          {
+            "min": {
+              "will": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 30,
+        "durability": 20
+      },
+      "cost": "Host control limits safe output.",
+      "appearance": "a flowing chakra cloak with spectral tails",
+      "chance": 50
+    },
+    {
+      "id": "beast-partnership",
+      "name": "Perfect Jinchuriki",
+      "family": "beast",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "control": 85
+            }
+          }
+        ]
+      },
+      "parents": [
+        "beast-cloak"
+      ],
+      "bonus": {
+        "power": 48,
+        "control": 20
+      },
+      "cost": "Requires mutual cooperation, represented by mastery.",
+      "appearance": "a harmonious golden chakra mantle",
+      "chance": 20
+    },
+    {
+      "id": "sulong",
+      "name": "Sulong",
+      "family": "mink",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mink",
+              "full-moon"
+            ]
+          },
+          {
+            "min": {
+              "control": 60
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "speed": 32,
+        "power": 25
+      },
+      "cost": "Moonlight required; exhaustion follows.",
+      "appearance": "long white fur and red eyes with electric arcs",
+      "chance": 45
+    },
+    {
+      "id": "zoan-hybrid",
+      "name": "Zoan Hybrid Form",
+      "family": "fruit",
+      "requires": {
+        "tags": [
+          "zoan"
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 22,
+        "durability": 18
+      },
+      "cost": "Fruit weakness remains.",
+      "appearance": "human and rolled fruit animal traits combined",
+      "chance": 65
+    },
+    {
+      "id": "fruit-awakening",
+      "name": "Devil Fruit Awakening",
+      "family": "fruit",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "fruit",
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "control": 85
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 35,
+        "skill": 30
+      },
+      "cost": "Body and mind catch up to the fruit; stamina cost.",
+      "appearance": "a swirling mantle reflecting the fruit power",
+      "chance": 20
+    },
+    {
+      "id": "advanced-haki",
+      "name": "Advanced Haki",
+      "family": "haki",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "haki",
+              "discipline"
+            ]
+          },
+          {
+            "min": {
+              "will": 80
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "skill": 25
+      },
+      "cost": "Advances only the rolled Haki category.",
+      "appearance": "flowing aura around hands and weapon",
+      "chance": 30
+    },
+    {
+      "id": "conqueror-coating",
+      "name": "Conqueror’s Coating",
+      "family": "haki",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "conqueror",
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "will": 90
+            }
+          }
+        ]
+      },
+      "parents": [
+        "advanced-haki"
+      ],
+      "bonus": {
+        "power": 40,
+        "will": 20
+      },
+      "cost": "Innate Conqueror’s Haki required.",
+      "appearance": "dark lightning around the weapon",
+      "chance": 15
+    },
+    {
+      "id": "nen-ren",
+      "name": "Refined Ren",
+      "family": "nen",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "nen-trained"
+            ]
+          },
+          {
+            "min": {
+              "control": 60
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 20,
+        "durability": 15
+      },
+      "cost": "Maintained aura output drains reserves.",
+      "appearance": "a dense controlled aura",
+      "chance": 50
+    },
+    {
+      "id": "nen-vow",
+      "name": "Binding Nen Covenant",
+      "family": "nen",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "hatsu",
+              "resolve"
+            ]
+          },
+          {
+            "min": {
+              "will": 80
+            }
+          }
+        ]
+      },
+      "parents": [
+        "nen-ren"
+      ],
+      "bonus": {
+        "power": 35,
+        "skill": 25
+      },
+      "cost": "Personal vow: breaking it removes the technique.",
+      "appearance": "a luminous vow sigil",
+      "chance": 20
+    },
+    {
+      "id": "six-eyes",
+      "name": "Six Eyes",
+      "family": "six-eyes",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "gojo"
+            ]
+          },
+          {
+            "min": {
+              "potential": 80
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "control": 35,
+        "skill": 25
+      },
+      "cost": "Exceptional inherited perception; not every Gojo inherits it.",
+      "appearance": "brilliant blue eyes with crystalline detail",
+      "chance": 8
+    },
+    {
+      "id": "reverse-curse",
+      "name": "Reverse Cursed Technique",
+      "family": "rct",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "cursed-energy"
+            ]
+          },
+          {
+            "not": {
+              "tags": [
+                "curse"
+              ]
+            }
+          },
+          {
+            "min": {
+              "control": 80
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "durability": 25,
+        "control": 15
+      },
+      "cost": "High energy cost; positive energy damages cursed spirits, who are excluded.",
+      "appearance": "a soft regenerative glow",
+      "chance": 25
+    },
+    {
+      "id": "domain",
+      "name": "Domain Expansion",
+      "family": "domain",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "cursed-energy",
+              "innate-technique"
+            ]
+          },
+          {
+            "min": {
+              "control": 85
+            }
+          },
+          {
+            "min": {
+              "skill": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "skill": 35,
+        "power": 20
+      },
+      "cost": "Technique burnout; barriers can clash or break.",
+      "appearance": "an original bounded symbolic landscape",
+      "chance": 20
+    },
+    {
+      "id": "spirit-dive",
+      "name": "Spirit Dive",
+      "family": "mana",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mana",
+              "spirit-bond",
+              "elemental-magic"
+            ]
+          },
+          {
+            "not": {
+              "tags": [
+                "anti-magic"
+              ]
+            }
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 35,
+        "speed": 25
+      },
+      "cost": "Elemental spirit synchronization.",
+      "appearance": "elemental wing armor",
+      "chance": 35
+    },
+    {
+      "id": "devil-union",
+      "name": "Devil Union",
+      "family": "devil",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mana",
+              "devil-pact"
+            ]
+          },
+          {
+            "min": {
+              "will": 80
+            }
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 40,
+        "durability": 25
+      },
+      "cost": "Time-limited pact synchronization.",
+      "appearance": "asymmetric black armor and devil horns",
+      "chance": 25
+    },
+    {
+      "id": "slayer-mark",
+      "name": "Demon Slayer Mark",
+      "family": "breathing",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "breath-trained"
+            ]
+          },
+          {
+            "min": {
+              "will": 75
+            }
+          },
+          {
+            "min": {
+              "power": 65
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "speed": 25
+      },
+      "cost": "Severe bodily strain and shortened lifespan.",
+      "appearance": "an original glowing facial mark",
+      "chance": 35
+    },
+    {
+      "id": "transparent-world",
+      "name": "Transparent World",
+      "family": "breathing",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "skill": 85
+            }
+          }
+        ]
+      },
+      "parents": [
+        "slayer-mark"
+      ],
+      "bonus": {
+        "skill": 40,
+        "speed": 30
+      },
+      "cost": "Focused perception, not invisibility.",
+      "appearance": "clear luminous eyes and subtle anatomical light motifs",
+      "chance": 20
+    },
+    {
+      "id": "demon-awaken",
+      "name": "Awakened Blood Art",
+      "family": "demon",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "demon",
+              "demon-art"
+            ]
+          },
+          {
+            "min": {
+              "will": 70
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 35,
+        "durability": 25
+      },
+      "cost": "Sunlight vulnerability remains.",
+      "appearance": "expanded demonic markings and sharpened horns",
+      "chance": 35
+    },
+    {
+      "id": "dragon-force",
+      "name": "Dragon Force",
+      "family": "guild",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "dragon-slaying"
+            ]
+          },
+          {
+            "min": {
+              "control": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 38,
+        "durability": 25
+      },
+      "cost": "Heavy magical expenditure.",
+      "appearance": "dragon scales and an elemental aura",
+      "chance": 30
+    },
+    {
+      "id": "satan-soul",
+      "name": "Satan Soul Take Over",
+      "family": "guild",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "takeover"
+            ]
+          },
+          {
+            "min": {
+              "will": 70
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 32,
+        "speed": 25
+      },
+      "cost": "Requires control of the taken form.",
+      "appearance": "original demonic armor and wings",
+      "chance": 30
+    },
+    {
+      "id": "chimera-release",
+      "name": "Chimera Release",
+      "family": "alchemy",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "chimera"
+            ]
+          },
+          {
+            "min": {
+              "will": 55
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 25,
+        "speed": 20
+      },
+      "cost": "Animal physiology becomes dominant.",
+      "appearance": "pronounced animal limbs and fur",
+      "chance": 45
+    },
+    {
+      "id": "aether-ascend",
+      "name": "Aether Ascendance",
+      "family": "aether",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "aether",
+              "mastery"
+            ]
+          },
+          {
+            "min": {
+              "control": 80
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 35,
+        "control": 25
+      },
+      "cost": "Original fantasy ascension; limited by reserves.",
+      "appearance": "floating luminous runes and spectral armor",
+      "chance": 25
+    },
+    {
+      "id": "moon-beast",
+      "name": "Moon Beast",
+      "family": "beast-fantasy",
+      "requires": {
+        "tags": [
+          "werewolf",
+          "full-moon"
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "power": 30,
+        "speed": 20
+      },
+      "cost": "Full moon required; control determines restraint.",
+      "appearance": "a towering wolf form",
+      "chance": 55
+    },
+    {
+      "id": "phoenix-rebirth",
+      "name": "Phoenix Rebirth",
+      "family": "phoenix",
+      "requires": {
+        "all": [
+          {
+            "tags": [
+              "phoenix"
+            ]
+          },
+          {
+            "min": {
+              "will": 75
+            }
+          }
+        ]
+      },
+      "parents": [],
+      "bonus": {
+        "durability": 40,
+        "power": 20
+      },
+      "cost": "One rebirth per encounter, followed by exhaustion.",
+      "appearance": "radiant orange feathered wings",
+      "chance": 30
+    }
+  ],
+  "affinities": [
+    {
+      "id": "ki",
+      "name": "Ki",
+      "universe": "db",
+      "weight": 1
+    },
+    {
+      "id": "reiryoku",
+      "name": "Reiryoku",
+      "universe": "bleach",
+      "weight": 1
+    },
+    {
+      "id": "chakra",
+      "name": "Chakra",
+      "universe": "naruto",
+      "weight": 1
+    },
+    {
+      "id": "haki",
+      "name": "Haki",
+      "universe": "op",
+      "weight": 1
+    },
+    {
+      "id": "nen",
+      "name": "Nen",
+      "universe": "hxh",
+      "weight": 1
+    },
+    {
+      "id": "cursed-energy",
+      "name": "Cursed energy",
+      "universe": "jjk",
+      "weight": 1
+    },
+    {
+      "id": "mana",
+      "name": "Mana",
+      "universe": "bc",
+      "weight": 1
+    },
+    {
+      "id": "breathing",
+      "name": "Breathing",
+      "universe": "ds",
+      "weight": 1
+    },
+    {
+      "id": "magic",
+      "name": "Guild magic",
+      "universe": "ft",
+      "weight": 1
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "universe": "fma",
+      "weight": 1
+    },
+    {
+      "id": "aether",
+      "name": "Aether",
+      "universe": "fantasy",
+      "weight": 1
+    }
+  ],
+  "rules": {
+    "version": 1,
+    "hybridUniverseWeight": 2,
+    "universeWeight": 10,
+    "crossoverWeight": 8,
+    "nativeWeight": 92,
+    "statCap": 100,
+    "maxActiveFormFamilies": 3,
+    "convergenceControlPenalty": 5,
+    "awakeningDormantLabel": "Potential remains dormant",
+    "incompatibilities": [
+      {
+        "tags": [
+          "quincy",
+          "hollow"
+        ],
+        "unless": "stabilized",
+        "description": "Hollow energy destabilizes Quincy souls until a soul anchor or reconciliation stabilizes them."
+      }
+    ],
+    "rating": {
+      "raw": {
+        "power": 0.6,
+        "durability": 0.4
+      },
+      "combat": {
+        "power": 0.25,
+        "speed": 0.2,
+        "durability": 0.15,
+        "control": 0.15,
+        "skill": 0.2,
+        "will": 0.05
+      },
+      "tiers": [
+        [
+          "D",
+          0
+        ],
+        [
+          "C",
+          35
+        ],
+        [
+          "B",
+          50
+        ],
+        [
+          "A",
+          65
+        ],
+        [
+          "S",
+          80
+        ],
+        [
+          "SS",
+          90
+        ]
+      ],
+      "formScale": 0.45
+    },
+    "policy": "Unofficial fan project. Franchise names belong to their respective owners. Crossovers, access gates, original techniques and combat normalization are FATEBOUND rules, not canonical claims."
+  }
+}

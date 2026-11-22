@@ -1,0 +1,62 @@
+import http from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+import {portraitPrompt,replayCharacter,validateCatalog} from './src/engine.js';
+const root=path.dirname(fileURLToPath(import.meta.url));
+const catalog=JSON.parse(await readFile(path.join(root,'data/catalog.json'),'utf8'));
+const errors=validateCatalog(catalog);if(errors.length)throw new Error(errors.join('\n'));
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.md':'text/plain; charset=utf-8'};
+export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.env.OPENAI_IMAGE_MODEL||'gpt-image-2',fetchImpl=fetch,portraitDir=path.join(root,'.runtime/portraits')}={}) {
+ let busy=false,lastGeneration=0;
+ return http.createServer(async(req,res)=>{
+  const json=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Referrer-Policy','same-origin');
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  try {
+   const url=new URL(req.url,'http://localhost');
+   if(url.pathname==='/api/config'&&req.method==='GET')return json(200,{portraitsEnabled:!!apiKey});
+   if(url.pathname==='/api/portrait'&&req.method==='POST'){
+    const host=req.headers.host;
+    if(!host||!/^((localhost|127\.0\.0\.1)(:\d+)?)$/.test(host))return json(403,{error:'Portrait generation is available on the local server only.'});
+    if(req.headers.origin&&req.headers.origin!==`http://${host}`)return json(403,{error:'Origin is not allowed.'});
+    if(!String(req.headers['content-type']).startsWith('application/json'))return json(415,{error:'JSON body required.'});
+    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>65536)return json(413,{error:'Character record is too large.'});}
+    let character;try{character=replayCharacter(catalog,JSON.parse(body));}catch{return json(400,{error:'Invalid or incomplete character record.'});}
+    const prompt=portraitPrompt(catalog,character),hash=createHash('sha256').update(model+'\n'+prompt).digest('hex');
+    const file=path.join(portraitDir,hash+'.png');
+    try{await readFile(file);return json(200,{url:`/portraits/${hash}.png`,cached:true});}catch{}
+    if(!apiKey)return json(503,{error:'AI portraits are not configured. Set OPENAI_API_KEY on the local server, then restart it. Your character is already saved.'});
+    if(busy||Date.now()-lastGeneration<30000)return json(429,{error:'Another portrait is generating or cooling down. Please retry shortly.'});
+    busy=true;lastGeneration=Date.now();
+    try {
+     const response=await fetchImpl('https://api.openai.com/v1/images/generations',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,prompt,n:1,size:'1024x1536',quality:'medium',output_format:'png'}),signal:AbortSignal.timeout(180000)});
+     if(!response.ok)return json(502,{error:`Image service could not complete the portrait (HTTP ${response.status}). Your character is safe; try again later.`});
+     const output=await response.json(),encoded=output.data?.[0]?.b64_json;
+     if(typeof encoded!=='string')return json(502,{error:'Image service returned no portrait.'});
+     const bytes=Buffer.from(encoded,'base64');
+     if(bytes.length>20_000_000||bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')return json(502,{error:'Image service returned an invalid PNG.'});
+     await mkdir(portraitDir,{recursive:true});await writeFile(file,bytes);
+     return json(200,{url:`/portraits/${hash}.png`,cached:false});
+    } finally {busy=false;}
+   }
+   if(!['GET','HEAD'].includes(req.method))return json(405,{error:'Method not allowed'});
+   let relative=decodeURIComponent(url.pathname);
+   let file;
+   if(relative==='/')file=path.join(root,'index.html');
+   else if(/^\/portraits\/[a-f0-9]{64}\.png$/.test(relative))file=path.join(portraitDir,path.basename(relative));
+   else {
+    if(!/^\/(public|src|data|docs)\/[a-zA-Z0-9_./-]+$/.test(relative)||relative.split('/').includes('..'))return json(404,{error:'Not found'});
+    if(relative.startsWith('/data/')&&relative!=='/data/catalog.json')return json(404,{error:'Not found'});
+    file=path.resolve(root,'.'+relative);if(!file.startsWith(root+path.sep))return json(404,{error:'Not found'});
+   }
+   const data=await readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:data);
+  } catch(error){if(error.code==='ENOENT')return json(404,{error:'Not found'});return json(500,{error:'The request could not be completed. Please retry.'});}
+ });
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const server=createServer(),port=Number(process.env.PORT||4173);
+ server.listen(port,'127.0.0.1',()=>console.log(`FATEBOUND ready at http://localhost:${port}`));
+}
