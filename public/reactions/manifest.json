@@ -1,0 +1,2682 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "disbelief",
+      "label": "Absolute disbelief",
+      "priority": 91,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "probability",
+            "op": "lte",
+            "value": 0.001
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "disbelief-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.jpg",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "NAH WHAT THE FUCK IS {result}",
+            "{chance}. check his hard drive.",
+            "WHO LET BRO COOK"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "disbelief-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "{chance}. check his hard drive.",
+            "NAH WHAT THE FUCK IS {result}",
+            "WHO LET BRO COOK"
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "disbelief-durability-shock",
+          "family": "durability-shock",
+          "src": "/public/reactions/memes/durability-shock.jpg",
+          "poster": "/public/reactions/memes/durability-shock.jpg",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied wheel screenshot showing outerversal durability",
+          "captions": [
+            "WHO LET BRO COOK",
+            "NAH WHAT THE FUCK IS {result}",
+            "{chance}. check his hard drive."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 48,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "screen-shake"
+        },
+        {
+          "id": "user-disbelief-headset-disbelief",
+          "family": "user-headset-disbelief",
+          "src": "/public/reactions/user/headset-disbelief.png",
+          "poster": "/public/reactions/user/headset-disbelief.png",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A person wearing headphones recoils with wide eyes and an open mouth",
+          "captions": [
+            "NAH WHAT THE FUCK IS {result}",
+            "{chance}. BRO SAW THE SCRIPT."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded headset-disbelief image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "user-disbelief-hollow-tears",
+          "family": "user-hollow-tears",
+          "src": "/public/reactions/user/hollow-tears.png",
+          "poster": "/public/reactions/user/hollow-tears.png",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A gray hand-drawn face with hollow eyes and blue tears",
+          "captions": [
+            "{chance}. THE WHEEL HAS LOST ITS FUCKING MIND.",
+            "i have no reaction image strong enough for {result}."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded hollow-tears image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "user-disbelief-cap-disbelief",
+          "family": "user-cap-disbelief",
+          "src": "/public/reactions/user/cap-disbelief.png",
+          "poster": "/public/reactions/user/cap-disbelief.png",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A person in a backward cap reacts with wide eyes and an open mouth",
+          "captions": [
+            "WHO LET BRO COOK",
+            "{result}? CHECK THE FUCKING REPLAY."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "screen-shake"
+        },
+        {
+          "id": "user-disbelief-headset-baffled",
+          "family": "user-headset-baffled",
+          "src": "/public/reactions/user/headset-baffled.png",
+          "poster": "/public/reactions/user/headset-baffled.png",
+          "sound": "/public/reactions/disbelief.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A headset-wearing person looks upward in baffled disbelief",
+          "captions": [
+            "WHAT THE FUCK IS THIS RNG",
+            "{chance}. GET THE DEVS IN HERE."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "disbelief",
+          "tags": [
+            "rare",
+            "unexpectedStory"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        }
+      ]
+    },
+    {
+      "id": "lucky",
+      "label": "Insanely lucky rolls",
+      "priority": 60,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "rare",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "lucky-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.webm",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "THE GLAZING IS NOW MANDATORY",
+            "{result}. the agenda survives.",
+            "rng has this man on payroll"
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Camera-motion webm edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "video",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "lucky-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.gif",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "{result}. the agenda survives.",
+            "THE GLAZING IS NOW MANDATORY",
+            "rng has this man on payroll"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
+          },
+          "mediaType": "gif",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "lucky-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 8000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "rng has this man on payroll",
+            "THE GLAZING IS NOW MANDATORY",
+            "{result}. the agenda survives."
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        },
+        {
+          "id": "user-lucky-headset-disbelief",
+          "family": "user-headset-disbelief",
+          "src": "/public/reactions/user/headset-disbelief.png",
+          "poster": "/public/reactions/user/headset-disbelief.png",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A person wearing headphones recoils with wide eyes and an open mouth",
+          "captions": [
+            "THE WHEEL JUST PICKED ITS FAVORITE",
+            "{result}. THE GLAZING STARTS NOW."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded headset-disbelief image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "user-lucky-anything-possible",
+          "family": "user-anything-possible",
+          "src": "/public/reactions/user/anything-possible.png",
+          "poster": "/public/reactions/user/anything-possible.png",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "An athlete celebrates beneath the words Anything is possible",
+          "captions": [
+            "AIN'T NO FUCKING WAY",
+            "{result}. ANYTHING IS POSSIBLE."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "user-lucky-comeback-cheer",
+          "family": "user-comeback-cheer",
+          "src": "/public/reactions/user/comeback-cheer.png",
+          "poster": "/public/reactions/user/comeback-cheer.png",
+          "sound": "/public/reactions/lucky.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A long-haired person raises both arms in celebration above Yeah baby text",
+          "captions": [
+            "YEAH BABY. THAT'S MY GOAT.",
+            "{result}. THE AGENDA SURVIVES."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "lucky",
+          "tags": [
+            "rare"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        }
+      ]
+    },
+    {
+      "id": "terrible",
+      "label": "Terrible rolls / generational fumble",
+      "priority": 40,
+      "cooldown": 5,
+      "when": {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+      },
+      "assets": [
+        {
+          "id": "terrible-worst-race",
+          "family": "worst-race",
+          "src": "/public/reactions/memes/worst-race.jpg",
+          "poster": "/public/reactions/memes/worst-race.jpg",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied frame of a man laughing at a terrible character roll",
+          "captions": [
+            "GENERATIONAL FUMBLE",
+            "{result}. bro is fucking cooked.",
+            "negative aura. no refund."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 6,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        },
+        {
+          "id": "terrible-dog-side-eye",
+          "family": "dog-side-eye",
+          "src": "/public/reactions/memes/dog-side-eye.gif",
+          "poster": "/public/reactions/memes/dog-side-eye.jpg",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A poodle gives a side-eye while eating ice cream",
+          "captions": [
+            "{result}. bro is fucking cooked.",
+            "GENERATIONAL FUMBLE",
+            "negative aura. no refund."
+          ],
+          "license": {
+            "name": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg",
+            "author": "Lee Riley",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          "mediaType": "gif",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "terrible-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "negative aura. no refund.",
+            "GENERATIONAL FUMBLE",
+            "{result}. bro is fucking cooked."
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "user-terrible-tiny-violin",
+          "family": "user-tiny-violin",
+          "src": "/public/reactions/user/tiny-violin.png",
+          "poster": "/public/reactions/user/tiny-violin.png",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A tiny wide-eyed hamster beside a miniature violin",
+          "captions": [
+            "the world's smallest violin for the world's biggest fumble",
+            "{result}. soundtrack to getting cooked."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded tiny-violin image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        },
+        {
+          "id": "user-terrible-rainy-regret",
+          "family": "user-rainy-regret",
+          "src": "/public/reactions/user/rainy-regret.png",
+          "poster": "/public/reactions/user/rainy-regret.png",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A dejected cartoon squid sits against a brick wall in the rain",
+          "captions": [
+            "BRO ROLLED THE DEPRESSION ARC",
+            "{result}. even the filler episodes were better."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded rainy-regret image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "user-terrible-exhausted-sponge",
+          "family": "user-exhausted-sponge",
+          "src": "/public/reactions/user/exhausted-sponge.png",
+          "poster": "/public/reactions/user/exhausted-sponge.png",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A cartoon sponge with a deeply exhausted, wrinkled expression",
+          "captions": [
+            "{result}. I'M SO FUCKING TIRED.",
+            "the wheel has a personal problem with this man."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded exhausted-sponge image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "user-terrible-hollow-tears",
+          "family": "user-hollow-tears",
+          "src": "/public/reactions/user/hollow-tears.png",
+          "poster": "/public/reactions/user/hollow-tears.png",
+          "sound": "/public/reactions/terrible.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A gray hand-drawn face with hollow eyes and blue tears",
+          "captions": [
+            "GENERATIONAL FUMBLE. NO REDEMPTION EPISODE.",
+            "{result}. it might actually be over."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded hollow-tears image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "terrible",
+          "tags": [
+            "bad",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        }
+      ]
+    },
+    {
+      "id": "comeback",
+      "label": "Unexpected comebacks",
+      "priority": 93,
+      "cooldown": 5,
+      "when": {
+        "metric": "recovery",
+        "op": "eq",
+        "value": 1
+      },
+      "assets": [
+        {
+          "id": "comeback-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.webm",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/comeback.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "WE ARE SO FUCKING BACK",
+            "I NEVER DOUBTED HIM. delete my last posts.",
+            "{result}. the apology form is open.",
+            "Remember {callback}? Yeah. Delete the fucking slander."
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Camera-motion webm edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "video",
+          "category": "comeback",
+          "tags": [
+            "recovery"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        },
+        {
+          "id": "comeback-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.gif",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/comeback.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "I NEVER DOUBTED HIM. delete my last posts.",
+            "WE ARE SO FUCKING BACK",
+            "{result}. the apology form is open.",
+            "Remember {callback}? Yeah. Delete the fucking slander."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
+          },
+          "mediaType": "gif",
+          "category": "comeback",
+          "tags": [
+            "recovery"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "comeback-celebration",
+          "family": "celebration",
+          "src": "/public/reactions/memes/celebration.jpg",
+          "poster": "/public/reactions/memes/celebration.jpg",
+          "sound": "/public/reactions/comeback.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "manga",
+          "alt": "User-supplied wheel screenshot showing a godly weapon",
+          "captions": [
+            "{result}. the apology form is open.",
+            "WE ARE SO FUCKING BACK",
+            "I NEVER DOUBTED HIM. delete my last posts.",
+            "Remember {callback}? Yeah. Delete the fucking slander."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/comeback-arc/celebration.jpg",
+            "author": "@divinewheel99",
+            "referenceVideo": "4:10",
+            "timestampSeconds": 225,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "comeback",
+          "tags": [
+            "recovery"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "user-comeback-anything-possible",
+          "family": "user-anything-possible",
+          "src": "/public/reactions/user/anything-possible.png",
+          "poster": "/public/reactions/user/anything-possible.png",
+          "sound": "/public/reactions/comeback.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "An athlete celebrates beneath the words Anything is possible",
+          "captions": [
+            "WE WERE NEVER FINISHED",
+            "the apology needs to be as loud as the disrespect.",
+            "Remember {callback}? Yeah. Delete the fucking slander."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "comeback",
+          "tags": [
+            "recovery"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        },
+        {
+          "id": "user-comeback-comeback-cheer",
+          "family": "user-comeback-cheer",
+          "src": "/public/reactions/user/comeback-cheer.png",
+          "poster": "/public/reactions/user/comeback-cheer.png",
+          "sound": "/public/reactions/comeback.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A long-haired person raises both arms in celebration above Yeah baby text",
+          "captions": [
+            "THE COMEBACK IS FUCKING REAL",
+            "{result}. I NEVER DOUBTED HIM. DELETE MY POSTS.",
+            "Remember {callback}? Yeah. Delete the fucking slander."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "comeback",
+          "tags": [
+            "recovery"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        }
+      ]
+    },
+    {
+      "id": "overpowered",
+      "label": "Overpowered characters",
+      "priority": 80,
+      "cooldown": 5,
+      "when": {
+        "metric": "crossed80",
+        "op": "eq",
+        "value": 1
+      },
+      "assets": [
+        {
+          "id": "overpowered-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.jpg",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/overpowered.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "WHO THE FUCK BALANCED THIS",
+            "combat {combat}. your goat is getting folded.",
+            "the power scalers are typing…"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "overpowered",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "overpowered-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.jpg",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/overpowered.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "combat {combat}. your goat is getting folded.",
+            "WHO THE FUCK BALANCED THIS",
+            "the power scalers are typing…"
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "image",
+          "category": "overpowered",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "overpowered-cosmic-character",
+          "family": "cosmic-character",
+          "src": "/public/reactions/memes/cosmic-character.jpg",
+          "poster": "/public/reactions/memes/cosmic-character.jpg",
+          "sound": "/public/reactions/overpowered.wav",
+          "durationMs": 8000,
+          "motion": "rise",
+          "style": "cinematic",
+          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
+          "captions": [
+            "the power scalers are typing…",
+            "WHO THE FUCK BALANCED THIS",
+            "combat {combat}. your goat is getting folded."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 102,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "overpowered",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "animated-lightning"
+        },
+        {
+          "id": "user-overpowered-unblinking-stare",
+          "family": "user-unblinking-stare",
+          "src": "/public/reactions/user/unblinking-stare.png",
+          "poster": "/public/reactions/user/unblinking-stare.png",
+          "sound": "/public/reactions/overpowered.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A bald man stares directly into the camera with raised eyebrows",
+          "captions": [
+            "combat {combat}. you got something to tell us?",
+            "the balance team is outside your house."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded unblinking-stare image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "overpowered",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "user-overpowered-court-shot",
+          "family": "user-court-shot",
+          "src": "/public/reactions/user/court-shot.png",
+          "poster": "/public/reactions/user/court-shot.png",
+          "sound": "/public/reactions/overpowered.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "An athlete on a basketball court holds an exaggerated fiery ball",
+          "captions": [
+            "COMBAT {combat}. YOUR GOAT IS GETTING FOLDED.",
+            "the power scalers are writing a resignation letter."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "overpowered",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        }
+      ]
+    },
+    {
+      "id": "contradiction",
+      "label": "Contradictory attributes / absurdity",
+      "priority": 75,
+      "cooldown": 5,
+      "when": {
+        "metric": "newContradiction",
+        "op": "eq",
+        "value": 1
+      },
+      "assets": [
+        {
+          "id": "contradiction-dog-side-eye",
+          "family": "dog-side-eye",
+          "src": "/public/reactions/memes/dog-side-eye.jpg",
+          "poster": "/public/reactions/memes/dog-side-eye.jpg",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A poodle gives a side-eye while eating ice cream",
+          "captions": [
+            "{gap}-POINT GAP. ALL AURA, NO FUNDAMENTALS",
+            "built like a final boss. fights like a loading screen.",
+            "this build was assembled in a discord argument"
+          ],
+          "license": {
+            "name": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg",
+            "author": "Lee Riley",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "contradiction-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "manga",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "built like a final boss. fights like a loading screen.",
+            "{gap}-POINT GAP. ALL AURA, NO FUNDAMENTALS",
+            "this build was assembled in a discord argument"
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "contradiction-worst-race",
+          "family": "worst-race",
+          "src": "/public/reactions/memes/worst-race.jpg",
+          "poster": "/public/reactions/memes/worst-race.jpg",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied frame of a man laughing at a terrible character roll",
+          "captions": [
+            "this build was assembled in a discord argument",
+            "{gap}-POINT GAP. ALL AURA, NO FUNDAMENTALS",
+            "built like a final boss. fights like a loading screen."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 6,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "user-contradiction-unblinking-stare",
+          "family": "user-unblinking-stare",
+          "src": "/public/reactions/user/unblinking-stare.png",
+          "poster": "/public/reactions/user/unblinking-stare.png",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A bald man stares directly into the camera with raised eyebrows",
+          "captions": [
+            "{gap}-point gap. explain yourself.",
+            "{result}. bro cannot be serious."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded unblinking-stare image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "user-contradiction-exhausted-sponge",
+          "family": "user-exhausted-sponge",
+          "src": "/public/reactions/user/exhausted-sponge.png",
+          "poster": "/public/reactions/user/exhausted-sponge.png",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A cartoon sponge with a deeply exhausted, wrinkled expression",
+          "captions": [
+            "{gap}-POINT GAP. THIS BUILD RUNS ON THREE HOURS OF SLEEP.",
+            "built different. unfortunately."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded exhausted-sponge image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "user-contradiction-headset-baffled",
+          "family": "user-headset-baffled",
+          "src": "/public/reactions/user/headset-baffled.png",
+          "poster": "/public/reactions/user/headset-baffled.png",
+          "sound": "/public/reactions/contradiction.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A headset-wearing person looks upward in baffled disbelief",
+          "captions": [
+            "{gap}-POINT GAP. WHO BUILT THIS SHIT?",
+            "this character was assembled in a discord argument."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "contradiction",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        }
+      ]
+    },
+    {
+      "id": "embarrassing",
+      "label": "Embarrassing outcomes / negative aura",
+      "priority": 70,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "miss",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "metric": "priorMisses",
+                "op": "gte",
+                "value": 1
+              },
+              {
+                "metric": "combat",
+                "op": "gte",
+                "value": 75
+              }
+            ]
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "embarrassing-worst-race",
+          "family": "worst-race",
+          "src": "/public/reactions/memes/worst-race.jpg",
+          "poster": "/public/reactions/memes/worst-race.jpg",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied frame of a man laughing at a terrible character roll",
+          "captions": [
+            "DELETE THE VOD",
+            "{result}. hall of fame sell job.",
+            "bro trained for twelve episodes to do THAT"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 6,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        },
+        {
+          "id": "embarrassing-dog-side-eye",
+          "family": "dog-side-eye",
+          "src": "/public/reactions/memes/dog-side-eye.gif",
+          "poster": "/public/reactions/memes/dog-side-eye.jpg",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "A poodle gives a side-eye while eating ice cream",
+          "captions": [
+            "{result}. hall of fame sell job.",
+            "DELETE THE VOD",
+            "bro trained for twelve episodes to do THAT"
+          ],
+          "license": {
+            "name": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg",
+            "author": "Lee Riley",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          "mediaType": "gif",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "embarrassing-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "bro trained for twelve episodes to do THAT",
+            "DELETE THE VOD",
+            "{result}. hall of fame sell job."
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "user-embarrassing-unblinking-stare",
+          "family": "user-unblinking-stare",
+          "src": "/public/reactions/user/unblinking-stare.png",
+          "poster": "/public/reactions/user/unblinking-stare.png",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A bald man stares directly into the camera with raised eyebrows",
+          "captions": [
+            "we all saw that.",
+            "{result}. look me in the eyes and say that again."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded unblinking-stare image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        },
+        {
+          "id": "user-embarrassing-tiny-violin",
+          "family": "user-tiny-violin",
+          "src": "/public/reactions/user/tiny-violin.png",
+          "poster": "/public/reactions/user/tiny-violin.png",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A tiny wide-eyed hamster beside a miniature violin",
+          "captions": [
+            "a moment of silence for this fucking build",
+            "{result}. the violin budget was bigger than the stats."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded tiny-violin image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "user-embarrassing-rainy-regret",
+          "family": "user-rainy-regret",
+          "src": "/public/reactions/user/rainy-regret.png",
+          "poster": "/public/reactions/user/rainy-regret.png",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A dejected cartoon squid sits against a brick wall in the rain",
+          "captions": [
+            "DELETE THE VOD. DELETE THE CHARACTER.",
+            "all that training just to become a background character."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded rainy-regret image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        },
+        {
+          "id": "user-embarrassing-hollow-tears",
+          "family": "user-hollow-tears",
+          "src": "/public/reactions/user/hollow-tears.png",
+          "poster": "/public/reactions/user/hollow-tears.png",
+          "sound": "/public/reactions/embarrassing.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A gray hand-drawn face with hollow eyes and blue tears",
+          "captions": [
+            "THE AGENDA DIED ON LIVE TELEVISION",
+            "negative aura. compound interest."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded hollow-tears image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "embarrassing",
+          "tags": [
+            "miss",
+            "negative-aura"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "grayscale-disappointment"
+        }
+      ]
+    },
+    {
+      "id": "aura",
+      "label": "Aura farming",
+      "priority": 55,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "newAura",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 65
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "aura-cosmic-character",
+          "family": "cosmic-character",
+          "src": "/public/reactions/memes/cosmic-character.jpg",
+          "poster": "/public/reactions/memes/cosmic-character.jpg",
+          "sound": "/public/reactions/aura.wav",
+          "durationMs": 8000,
+          "motion": "rise",
+          "style": "cinematic",
+          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
+          "captions": [
+            "THE ROOM WENT QUIET",
+            "AURA IS NOT A STAT. IT IS A WARNING.",
+            "NO SPEECH. NO SECOND PHASE."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 102,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "aura",
+          "tags": [],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "animated-lightning"
+        },
+        {
+          "id": "aura-silhouette",
+          "family": "worst-race",
+          "src": "/public/reactions/memes/silhouette.jpg",
+          "poster": "/public/reactions/memes/silhouette.jpg",
+          "sound": "/public/reactions/aura.wav",
+          "durationMs": 8000,
+          "motion": "rise",
+          "style": "cinematic",
+          "alt": "User-supplied silhouette and laughing reaction frame",
+          "captions": [
+            "AURA IS NOT A STAT. IT IS A WARNING.",
+            "THE ROOM WENT QUIET",
+            "NO SPEECH. NO SECOND PHASE."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/silhouette.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 6,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "aura",
+          "tags": [],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        },
+        {
+          "id": "aura-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.jpg",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/aura.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "NO SPEECH. NO SECOND PHASE.",
+            "THE ROOM WENT QUIET",
+            "AURA IS NOT A STAT. IT IS A WARNING."
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "image",
+          "category": "aura",
+          "tags": [],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "cosmic-explosion"
+        },
+        {
+          "id": "user-aura-court-shot",
+          "family": "user-court-shot",
+          "src": "/public/reactions/user/court-shot.png",
+          "poster": "/public/reactions/user/court-shot.png",
+          "sound": "/public/reactions/aura.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "An athlete on a basketball court holds an exaggerated fiery ball",
+          "captions": [
+            "THE AGENDA HAS BECOME REAL",
+            "NO SPEECH. JUST AURA."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "aura",
+          "tags": [],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "animated-lightning"
+        }
+      ]
+    },
+    {
+      "id": "streak",
+      "label": "Consecutive rare rolls",
+      "priority": 95,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "rareStreak",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "streak-repeat-shock",
+          "family": "repeat-shock",
+          "src": "/public/reactions/memes/repeat-shock.jpg",
+          "poster": "/public/reactions/memes/repeat-shock.jpg",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied wheel screenshot showing an outerversal endurance roll",
+          "captions": [
+            "{streak} RARES. AGAIN, MOTHERFUCKER?",
+            "THE RNG ALLEGATIONS ARE NEVER GOING AWAY",
+            "the wheel is an unpaid glazer"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/repeat-shock.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 57,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "screen-shake"
+        },
+        {
+          "id": "streak-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.gif",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "THE RNG ALLEGATIONS ARE NEVER GOING AWAY",
+            "{streak} RARES. AGAIN, MOTHERFUCKER?",
+            "the wheel is an unpaid glazer"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
+          },
+          "mediaType": "gif",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "streak-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.jpg",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "the wheel is an unpaid glazer",
+            "{streak} RARES. AGAIN, MOTHERFUCKER?",
+            "THE RNG ALLEGATIONS ARE NEVER GOING AWAY"
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "image",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "user-streak-cap-disbelief",
+          "family": "user-cap-disbelief",
+          "src": "/public/reactions/user/cap-disbelief.png",
+          "poster": "/public/reactions/user/cap-disbelief.png",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A person in a backward cap reacts with wide eyes and an open mouth",
+          "captions": [
+            "{streak} RARES. WHAT IS THIS RNG?",
+            "AGAIN? BRO HAS ADMIN PERMISSIONS."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "screen-shake"
+        },
+        {
+          "id": "user-streak-headset-baffled",
+          "family": "user-headset-baffled",
+          "src": "/public/reactions/user/headset-baffled.png",
+          "poster": "/public/reactions/user/headset-baffled.png",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A headset-wearing person looks upward in baffled disbelief",
+          "captions": [
+            "HOW IS THIS {streak} RARES IN A ROW",
+            "the wheel is an unpaid glazer."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "user-streak-court-shot",
+          "family": "user-court-shot",
+          "src": "/public/reactions/user/court-shot.png",
+          "poster": "/public/reactions/user/court-shot.png",
+          "sound": "/public/reactions/streak.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "An athlete on a basketball court holds an exaggerated fiery ball",
+          "captions": [
+            "HOW DOES HE KEEP DOING IT",
+            "{streak} RARES. HE DOES NOT MISS."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded reference-collage.png",
+            "changes": "Contact-sheet panel extracted without retouching"
+          },
+          "mediaType": "image",
+          "category": "streak",
+          "tags": [
+            "streak"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        }
+      ]
+    },
+    {
+      "id": "broken",
+      "label": "Completely broken builds",
+      "priority": 100,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 90
+          },
+          {
+            "metric": "families",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "any": [
+              {
+                "metric": "crossed90",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "all": [
+                  {
+                    "metric": "families",
+                    "op": "gte",
+                    "value": 2
+                  },
+                  {
+                    "metric": "previousFamilies",
+                    "op": "lte",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "assets": [
+        {
+          "id": "broken-cosmic-character",
+          "family": "cosmic-character",
+          "src": "/public/reactions/memes/cosmic-character.jpg",
+          "poster": "/public/reactions/memes/cosmic-character.jpg",
+          "sound": "/public/reactions/broken.wav",
+          "durationMs": 8000,
+          "motion": "rise",
+          "style": "cinematic",
+          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
+          "captions": [
+            "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
+            "combat {combat}. power scaling has left the chat.",
+            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 102,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "broken",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "cosmic-explosion"
+        },
+        {
+          "id": "broken-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.gif",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/broken.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "combat {combat}. power scaling has left the chat.",
+            "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
+            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM"
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
+          },
+          "mediaType": "gif",
+          "category": "broken",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "reality-distortion"
+        },
+        {
+          "id": "broken-durability-shock",
+          "family": "durability-shock",
+          "src": "/public/reactions/memes/durability-shock.jpg",
+          "poster": "/public/reactions/memes/durability-shock.jpg",
+          "sound": "/public/reactions/broken.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "manga",
+          "alt": "User-supplied wheel screenshot showing outerversal durability",
+          "captions": [
+            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM",
+            "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
+            "combat {combat}. power scaling has left the chat."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 48,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "broken",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "animated-lightning"
+        },
+        {
+          "id": "user-broken-headset-disbelief",
+          "family": "user-headset-disbelief",
+          "src": "/public/reactions/user/headset-disbelief.png",
+          "poster": "/public/reactions/user/headset-disbelief.png",
+          "sound": "/public/reactions/broken.wav",
+          "durationMs": 8000,
+          "motion": "impact",
+          "style": "raw",
+          "alt": "A person wearing headphones recoils with wide eyes and an open mouth",
+          "captions": [
+            "WHO THE FUCK BALANCED THIS",
+            "combat {combat}. THIS IS A BUG REPORT."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "author": "User-supplied meme",
+            "source": "User-uploaded headset-disbelief image",
+            "changes": "Original uploaded image bytes preserved"
+          },
+          "mediaType": "image",
+          "category": "broken",
+          "tags": [
+            "powerful"
+          ],
+          "weight": 3,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "cosmic-explosion"
+        }
+      ]
+    },
+    {
+      "id": "mastermind",
+      "label": "Mastermind",
+      "priority": 82,
+      "cooldown": 5,
+      "when": {
+        "any": [
+          {
+            "metric": "newSynergy",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "all": [
+              {
+                "metric": "strategic",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "metric": "combatGain",
+                "op": "gte",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "seedCategory": "lucky",
+      "seedCaptions": [
+        "ALL PART OF THE FUCKING PLAN.",
+        "{result}. the agenda has a spreadsheet.",
+        "{race} mains are calling this skill."
+      ],
+      "presets": [
+        "freeze-frame",
+        "dramatic-zoom",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "newSynergy",
+        "strategic"
+      ],
+      "assets": [
+        {
+          "id": "mastermind-lucky-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.webm",
+          "poster": "/public/reactions/memes/lebron.jpg",
+          "sound": "/public/reactions/mastermind.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
+          "captions": [
+            "ALL PART OF THE FUCKING PLAN.",
+            "{result}. the agenda has a spreadsheet.",
+            "{race} mains are calling this skill."
+          ],
+          "license": {
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Camera-motion webm edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
+          },
+          "mediaType": "video",
+          "category": "mastermind",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "bass-impact"
+        },
+        {
+          "id": "mastermind-lucky-strength-disbelief",
+          "family": "strength-disbelief",
+          "src": "/public/reactions/memes/strength-disbelief.gif",
+          "poster": "/public/reactions/memes/strength-disbelief.jpg",
+          "sound": "/public/reactions/mastermind.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
+          "captions": [
+            "ALL PART OF THE FUCKING PLAN.",
+            "{result}. the agenda has a spreadsheet.",
+            "{race} mains are calling this skill."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 33,
+            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
+          },
+          "mediaType": "gif",
+          "category": "mastermind",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "dramatic-zoom"
+        },
+        {
+          "id": "mastermind-lucky-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/mastermind.wav",
+          "durationMs": 8000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "ALL PART OF THE FUCKING PLAN.",
+            "{result}. the agenda has a spreadsheet.",
+            "{race} mains are calling this skill."
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "mastermind",
+          "tags": [
+            "rare"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "golden-shockwave"
+        }
+      ]
+    },
+    {
+      "id": "overconfidence",
+      "label": "Overconfidence",
+      "priority": 79,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "glassCannon",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "metric": "combatGain",
+                "op": "gte",
+                "value": 3
+              },
+              {
+                "metric": "bad",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "seedCategory": "contradiction",
+      "seedCaptions": [
+        "Nah, I'd win.",
+        "Final boss damage. Wet paper durability.",
+        "{race} brought an ego to a durability check."
+      ],
+      "presets": [
+        "freeze-frame",
+        "awkward-silence",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "glassCannon"
+      ],
+      "assets": [
+        {
+          "id": "overconfidence-contradiction-dog-side-eye",
+          "family": "dog-side-eye",
+          "src": "/public/reactions/memes/dog-side-eye.jpg",
+          "poster": "/public/reactions/memes/dog-side-eye.jpg",
+          "sound": "/public/reactions/overconfidence.wav",
+          "durationMs": 6000,
+          "motion": "freeze",
+          "style": "deadpan",
+          "alt": "A poodle gives a side-eye while eating ice cream",
+          "captions": [
+            "Nah, I'd win.",
+            "Final boss damage. Wet paper durability.",
+            "{race} brought an ego to a durability check."
+          ],
+          "license": {
+            "name": "CC BY-SA 3.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg",
+            "author": "Lee Riley",
+            "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/3.0/"
+          },
+          "mediaType": "image",
+          "category": "overconfidence",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "awkward-silence"
+        },
+        {
+          "id": "overconfidence-contradiction-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
+          "sound": "/public/reactions/overconfidence.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "manga",
+          "alt": "A gray cat staring directly at the viewer",
+          "captions": [
+            "Nah, I'd win.",
+            "Final boss damage. Wet paper durability.",
+            "{race} brought an ego to a durability check."
+          ],
+          "license": {
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
+          },
+          "mediaType": "image",
+          "category": "overconfidence",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "freeze-frame"
+        },
+        {
+          "id": "overconfidence-contradiction-worst-race",
+          "family": "worst-race",
+          "src": "/public/reactions/memes/worst-race.jpg",
+          "poster": "/public/reactions/memes/worst-race.jpg",
+          "sound": "/public/reactions/overconfidence.wav",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "fried",
+          "alt": "User-supplied frame of a man laughing at a terrible character roll",
+          "captions": [
+            "Nah, I'd win.",
+            "Final boss damage. Wet paper durability.",
+            "{race} brought an ego to a durability check."
+          ],
+          "license": {
+            "name": "User-provided media; third-party rights unverified",
+            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+            "author": "@wheel.of.luck",
+            "referenceVideo": "2:05",
+            "timestampSeconds": 6,
+            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+          },
+          "mediaType": "image",
+          "category": "overconfidence",
+          "tags": [
+            "newContradiction",
+            "crossover"
+          ],
+          "weight": 1,
+          "cooldown": 5,
+          "wheelCategories": [
+            "*"
+          ],
+          "raceConditions": {},
+          "preset": "meme-cutaway"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "three-roll-fumble",
+      "category": "terrible",
+      "priority": 94,
+      "when": {
+        "metric": "badStreak",
+        "op": "gte",
+        "value": 3
+      }
+    },
+    {
+      "id": "wasted-bloodline",
+      "category": "terrible",
+      "priority": 86,
+      "when": {
+        "all": [
+          {
+            "metric": "powerfulOrigin",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative-aura",
+      "category": "embarrassing",
+      "priority": 72,
+      "when": {
+        "metric": "auraDelta",
+        "op": "lte",
+        "value": -1000
+      }
+    },
+    {
+      "id": "unexpected-crossover",
+      "category": "contradiction",
+      "priority": 88,
+      "when": {
+        "all": [
+          {
+            "metric": "unexpectedStory",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "storyTags",
+            "op": "includes",
+            "value": "crossover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comedic-callback",
+      "category": "comeback",
+      "priority": 96,
+      "when": {
+        "all": [
+          {
+            "metric": "recovery",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "comedicMoments",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "aura-surge",
+      "category": "aura",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "metric": "auraDelta",
+            "op": "gte",
+            "value": 4000
+          },
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 65
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "saiyan-missed-awakening",
+      "category": "embarrassing",
+      "priority": 84,
+      "when": {
+        "all": [
+          {
+            "metric": "bloodlines",
+            "op": "includes",
+            "value": "saiyan"
+          },
+          {
+            "metric": "wheelCategory",
+            "op": "eq",
+            "value": "awakening"
+          },
+          {
+            "metric": "miss",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-twist",
+      "category": "disbelief",
+      "priority": 89,
+      "when": {
+        "all": [
+          {
+            "metric": "unexpectedStory",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-collapse",
+      "category": "terrible",
+      "priority": 87,
+      "when": {
+        "metric": "combatGain",
+        "op": "lte",
+        "value": -5
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "sourceArchive": "FATEBOUND-reaction-packs.zip",
+  "authorization": "User explicitly requested using the supplied images; unverified rights remain unverified.",
+  "sources": {
+    "cat-stare": {
+      "name": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+      "author": "Rosendahl",
+      "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    "dog-side-eye": {
+      "name": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg",
+      "author": "Lee Riley",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "lebron": {
+      "name": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+      "author": "Keith Allison",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    "strength-disbelief": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 33
+    },
+    "durability-shock": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 48
+    },
+    "repeat-shock": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/repeat-shock.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 57
+    },
+    "worst-race": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 6
+    },
+    "dog-stare": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/unhinged-memes/dog-stare.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 39
+    },
+    "confused-dog": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/unhinged-memes/confused-dog.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 66
+    },
+    "anime-scream": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/anime-agenda/anime-scream.jpg",
+      "author": "@divinewheel99",
+      "referenceVideo": "4:10",
+      "timestampSeconds": 10
+    },
+    "basketball-moon": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/anime-agenda/basketball-moon.jpg",
+      "author": "@divinewheel99",
+      "referenceVideo": "4:10",
+      "timestampSeconds": 15
+    },
+    "cat-smirk": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/cat-smirk.jpg",
+      "author": "@divinewheel99",
+      "referenceVideo": "4:10",
+      "timestampSeconds": 130
+    },
+    "celebration": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/comeback-arc/celebration.jpg",
+      "author": "@divinewheel99",
+      "referenceVideo": "4:10",
+      "timestampSeconds": 225
+    },
+    "silhouette": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/silhouette.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 6
+    },
+    "cosmic-character": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 102
+    },
+    "aura-silhouette": {
+      "name": "User-provided media; third-party rights unverified",
+      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
+      "author": "@wheel.of.luck",
+      "referenceVideo": "2:05",
+      "timestampSeconds": 6,
+      "changes": "Isolated alpha matte; background and overlaid text removed. Original Canvas lightning and eye glow added during playback."
+    }
+  },
+  "notes": "Misnamed cat/dog/basketball ZIP files show wheels. Animals and basketball sourced separately. No generated expression pack ships. GIF/WebM files are camera edits of stills, not recovered source clips. CSS manga treatment is not a licensed manga panel."
+}

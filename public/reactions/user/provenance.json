@@ -1,0 +1,162 @@
+{
+  "source": "User-uploaded images in this conversation: Use these assets as well",
+  "notes": "Six unique standalone uploads plus five extracted contact-sheet panels. The identical crying-face upload and repeated stare panel are not counted twice. Images retained as provided; third-party rights unverified.",
+  "assets": [
+    {
+      "id": "headset-disbelief",
+      "file": "/public/reactions/user/headset-disbelief.png",
+      "sha256": "a66112e704acd00165e5031cda185bd0fe9c708e01d1d37becbaa366ded34118",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded headset-disbelief image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "unblinking-stare",
+      "file": "/public/reactions/user/unblinking-stare.png",
+      "sha256": "0a23f38989055dd3d154e4007cd653741d86a3509da26814cf3ff49651d01478",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded unblinking-stare image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "tiny-violin",
+      "file": "/public/reactions/user/tiny-violin.png",
+      "sha256": "c58eb3e129535259df1de2f3fabbb19f1ae2640f5c4212836cabd89d2d46193a",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded tiny-violin image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "rainy-regret",
+      "file": "/public/reactions/user/rainy-regret.png",
+      "sha256": "8d92d21cce177165cbe516065c25c1834992b831834dd48419f502cbc2ef8a4b",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded rainy-regret image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "exhausted-sponge",
+      "file": "/public/reactions/user/exhausted-sponge.png",
+      "sha256": "4ea451f223dd5fbf86c030b804907ec5fd5a92c4756429d3ce7709cb84cd8fa8",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded exhausted-sponge image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "hollow-tears",
+      "file": "/public/reactions/user/hollow-tears.png",
+      "sha256": "fa953efcb05017ff9fcb9184d2c1204f01fb6c4189b17bc50da4df5a3edf359e",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded hollow-tears image",
+        "changes": "Original uploaded image bytes preserved"
+      }
+    },
+    {
+      "id": "anything-possible",
+      "file": "/public/reactions/user/anything-possible.png",
+      "sha256": "9581266dac0ecf18856623becf41b58b9467de66af21bea9ea68ca678eead9a9",
+      "crop": [
+        147,
+        88,
+        250,
+        252
+      ],
+      "original": "design/reaction-packs/user/reference-collage.png",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded reference-collage.png",
+        "changes": "Contact-sheet panel extracted without retouching"
+      }
+    },
+    {
+      "id": "cap-disbelief",
+      "file": "/public/reactions/user/cap-disbelief.png",
+      "sha256": "03ef87f15f6d8390c9c2e3a83dd21ddd034919632487272bf96d84b65df7cd44",
+      "crop": [
+        405,
+        88,
+        251,
+        252
+      ],
+      "original": "design/reaction-packs/user/reference-collage.png",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded reference-collage.png",
+        "changes": "Contact-sheet panel extracted without retouching"
+      }
+    },
+    {
+      "id": "comeback-cheer",
+      "file": "/public/reactions/user/comeback-cheer.png",
+      "sha256": "585f603712af1c566f79dde3359d90bd7573a2f47b1657e892411c7168262386",
+      "crop": [
+        664,
+        88,
+        251,
+        252
+      ],
+      "original": "design/reaction-packs/user/reference-collage.png",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded reference-collage.png",
+        "changes": "Contact-sheet panel extracted without retouching"
+      }
+    },
+    {
+      "id": "headset-baffled",
+      "file": "/public/reactions/user/headset-baffled.png",
+      "sha256": "5d9543b31864a966b1fc81fa7fa818ea1bb41765b04e096e0a944a7c8cfdfe5a",
+      "crop": [
+        405,
+        369,
+        251,
+        251
+      ],
+      "original": "design/reaction-packs/user/reference-collage.png",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded reference-collage.png",
+        "changes": "Contact-sheet panel extracted without retouching"
+      }
+    },
+    {
+      "id": "court-shot",
+      "file": "/public/reactions/user/court-shot.png",
+      "sha256": "f6ab626857d403e94096f70df002301fd5351a36edf26368ac48425c6024c892",
+      "crop": [
+        664,
+        369,
+        251,
+        251
+      ],
+      "original": "design/reaction-packs/user/reference-collage.png",
+      "license": {
+        "name": "User-provided media; third-party rights unverified",
+        "author": "User-supplied meme",
+        "source": "User-uploaded reference-collage.png",
+        "changes": "Contact-sheet panel extracted without retouching"
+      }
+    }
+  ]
+}
