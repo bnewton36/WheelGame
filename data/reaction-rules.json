@@ -1,0 +1,526 @@
+{
+  "version": 2,
+  "categories": [
+    {
+      "id": "disbelief",
+      "label": "Absolute disbelief",
+      "priority": 91,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "probability",
+            "op": "lte",
+            "value": 0.001
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "presets": [
+        "meme-cutaway",
+        "freeze-frame",
+        "screen-shake"
+      ],
+      "assetTags": [
+        "rare",
+        "unexpectedStory"
+      ]
+    },
+    {
+      "id": "lucky",
+      "label": "Insanely lucky rolls",
+      "priority": 60,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "rare",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "presets": [
+        "bass-impact",
+        "dramatic-zoom",
+        "golden-shockwave"
+      ],
+      "assetTags": [
+        "rare"
+      ]
+    },
+    {
+      "id": "terrible",
+      "label": "Terrible rolls / generational fumble",
+      "priority": 40,
+      "cooldown": 5,
+      "when": {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+      },
+      "presets": [
+        "grayscale-disappointment",
+        "awkward-silence",
+        "freeze-frame"
+      ],
+      "assetTags": [
+        "bad",
+        "negative-aura"
+      ]
+    },
+    {
+      "id": "comeback",
+      "label": "Unexpected comebacks",
+      "priority": 93,
+      "cooldown": 5,
+      "when": {
+        "metric": "recovery",
+        "op": "eq",
+        "value": 1
+      },
+      "presets": [
+        "golden-shockwave",
+        "bass-impact",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "overpowered",
+      "label": "Overpowered characters",
+      "priority": 80,
+      "cooldown": 5,
+      "when": {
+        "metric": "crossed80",
+        "op": "eq",
+        "value": 1
+      },
+      "presets": [
+        "dramatic-zoom",
+        "bass-impact",
+        "animated-lightning"
+      ],
+      "assetTags": [
+        "powerful"
+      ]
+    },
+    {
+      "id": "contradiction",
+      "label": "Contradictory attributes / absurdity",
+      "priority": 75,
+      "cooldown": 5,
+      "when": {
+        "metric": "newContradiction",
+        "op": "eq",
+        "value": 1
+      },
+      "presets": [
+        "awkward-silence",
+        "freeze-frame",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "newContradiction",
+        "crossover"
+      ]
+    },
+    {
+      "id": "embarrassing",
+      "label": "Embarrassing outcomes / negative aura",
+      "priority": 70,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "miss",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "metric": "priorMisses",
+                "op": "gte",
+                "value": 1
+              },
+              {
+                "metric": "combat",
+                "op": "gte",
+                "value": 75
+              }
+            ]
+          }
+        ]
+      },
+      "presets": [
+        "grayscale-disappointment",
+        "awkward-silence",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "miss",
+        "negative-aura"
+      ]
+    },
+    {
+      "id": "aura",
+      "label": "Aura farming",
+      "priority": 55,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "newAura",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 65
+          }
+        ]
+      },
+      "presets": [
+        "animated-lightning",
+        "golden-shockwave",
+        "cosmic-explosion"
+      ],
+      "assetTags": []
+    },
+    {
+      "id": "streak",
+      "label": "Consecutive rare rolls",
+      "priority": 95,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "rareStreak",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      },
+      "presets": [
+        "screen-shake",
+        "dramatic-zoom",
+        "bass-impact"
+      ],
+      "assetTags": [
+        "streak"
+      ]
+    },
+    {
+      "id": "broken",
+      "label": "Completely broken builds",
+      "priority": 100,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 90
+          },
+          {
+            "metric": "families",
+            "op": "gte",
+            "value": 2
+          },
+          {
+            "any": [
+              {
+                "metric": "crossed90",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "all": [
+                  {
+                    "metric": "families",
+                    "op": "gte",
+                    "value": 2
+                  },
+                  {
+                    "metric": "previousFamilies",
+                    "op": "lte",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "presets": [
+        "cosmic-explosion",
+        "reality-distortion",
+        "animated-lightning"
+      ],
+      "assetTags": [
+        "powerful"
+      ]
+    },
+    {
+      "id": "mastermind",
+      "label": "Mastermind",
+      "priority": 82,
+      "cooldown": 5,
+      "when": {
+        "any": [
+          {
+            "metric": "newSynergy",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "all": [
+              {
+                "metric": "strategic",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "metric": "combatGain",
+                "op": "gte",
+                "value": 3
+              }
+            ]
+          }
+        ]
+      },
+      "seedCategory": "lucky",
+      "seedCaptions": [
+        "ALL PART OF THE FUCKING PLAN.",
+        "{result}. the agenda has a spreadsheet.",
+        "{race} mains are calling this skill."
+      ],
+      "presets": [
+        "freeze-frame",
+        "dramatic-zoom",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "newSynergy",
+        "strategic"
+      ]
+    },
+    {
+      "id": "overconfidence",
+      "label": "Overconfidence",
+      "priority": 79,
+      "cooldown": 5,
+      "when": {
+        "all": [
+          {
+            "metric": "glassCannon",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "metric": "combatGain",
+                "op": "gte",
+                "value": 3
+              },
+              {
+                "metric": "bad",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "seedCategory": "contradiction",
+      "seedCaptions": [
+        "Nah, I'd win.",
+        "Final boss damage. Wet paper durability.",
+        "{race} brought an ego to a durability check."
+      ],
+      "presets": [
+        "freeze-frame",
+        "awkward-silence",
+        "meme-cutaway"
+      ],
+      "assetTags": [
+        "glassCannon"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "three-roll-fumble",
+      "category": "terrible",
+      "priority": 94,
+      "when": {
+        "metric": "badStreak",
+        "op": "gte",
+        "value": 3
+      }
+    },
+    {
+      "id": "wasted-bloodline",
+      "category": "terrible",
+      "priority": 86,
+      "when": {
+        "all": [
+          {
+            "metric": "powerfulOrigin",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative-aura",
+      "category": "embarrassing",
+      "priority": 72,
+      "when": {
+        "metric": "auraDelta",
+        "op": "lte",
+        "value": -1000
+      }
+    },
+    {
+      "id": "unexpected-crossover",
+      "category": "contradiction",
+      "priority": 88,
+      "when": {
+        "all": [
+          {
+            "metric": "unexpectedStory",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "storyTags",
+            "op": "includes",
+            "value": "crossover"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comedic-callback",
+      "category": "comeback",
+      "priority": 96,
+      "when": {
+        "all": [
+          {
+            "metric": "recovery",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "comedicMoments",
+            "op": "gte",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "aura-surge",
+      "category": "aura",
+      "priority": 85,
+      "when": {
+        "all": [
+          {
+            "metric": "auraDelta",
+            "op": "gte",
+            "value": 4000
+          },
+          {
+            "metric": "combat",
+            "op": "gte",
+            "value": 65
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "saiyan-missed-awakening",
+      "category": "embarrassing",
+      "priority": 84,
+      "when": {
+        "all": [
+          {
+            "metric": "bloodlines",
+            "op": "includes",
+            "value": "saiyan"
+          },
+          {
+            "metric": "wheelCategory",
+            "op": "eq",
+            "value": "awakening"
+          },
+          {
+            "metric": "miss",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-twist",
+      "category": "disbelief",
+      "priority": 89,
+      "when": {
+        "all": [
+          {
+            "metric": "unexpectedStory",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-collapse",
+      "category": "terrible",
+      "priority": 87,
+      "when": {
+        "metric": "combatGain",
+        "op": "lte",
+        "value": -5
+      }
+    }
+  ]
+}

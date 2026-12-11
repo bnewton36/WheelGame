@@ -1,7 +1,12 @@
 import {mkdir,copyFile,cp,readFile} from 'node:fs/promises';
 import {validateCatalog} from '../src/engine.js';
+import {validateReactions} from '../src/reactions.js';
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
 const errors=validateCatalog(catalog);if(errors.length)throw new Error(errors.join('\n'));
+const reactions=JSON.parse(await readFile('public/reactions/manifest.json','utf8'));
+const reactionErrors=validateReactions(reactions);if(reactionErrors.length)throw new Error(reactionErrors.join('\n'));
+for(const asset of reactions.categories.flatMap(c=>c.assets))for(const file of [asset.src,asset.poster,asset.sound].filter(Boolean))await readFile('.'+file);
+await readFile('public/reactions/memes/aura-silhouette.png');
 await mkdir('dist',{recursive:true});
 await copyFile('index.html','dist/index.html');
 for(const folder of ['public','src','docs'])await cp(folder,`dist/${folder}`,{recursive:true});
