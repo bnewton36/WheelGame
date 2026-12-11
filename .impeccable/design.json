@@ -3,6 +3,18 @@
   "generatedAt": "2026-11-22T19:35:42.387Z",
   "title": "Design System: FATEBOUND",
   "extensions": {
+    "reactionMedia": {
+      "surface": "Forge cut-ins",
+      "updated": "2026-12-08",
+      "treatments": ["raw", "deadpan", "fried", "agenda", "manga", "cinematic"],
+      "colors": {"backdrop": "#080b16df", "stage": "#08090c", "common": "#b7c5da", "rare": "#80eaff", "legendary": "#ffd77b", "mythic": "#b59aff", "memeYellow": "#f4ff54"},
+      "maxWidth": "760px",
+      "maxHeight": "94dvh",
+      "cinematicTransitionMs": 750,
+      "cinematicMinimumMs": 4200,
+      "reducedMotion": "Static poster, no camera or Canvas animation",
+      "mediaProvenance": "public/reactions/memes/provenance.json"
+    },
     "colorMeta": {
       "blue": {
         "role": "primary",

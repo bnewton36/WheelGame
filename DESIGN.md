@@ -202,6 +202,16 @@ Toasts sit at the bottom-right with 24px edge offsets, narrowing to 16px offsets
 
 ## Do's and Don'ts
 
+### Reaction cut-ins (December 2026 extension)
+
+The user's requested identity for reactions is the contrast between rough internet meme comedy and intimidating anime power-scaling sequences. The bright Forge workspace remains intact. Reactions temporarily take focus in a native dialog, with an always-available Skip action and Escape support.
+
+The 57-entry curated library mixes supplied compressed frames, human reactions, cartoon memes, public-domain/CC-licensed animals and NBA photography. Raw frames use black letterboxing, deadpan memes put lowercase copy on a white caption field, deep-fried memes exaggerate saturation and contrast with yellow text, agenda posts use an italic caption and gold edge, and manga-inspired treatment uses monochrome contrast. Explicit captions, profanity and playful roasting belong to this surface. Do not replace this variety with a uniform generated expression pack. Uploaded originals retain their aspect ratio; repeated copies share one rotation family rather than getting extra weight.
+
+Rare successful outcomes transition after 750ms into a silhouette isolated from the supplied ZIP frame, with original Canvas branching lightning, energy rings, glowing eyes and a dramatic centered title. Common, rare, legendary and mythic effects use gray, cyan, gold and violet respectively; probability labels remain explicit. The media region is contained at 44–48dvh, the dialog at 94dvh, and the credits remain reachable. Reduced motion uses still posters and no animated Canvas. Sound is opt-in, with volume and a persistent mute choice.
+
+Reaction studio includes previews and a local IndexedDB import workflow for images, GIFs, videos, posters and sound. Captions are plain text. User-supplied and licensed provenance remain distinguishable; credits appear adjacent to playback and in `docs/REACTIONS.md`. No rights clearance is inferred from the ZIP's filenames.
+
 ### Do:
 
 - **Do** keep outcome swatches synchronized with the wheel's ordered palette.

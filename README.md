@@ -6,6 +6,8 @@ A local, data-driven anime and fantasy character generator. This repository was 
 
 ## Run
 
+The Forge includes a skippable, history-based meme reaction engine: 63 choices across 12 categories, supplied reaction frames and memes, credited animal/NBA imagery, GIF/WebM edits, sound, and rare-outcome cinematic aura. Open **Reactions on** to preview or import your own media. See [the library guide and asset credits](docs/REACTIONS.md). Supplied media has unverified third-party rights; no publication is performed.
+
 Requires Node.js 22 or newer. No runtime dependencies are needed.
 
 ```powershell
@@ -55,3 +57,5 @@ Edit `data/authoring.mjs`, then run `npm run catalog` and `npm test`. The author
 This is an unofficial fan project with original interface art and generated character designs. Recognizable franchise names belong to their respective owners; no official affiliation is claimed. Crossovers, numerical balancing, inherited access gates, and original techniques are FATEBOUND rules. Mythic Realms and Riftborn are original settings. Dragon Ball GT forms are a separate alternate-continuity branch.
 
 Combat scores normalize gameplay; they are not canonical power rankings or physical measurements. Transformation costs are described but there is no battle simulator. Characters are stored per browser/origin, with no cloud sync or account system.
+
+Reaction developer tools: open **Reactions > Developer lab** to audition individual assets, captions, all 11 presets and sounds, or inspect weighted rule selection against editable build context. See [the reaction library guide](docs/REACTIONS.md).
