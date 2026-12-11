@@ -7,14 +7,15 @@ import {portraitPrompt,replayCharacter,validateCatalog} from './src/engine.js';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const catalog=JSON.parse(await readFile(path.join(root,'data/catalog.json'),'utf8'));
 const errors=validateCatalog(catalog);if(errors.length)throw new Error(errors.join('\n'));
-const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.md':'text/plain; charset=utf-8'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg','.m4a':'audio/mp4','.aac':'audio/aac','.flac':'audio/flac','.md':'text/plain; charset=utf-8'};
+Object.assign(types,{'.jpg':'image/jpeg','.jpeg':'image/jpeg'});
 export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.env.OPENAI_IMAGE_MODEL||'gpt-image-2',fetchImpl=fetch,portraitDir=path.join(root,'.runtime/portraits')}={}) {
  let busy=false,lastGeneration=0;
  return http.createServer(async(req,res)=>{
   const json=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
   try {
    const url=new URL(req.url,'http://localhost');
    if(url.pathname==='/api/config'&&req.method==='GET')return json(200,{portraitsEnabled:!!apiKey});
@@ -52,7 +53,15 @@ export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.en
     if(relative.startsWith('/data/')&&relative!=='/data/catalog.json')return json(404,{error:'Not found'});
     file=path.resolve(root,'.'+relative);if(!file.startsWith(root+path.sep))return json(404,{error:'Not found'});
    }
-   const data=await readFile(file);res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:data);
+   const data=await readFile(file),headers={'Content-Type':types[path.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-cache','Accept-Ranges':'bytes'};
+   const range=req.headers.range;
+   if(range){
+    const match=/^bytes=(\d*)-(\d*)$/.exec(range);let start,end;
+    if(match&&(match[1]||match[2])){start=match[1]?Number(match[1]):Math.max(0,data.length-Number(match[2]));end=match[1]?(match[2]?Math.min(Number(match[2]),data.length-1):data.length-1):data.length-1;}
+    if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>end||start>=data.length){res.writeHead(416,{...headers,'Content-Range':`bytes */${data.length}`});return res.end();}
+    res.writeHead(206,{...headers,'Content-Range':`bytes ${start}-${end}/${data.length}`,'Content-Length':end-start+1});return res.end(req.method==='HEAD'?undefined:data.subarray(start,end+1));
+   }
+   res.writeHead(200,{...headers,'Content-Length':data.length});res.end(req.method==='HEAD'?undefined:data);
   } catch(error){if(error.code==='ENOENT')return json(404,{error:'Not found'});return json(500,{error:'The request could not be completed. Please retry.'});}
  });
 }

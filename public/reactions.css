@@ -1,0 +1,95 @@
+#reaction-settings{width:min(720px,calc(100% - 32px));max-height:90dvh;padding:24px;border:0;color:#18233d;background:#fff}
+.reaction-settings-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;position:sticky;top:-24px;z-index:2;background:#fff;padding-block:14px}
+.reaction-settings-heading h2{margin:0;font-size:24px}
+.reaction-lab{margin-top:24px;border-top:1px solid #d6dce7;padding-top:18px}
+.reaction-lab>summary{cursor:pointer;font-weight:750;min-height:44px;line-height:1.5}
+.reaction-lab>summary span{display:block;color:#536077;font-size:13px;font-weight:400;margin-left:18px}
+.reaction-lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.reaction-lab-grid .reaction-field{margin:10px 0}
+.reaction-lab-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.reaction-lab h3{margin-top:32px}
+.reaction-field textarea{width:100%;min-height:180px;resize:vertical;font:12px/1.6 ui-monospace,monospace;border:1px solid #a7b2c6;border-radius:8px;padding:12px;color:#18233d;background:#f7f9fd;tab-size:2;caret-color:#243b87}
+.reaction-rule-trace{padding:0;list-style:none;font-size:13px}
+.reaction-rule-trace>li{border-top:1px solid #d6dce7;padding:12px 8px;overflow-wrap:anywhere}
+.reaction-rule-trace>li[data-winner=true]{background:#e8eefc;color:#182f74}
+.reaction-rule-trace summary{cursor:pointer;line-height:1.5}
+.reaction-rule-trace ul{padding:12px 0 0 18px;line-height:1.6}
+[data-rule-status]{overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:600px){.reaction-lab-grid{grid-template-columns:1fr}.reaction-settings-heading{top:-20px}}
+#reaction-settings p{line-height:1.5}
+.reaction-check{display:flex;align-items:center;gap:12px;margin:18px 0;cursor:pointer}
+.reaction-check input{width:20px;height:20px;min-height:20px;accent-color:#243b87}
+.reaction-field{display:grid;gap:8px;margin:20px 0;font-weight:600}
+.reaction-field span{font-size:12px;font-weight:400;color:#536077}
+.reaction-field input,.reaction-field select{width:100%;min-width:0;accent-color:#243b87}
+.reaction-setting-note{font-size:13px;color:#536077;margin:10px 0 16px}
+#reaction-settings hr{border:0;border-top:1px solid #d6dce7;margin:24px 0}
+#reaction-settings a{color:#243b87;text-underline-offset:4px}
+.reaction-import-details{border-block:1px solid #d6dce7;margin:24px 0;padding:16px 0}
+.reaction-import-details summary{cursor:pointer;font-weight:700;min-height:28px}
+.reaction-imports{padding:0;list-style:none}
+.reaction-imports li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #d6dce7;padding:10px 0;font-size:13px}
+.reaction-imports span{overflow-wrap:anywhere}
+[data-import-status]{margin-top:12px;font-size:14px}
+#reaction-dialog{--aura:#b7c5da;width:min(760px,calc(100% - 32px));max-width:none;max-height:94dvh;overflow:auto;padding:0;border:0;background:#08090c;color:#fff;box-shadow:0 20px 80px #02030ac0}
+#reaction-dialog::backdrop{background:#080b16df}
+#reaction-dialog[data-rarity=rare]{--aura:#80eaff}
+#reaction-dialog[data-rarity=legendary]{--aura:#ffd77b}
+#reaction-dialog[data-rarity=mythic]{--aura:#b59aff}
+.reaction-top,.reaction-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px}
+.reaction-top{border-bottom:1px solid #303642}
+.reaction-top>span{color:#dce3ef;font-size:12px;font-weight:600}
+#reaction-dialog button{min-height:44px;border:1px solid #657082;border-radius:4px;background:#171d29;color:#fff;padding:8px 14px;flex-shrink:0;font:inherit;cursor:pointer}
+#reaction-dialog button:hover{background:#303b4e}
+#reaction-dialog button:focus-visible{outline:3px solid #ffdc80;outline-offset:3px}
+.reaction-frame{position:relative;height:min(44dvh,420px);overflow:hidden;background:#030405}
+.reaction-media{height:100%;width:100%;overflow:hidden}
+.reaction-media>img,.reaction-media>video{display:block;width:100%;height:100%;object-fit:contain}
+.reaction-energy{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reaction-letterbox{pointer-events:none;position:absolute;inset:0;border-block:0 solid #030405;transition:border-width .3s ease-out}
+.reaction-copy{padding:18px 22px 8px}
+#reaction-caption{font-size:clamp(24px,4.2vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:850;text-wrap:balance;color:#fff;overflow-wrap:anywhere}
+#reaction-detail{margin:0;color:#cad3e3;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.reaction-bottom{font-size:12px;color:#d4def2;min-height:62px;flex-wrap:wrap}
+.reaction-bottom [data-playback-status]{flex:1}
+.reaction-credit{display:block;padding:0 18px 12px;color:#aebbd0;font-size:11px;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+#reaction-dialog[data-style=deadpan] .reaction-copy{background:#f5f5f5;padding:14px 20px}
+#reaction-dialog[data-style=deadpan] #reaction-caption{color:#111;font-size:clamp(23px,3.8vw,33px);font-weight:700;letter-spacing:0;text-transform:lowercase}
+#reaction-dialog[data-style=deadpan] #reaction-detail{color:#414955}
+#reaction-dialog[data-style=fried] .reaction-media{filter:saturate(2.1) contrast(1.45)}
+#reaction-dialog[data-style=fried] #reaction-caption{color:#f4ff54;text-transform:uppercase;transform:rotate(-1deg)}
+#reaction-dialog[data-style=agenda] .reaction-copy{border-top:5px solid #f3c74d}
+#reaction-dialog[data-style=agenda] #reaction-caption{font-style:italic;text-transform:uppercase}
+#reaction-dialog[data-style=manga] .reaction-media{filter:grayscale(1) contrast(1.8)}
+#reaction-dialog[data-style=manga] .reaction-copy{border-block:3px solid #fff}
+#reaction-dialog[data-style=cinematic] .reaction-top>span{color:var(--aura)}
+#reaction-dialog[data-style=cinematic] .reaction-frame{height:min(48dvh,450px)}
+#reaction-dialog[data-style=cinematic] .reaction-copy{text-align:center;padding:22px 24px 10px}
+#reaction-dialog[data-style=cinematic] #reaction-caption{text-transform:uppercase;font-size:clamp(26px,4.7vw,45px);font-weight:900;letter-spacing:.01em}
+#reaction-dialog[data-phase=aura] .reaction-letterbox{border-block-width:22px}
+#reaction-dialog[data-phase=aura] .reaction-media{visibility:hidden}
+#reaction-dialog:not([data-motion=reduced])[data-phase=aura] .reaction-copy{animation:aura-title .55s cubic-bezier(.16,1,.3,1)}
+#reaction-dialog:not([data-motion=reduced])[data-motion=impact] .reaction-frame{animation:meme-impact .2s ease-out}
+#reaction-dialog:not([data-motion=reduced])[data-motion=rise] .reaction-media{animation:meme-rise 3s cubic-bezier(.16,1,.3,1)}
+#reaction-dialog:not([data-motion=reduced])[data-preset=meme-cutaway] .reaction-frame{animation:cutaway .16s steps(2,end)}
+#reaction-dialog:not([data-motion=reduced])[data-preset=dramatic-zoom] .reaction-media{animation:dramatic-zoom 2.2s cubic-bezier(.16,1,.3,1) forwards}
+#reaction-dialog:not([data-motion=reduced])[data-preset=bass-impact] .reaction-frame{animation:bass-impact .45s cubic-bezier(.16,1,.3,1)}
+#reaction-dialog:not([data-motion=reduced])[data-preset=screen-shake] .reaction-frame{animation:meme-impact .18s linear 3}
+#reaction-dialog[data-preset=grayscale-disappointment] .reaction-media{filter:grayscale(1) brightness(.7)}
+#reaction-dialog:not([data-motion=reduced])[data-preset=grayscale-disappointment] .reaction-media{animation:disappointment 2.4s ease-out forwards}
+#reaction-dialog[data-preset=awkward-silence] .reaction-frame{background:#eaeaea}
+#reaction-dialog[data-preset=awkward-silence] .reaction-media{width:76%;height:76%;margin:5% auto}
+#reaction-dialog[data-preset=freeze-frame] .reaction-media{filter:contrast(1.18)}
+#reaction-dialog:not([data-motion=reduced])[data-preset=freeze-frame] .reaction-copy{animation:freeze-caption .3s steps(1,end)}
+@keyframes cutaway{from{clip-path:inset(8% 0)}to{clip-path:inset(0)}}
+@keyframes dramatic-zoom{0%{transform:scale(1)}25%{transform:scale(1.08)}35%{transform:scale(1.08)}100%{transform:scale(1.32)}}
+@keyframes bass-impact{0%{transform:scale(1.14);filter:contrast(1.6)}55%{transform:scale(.98)}100%{transform:scale(1);filter:contrast(1)}}
+@keyframes disappointment{from{transform:scale(1.06);filter:grayscale(.3) brightness(1)}to{transform:scale(.91);filter:grayscale(1) brightness(.7)}}
+@keyframes freeze-caption{from{opacity:.25}to{opacity:1}}
+body.reaction-playing .wheel-wrap{transition:transform 200ms ease-out;transform:scale(1.08)}
+@keyframes meme-impact{0%,100%{transform:translate(0)}25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}}
+@keyframes meme-rise{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes aura-title{from{transform:scale(1.2);filter:blur(5px)}to{transform:scale(1);filter:blur(0)}}
+body:has(#reaction-dialog[data-motion=reduced][open]) .wheel-wrap{transform:none;transition:none}
+@media(max-width:600px){#reaction-dialog{width:calc(100% - 20px)}.reaction-top,.reaction-bottom{padding:10px 14px}.reaction-top>span{font-size:11px;max-width:52%}.reaction-top button{font-size:12px!important;padding:8px!important}.reaction-frame{height:min(40dvh,340px)}.reaction-copy{padding:16px 16px 8px}#reaction-detail{font-size:12px}.reaction-bottom>span:last-child{display:none}#reaction-settings{padding:20px}.reaction-settings-heading h2{font-size:22px}.reaction-credit{padding-inline:14px;font-size:10px}#reaction-settings-open{margin-left:0}#reaction-dialog[data-style=cinematic] .reaction-frame{height:40dvh}}
+@media(prefers-reduced-motion:reduce){#reaction-dialog *,body.reaction-playing .wheel-wrap{animation:none!important;transition:none!important;transform:none!important}}

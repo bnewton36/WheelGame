@@ -2,8 +2,13 @@ import {createCharacter,nextWheel,roll,seededRandom,random,rate,formatOdds,formS
 import {readCollection,writeCollection,readActive,writeActive,upsert} from './storage.js';
 import {completedDossier,activeForge,currentCharacter} from './forge-view.js';
 import {paintWheel} from './wheel.js';
+import {ReactionPlayer} from './reaction-player.js';
+const reactions=new ReactionPlayer();
+reactions.onSettingsOpen=()=>{auto=false;};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)auto=false;});
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog,state=null,collection=[],collectionHealthy=true,tab='forge',busy=false,auto=false,rng=random,rotation=0,portraitBusy=false,portraitEnabled=false;
+reactions.getBuild=()=>({catalog,state});
 let selections={universe:'',race:'',seed:''},toastTimer,portraitError='';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500);}
@@ -16,7 +21,7 @@ function saveCharacter(){
  try{writeCollection(candidate);collection=candidate;updateCount();return true;}catch{toast('Collection storage is full or unavailable. Export your character to keep it.');return false;}
 }
 function updateCount(){$('#collection-count').textContent=collection.length;}
-function setTab(next){tab=next;for(const e of document.querySelectorAll('.view'))e.hidden=e.id!==next;for(const e of document.querySelectorAll('[data-tab]')){e.classList.toggle('active',e.dataset.tab===next);if(e.dataset.tab===next)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');}if(next==='collection')renderCollection();if(next==='codex')renderCodex();if(next==='paths')renderPaths();}
+function setTab(next){if(next!=='forge'){auto=false;reactions.stop();}tab=next;for(const e of document.querySelectorAll('.view'))e.hidden=e.id!==next;for(const e of document.querySelectorAll('[data-tab]')){e.classList.toggle('active',e.dataset.tab===next);if(e.dataset.tab===next)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current');}if(next==='collection')renderCollection();if(next==='codex')renderCodex();if(next==='paths')renderPaths();}
 function intro(kicker,title,description,aside=''){return `<div class="intro"><div><h1>${title}</h1><p>${description}</p></div>${aside}</div>`;}
 function announce(message){$('#forge-status').textContent=message;}
 function restoreForgeFocus(id){if(id&&tab==='forge')document.getElementById(id)?.focus({preventScroll:true});}
@@ -73,9 +78,10 @@ async function spin(){
   await animate(result.wheel,result.option);if(!reduced)await new Promise(resolve=>setTimeout(resolve,auto?180:500));state=result.state;saveActive();
   if(state.complete){const saved=saveCharacter();auto=false;if(saved)toast('Character complete. Saved to your collection.');}
   const focusId=tab==='forge'&&['spin','auto'].includes(document.activeElement?.id)?state.complete?'character-heading':document.activeElement.id:undefined;
+  if(tab==='forge')await reactions.react(catalog,state);
   busy=false;renderForge({focusId});announce(`${result.option.name}. ${state.complete?'Your character is complete.':`Next: ${nextWheel(catalog,state).name}.`}`);
   if(state.complete&&tab==='forge')$('#dossier').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
-  if(result.probability<=.08&&!result.wheel.pinned){($('.result-strip')??$('#dossier'))?.classList.add('rare');toast(`Rare result: ${result.option.name} · ${(result.probability*100).toFixed(2)}%`);}
+  if(result.probability<=.08&&!result.wheel.pinned)($('.result-strip')??$('#dossier'))?.classList.add('rare');
   if(auto&&!state.complete)setTimeout(()=>{if(auto)spin();},reduced?30:350);
  } catch(error){busy=false;auto=false;toast(error.message);renderForge();}
 }
@@ -143,6 +149,7 @@ async function init(){
  try{collection=readCollection().map(input=>{const verified=replayCharacter(catalog,input);verified.id=typeof input.id==='string'?input.id:verified.id;verified.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';verified.createdAt=input.createdAt??verified.createdAt;if(safePortrait(input.portrait)!=='/public/rift-wanderer.png')verified.portrait=input.portrait;return verified;});}catch{collection=[];collectionHealthy=false;toast('Stored collection could not be read. It has been left untouched.');}
  try{const active=readActive();if(active){let checked=createCharacter(catalog,active.selections);for(const h of active.history){const w=nextWheel(catalog,checked);if(w?.id!==h.wheelId)throw new Error('Invalid saved spin');checked=applyChoice(catalog,checked,w,h.optionId);}state={...checked,id:active.id,name:active.name,portrait:safePortrait(active.portrait)==='/public/rift-wanderer.png'?undefined:active.portrait};selections={...state.selections};rng=selections.seed?seededRandom(selections.seed):random;if(selections.seed)for(let i=0;i<state.history.length;i++)rng();}}catch{toast('Saved spin could not be restored. Your collection is still available.');}
  try{const config=await fetch('/api/config');if(config.ok)portraitEnabled=(await config.json()).portraitsEnabled;}catch{}
+ await reactions.load();
  $('#loading').hidden=true;renderForge();updateCount();setTab('forge');
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>setTab(b.dataset.tab);
  $('.brand').onclick=()=>setTab('forge');$('#rules-button').onclick=()=>$('#rules-dialog').showModal();$('#footer-rules').onclick=()=>$('#rules-dialog').showModal();$('#rules-dialog .close').onclick=()=>$('#rules-dialog').close();

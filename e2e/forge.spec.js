@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
-async function ready(page){await page.goto('/');await expect(page.locator('#spin')).toBeVisible();}
+async function ready(page){await page.addInitScript(()=>localStorage.setItem('fatebound.reactions.v1',JSON.stringify({enabled:false})));await page.goto('/');await expect(page.locator('#spin')).toBeVisible();}
 async function forge(page,race='rift-saiyan-shinigami'){
  await ready(page);await page.selectOption('#race-select',race);await page.fill('#seed-input','browser-proof');await page.click('#auto');await expect(page.locator('#spin')).toHaveText('Forge another');
 }

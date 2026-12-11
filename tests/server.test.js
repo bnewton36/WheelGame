@@ -40,3 +40,12 @@ test('upstream errors leave character intact and return an actionable failure',a
   const response=await post(url);assert.equal(response.status,502);assert.match((await response.json()).error,/character is safe/);assert.equal((await post(url)).status,429);
  });
 });
+test('local reaction media has correct MIME types and bounded byte ranges',async()=>{
+ await withServer({apiKey:''},async url=>{
+  for(const [file,type] of [['memes/strength-disbelief.gif','image/gif'],['memes/lebron.webm','video/webm'],['memes/cat-stare.jpg','image/jpeg'],['disbelief.wav','audio/wav']]){
+   const response=await fetch(`${url}/public/reactions/${file}`,{headers:{Range:'bytes=0-31'}});assert.equal(response.status,206);assert.equal(response.headers.get('content-type'),type);assert.equal((await response.arrayBuffer()).byteLength,32);assert.match(response.headers.get('content-range'),/^bytes 0-31\//);
+  }
+  const invalid=await fetch(url+'/public/reactions/memes/lebron.webm',{headers:{Range:'bytes=999999999-'}});assert.equal(invalid.status,416);
+  const suffix=await fetch(url+'/public/reactions/memes/lebron.webm',{headers:{Range:'bytes=-16'}});assert.equal(suffix.status,206);assert.equal((await suffix.arrayBuffer()).byteLength,16);
+ });
+});
