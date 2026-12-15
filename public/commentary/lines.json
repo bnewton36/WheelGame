@@ -1,0 +1,7191 @@
+{
+ "version": 1,
+ "frequency": {
+  "often": {
+   "label": "Often (reference)",
+   "base": 0.55,
+   "ramp": 0.2,
+   "maxRun": 3
+  },
+  "sometimes": {
+   "label": "Sometimes",
+   "base": 0.25,
+   "ramp": 0.12,
+   "maxRun": 2
+  },
+  "rarely": {
+   "label": "Rarely",
+   "base": 0.08,
+   "ramp": 0.06,
+   "maxRun": 1
+  }
+ },
+ "moods": {
+  "hype": [
+   "lucky",
+   "overpowered"
+  ],
+  "shock": [
+   "disbelief",
+   "broken"
+  ],
+  "roast": [
+   "terrible",
+   "embarrassing"
+  ],
+  "contradiction": [
+   "contradiction",
+   "embarrassing"
+  ],
+  "comeback": [
+   "comeback",
+   "lucky"
+  ],
+  "aura": [
+   "aura",
+   "overpowered"
+  ],
+  "smug": [
+   "mastermind",
+   "overconfidence"
+  ],
+  "deadpan": [
+   "overconfidence",
+   "embarrassing"
+  ],
+  "ominous": [
+   "broken",
+   "aura"
+  ],
+  "wholesome": [
+   "lucky",
+   "comeback"
+  ]
+ },
+ "lines": [
+  {
+   "id": "universe-peak",
+   "text": "Peak. We are in {result}.",
+   "mood": "hype",
+   "priority": 25,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "universe"
+   }
+  },
+  {
+   "id": "universe-okay",
+   "text": "{result}. Okay, I can work with this.",
+   "mood": "deadpan",
+   "priority": 15,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "universe"
+   }
+  },
+  {
+   "id": "universe-db",
+   "text": "Dragon Ball? Bro is about to scream for three episodes.",
+   "mood": "hype",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "db"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-op",
+   "text": "One Piece. Pack snacks, this journey is gonna be long.",
+   "mood": "wholesome",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "op"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-ds",
+   "text": "Demon Slayer. Breathing exercises start now.",
+   "mood": "hype",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "ds"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-jjk",
+   "text": "Jujutsu Kaisen. Life expectancy just dropped.",
+   "mood": "ominous",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "jjk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-hxh",
+   "text": "Hunter × Hunter. Hope we finish before the hiatus.",
+   "mood": "deadpan",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "hxh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-naruto",
+   "text": "Naruto. Somebody is about to talk their enemy into being friends.",
+   "mood": "hype",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "naruto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-bleach",
+   "text": "Bleach. Drip check passed before the fight even starts.",
+   "mood": "smug",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "bleach"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-fantasy",
+   "text": "Mythic Realms. Somebody is getting a tavern quest.",
+   "mood": "wholesome",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "fantasy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "universe-rift",
+   "text": "Riftborn?? The wheel said \"make up your own anime\".",
+   "mood": "shock",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "universe"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "rift"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-human",
+   "text": "Human. Lil guy, don't get stepped on.",
+   "mood": "deadpan",
+   "priority": 22,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "human"
+     },
+     {
+      "metric": "rarity",
+      "op": "eq",
+      "value": "common"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-rare",
+   "text": "{result} at {chance}?! Perfect race, no notes.",
+   "mood": "shock",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "probability",
+      "op": "lte",
+      "value": 0.03
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-uncommon",
+   "text": "{result}. Not your everyday origin.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "probability",
+      "op": "gt",
+      "value": 0.03
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-legendary",
+   "text": "{result}. The wheel is glazing us right now.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "rarity",
+      "op": "in",
+      "value": [
+       "legendary",
+       "mythic"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-strong-start",
+   "text": "Starting as {result}? That is a head start and a half.",
+   "mood": "hype",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "powerfulOrigin",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-saiyan",
+   "text": "Saiyan blood. Nap time is now training time.",
+   "mood": "hype",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "saiyan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-hollow",
+   "text": "A hollow. Mask on, morals optional.",
+   "mood": "ominous",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "hollow"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "arrancar"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-uchiha",
+   "text": "Uchiha. Trauma arc loading…",
+   "mood": "ominous",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "uchiha"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-elf",
+   "text": "An elf. They are going to outlive the entire cast.",
+   "mood": "smug",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "elf"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "wood-elf"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "dark-elf"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-slime",
+   "text": "{result}. Don't laugh, slimes always end up broken.",
+   "mood": "smug",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "slime"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-giant",
+   "text": "A giant. Doorways are about to be a recurring problem.",
+   "mood": "deadpan",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "giant"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "ancient-giant"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-goblin",
+   "text": "{result}. Humble beginnings. Very humble.",
+   "mood": "deadpan",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "goblin"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "halfling"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-vampire",
+   "text": "Vampire. The sun is officially the final boss.",
+   "mood": "ominous",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "vampire"
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-demon",
+   "text": "{result}. HR is going to have questions.",
+   "mood": "ominous",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "demon"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "devil"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "etherious"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-dragon",
+   "text": "Dragon blood? Ayo, we are cooking.",
+   "mood": "hype",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "identity"
+     },
+     {
+      "any": [
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "dragonborn"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "dragon"
+       },
+       {
+        "metric": "tags",
+        "op": "includes",
+        "value": "dragon-slayer"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "race-generic",
+   "text": "{result}. Interesting starting point.",
+   "mood": "deadpan",
+   "priority": 18,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "identity"
+   }
+  },
+  {
+   "id": "crossover",
+   "text": "A crossover?! Two power systems, zero instruction manual.",
+   "mood": "shock",
+   "priority": 89,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "convergence"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "crossover"
+     }
+    ]
+   }
+  },
+  {
+   "id": "native",
+   "text": "Staying in our own universe. Respectable.",
+   "mood": "deadpan",
+   "priority": 15,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "convergence"
+     },
+     {
+      "not": {
+       "metric": "tags",
+       "op": "includes",
+       "value": "crossover"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "apt-singularity",
+   "text": "SINGULARITY?? Bro was born with the cheat codes.",
+   "mood": "shock",
+   "priority": 95,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "singularity"
+   }
+  },
+  {
+   "id": "apt-prodigy",
+   "text": "Prodigy. Everyone else at the academy is cooked.",
+   "mood": "hype",
+   "priority": 72,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "prodigy"
+   }
+  },
+  {
+   "id": "apt-gifted",
+   "text": "Gifted. Eyyy, nice.",
+   "mood": "hype",
+   "priority": 35,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "gifted"
+   }
+  },
+  {
+   "id": "apt-steady",
+   "text": "Steady spirit. The \"hard work beats talent\" arc begins.",
+   "mood": "wholesome",
+   "priority": 30,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "steady"
+   }
+  },
+  {
+   "id": "train-master",
+   "text": "Trained by an otherworld master. SEE, I told y'all.",
+   "mood": "hype",
+   "priority": 72,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "master"
+   }
+  },
+  {
+   "id": "train-veteran",
+   "text": "Battlefield veteran. Ayo, they are actually tough.",
+   "mood": "hype",
+   "priority": 45,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "veteran"
+   }
+  },
+  {
+   "id": "train-disciple",
+   "text": "Temple disciple. Meditation arc, but make it useful.",
+   "mood": "wholesome",
+   "priority": 35,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "disciple"
+   }
+  },
+  {
+   "id": "train-wanderer",
+   "text": "Wandering apprentice. Learned everything from a guy on the road.",
+   "mood": "deadpan",
+   "priority": 35,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "wanderer"
+   }
+  },
+  {
+   "id": "train-wasted",
+   "text": "Singularity talent… trained by a random guy on the road. Tragic.",
+   "mood": "contradiction",
+   "priority": 82,
+   "when": {
+    "all": [
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "wanderer"
+     },
+     {
+      "metric": "previousResults",
+      "op": "includes",
+      "value": "singularity"
+     }
+    ]
+   }
+  },
+  {
+   "id": "should-be-warrior",
+   "text": "Bro should have been a warrior.",
+   "mood": "contradiction",
+   "priority": 76,
+   "when": {
+    "all": [
+     {
+      "metric": "skill",
+      "op": "gte",
+      "value": 75
+     },
+     {
+      "metric": "power",
+      "op": "lt",
+      "value": 50
+     },
+     {
+      "metric": "wheelCategory",
+      "op": "in",
+      "value": [
+       "training",
+       "aptitude",
+       "catalyst",
+       "equipment"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cat-devil",
+   "text": "A devil pact. Did we read the fine print? No? Cool.",
+   "mood": "ominous",
+   "priority": 66,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "devil-pact"
+   }
+  },
+  {
+   "id": "cat-beast",
+   "text": "Tailed-beast seal. Bro has a roommate now.",
+   "mood": "shock",
+   "priority": 76,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "beast-seal"
+   }
+  },
+  {
+   "id": "cat-resolve",
+   "text": "Unbroken resolve. Main character energy.",
+   "mood": "wholesome",
+   "priority": 25,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "resolve"
+   }
+  },
+  {
+   "id": "cat-moon",
+   "text": "Moonlit awakening. Aesthetic AND useful.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "moon"
+   }
+  },
+  {
+   "id": "cat-ritual",
+   "text": "Divine mentorship. Someone upstairs is invested in this character.",
+   "mood": "wholesome",
+   "priority": 45,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "ritual"
+   }
+  },
+  {
+   "id": "cat-soul",
+   "text": "Soul reconciliation. Therapy, but with magic.",
+   "mood": "wholesome",
+   "priority": 45,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "soul-trial"
+   }
+  },
+  {
+   "id": "cat-sage",
+   "text": "Sage training. Sitting very still, very aggressively.",
+   "mood": "deadpan",
+   "priority": 45,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "sage-mentor"
+   }
+  },
+  {
+   "id": "cat-spirit",
+   "text": "A spirit contract. Signing deals with ghosts, as you do.",
+   "mood": "smug",
+   "priority": 45,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "spirit-bond"
+   }
+  },
+  {
+   "id": "ability-rare",
+   "text": "{result}?! Hollup, that is actually great.",
+   "mood": "hype",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelCategory",
+      "op": "eq",
+      "value": "ability"
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "ability-solid",
+   "text": "{result}. Not flashy, but solid.",
+   "mood": "deadpan",
+   "priority": 15,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelCategory",
+      "op": "eq",
+      "value": "ability"
+     },
+     {
+      "all": [
+       {
+        "metric": "rarity",
+        "op": "eq",
+        "value": "common"
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ability-moveset",
+   "text": "{result}. The moveset is coming together.",
+   "mood": "hype",
+   "priority": 15,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelCategory",
+      "op": "eq",
+      "value": "ability"
+     },
+     {
+      "all": [
+       {
+        "metric": "rarity",
+        "op": "eq",
+        "value": "common"
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ability-kaioken",
+   "text": "Kaioken. More power, less durability. Classic trade.",
+   "mood": "contradiction",
+   "priority": 55,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "kaioken"
+   }
+  },
+  {
+   "id": "ability-teleport",
+   "text": "Instant Transmission. Bro can teleport, lmao.",
+   "mood": "smug",
+   "priority": 55,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "instant-transmission"
+   }
+  },
+  {
+   "id": "ability-specialist",
+   "text": "Specialization. The rarest Nen type. How?!",
+   "mood": "shock",
+   "priority": 72,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "specialization"
+   }
+  },
+  {
+   "id": "ability-bad",
+   "text": "{result}. That is… a choice the wheel made.",
+   "mood": "roast",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelCategory",
+      "op": "eq",
+      "value": "ability"
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "ability-three-systems",
+   "text": "Three power systems in one body. Somebody stop this build.",
+   "mood": "contradiction",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "systems",
+      "op": "gte",
+      "value": 3
+     },
+     {
+      "metric": "wheelCategory",
+      "op": "eq",
+      "value": "ability"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear-crown",
+   "text": "The Crown of the Rift. The fit is giving royalty.",
+   "mood": "shock",
+   "priority": 82,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "rift-crown"
+   }
+  },
+  {
+   "id": "gear-generic",
+   "text": "{result}. Every legend needs gear.",
+   "mood": "deadpan",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "equipment"
+     },
+     {
+      "metric": "rarity",
+      "op": "eq",
+      "value": "common"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gear-blade",
+   "text": "A wayfarer blade. Simple. Sharp. Effective.",
+   "mood": "smug",
+   "priority": 30,
+   "when": {
+    "metric": "optionId",
+    "op": "eq",
+    "value": "wanderer-blade"
+   }
+  },
+  {
+   "id": "awaken",
+   "text": "{result} UNLOCKED. You are already at cosmic level, man.",
+   "mood": "hype",
+   "priority": 86,
+   "when": {
+    "metric": "awakened",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "awaken-rare",
+   "text": "{result} at {chance}?! That is too broken.",
+   "mood": "shock",
+   "priority": 95,
+   "when": {
+    "all": [
+     {
+      "metric": "awakened",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "probability",
+      "op": "lte",
+      "value": 0.01
+     }
+    ]
+   }
+  },
+  {
+   "id": "awaken-miss",
+   "text": "Dormant. The transformation said \"maybe next season\".",
+   "mood": "roast",
+   "priority": 40,
+   "when": {
+    "metric": "miss",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "awaken-miss-again",
+   "text": "Another dormant roll. Are y'all cooked?",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "priorMisses",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "subrace-primordial",
+   "text": "Primordial strain?! The original model, no patches.",
+   "mood": "shock",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "subrace"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "primordial"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "subrace-mutated",
+   "text": "Mutated strain. Something went sideways in the bloodline, and it works.",
+   "mood": "smug",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "subrace"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "mutated"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kingdom-hidden",
+   "text": "A hidden realm. Not even the map knows where they are from.",
+   "mood": "shock",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "kingdom"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "hidden-realm"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kingdom-exile",
+   "text": "A fallen kingdom. Revenge arc pre-installed.",
+   "mood": "ominous",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "kingdom"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "exile"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kingdom-generic",
+   "text": "{result}. Home sweet home.",
+   "mood": "wholesome",
+   "priority": 18,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "kingdom"
+   }
+  },
+  {
+   "id": "age-ancient",
+   "text": "{result}? Bro has watched empires rise and fall.",
+   "mood": "shock",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "age"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ancient"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "age-elder",
+   "text": "An elder. Retired-master energy.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "age"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "elder"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "age-young",
+   "text": "Young adult. Plot armour still under warranty.",
+   "mood": "deadpan",
+   "priority": 22,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "age"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "young"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-colossal",
+   "text": "Colossal. Doorways were never an option.",
+   "mood": "shock",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "height"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "colossal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-short",
+   "text": "Short. Underestimated, which is the whole point.",
+   "mood": "smug",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "height"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "short"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-prophecy",
+   "text": "Child of prophecy. The script was written before they were born.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "background"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "prophecy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-experiment",
+   "text": "Escaped experiment. Lab coats are going to be a recurring trauma.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "background"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "experiment"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-orphan",
+   "text": "Orphaned young. Of course. Every protagonist is.",
+   "mood": "deadpan",
+   "priority": 48,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "background"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "orphan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-noble",
+   "text": "Noble house. Silver spoon, golden sword.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "background"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "noble"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-curse",
+   "text": "Born under a curse. The wheel chose violence on day one.",
+   "mood": "ominous",
+   "priority": 66,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "background"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "curse-born"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "attr-beyond",
+   "text": "{result}?! That is off the charts.",
+   "mood": "shock",
+   "priority": 82,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelGroup",
+      "op": "eq",
+      "value": "attribute"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "beyond"
+     }
+    ]
+   }
+  },
+  {
+   "id": "attr-peak",
+   "text": "{result}. Okay, that is elite.",
+   "mood": "hype",
+   "priority": 52,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelGroup",
+      "op": "eq",
+      "value": "attribute"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "peak"
+     }
+    ]
+   }
+  },
+  {
+   "id": "attr-abysmal",
+   "text": "{result}. That stat is cooked.",
+   "mood": "roast",
+   "priority": 46,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelGroup",
+      "op": "eq",
+      "value": "attribute"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "abysmal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "attr-average",
+   "text": "{result}. Perfectly, aggressively average.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelGroup",
+      "op": "eq",
+      "value": "attribute"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "average"
+     }
+    ]
+   }
+  },
+  {
+   "id": "zero-battle-iq-power",
+   "text": "All that power just to have zero battle IQ.",
+   "mood": "contradiction",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "battle-iq"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "power",
+      "op": "gte",
+      "value": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "zero-battle-iq",
+   "text": "Zero battle IQ. Bro is going to fight a wall and lose.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "battle-iq"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "abysmal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "battle-genius",
+   "text": "Sees ten moves ahead. The enemy already lost and does not know it.",
+   "mood": "hype",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "battle-iq"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "generational-both",
+   "text": "Generational talent with generational stupidity.",
+   "mood": "contradiction",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "iq"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "potential",
+      "op": "gte",
+      "value": 65
+     }
+    ]
+   }
+  },
+  {
+   "id": "scholar-dim",
+   "text": "Raised by scholars and still rolled {result}. The family is devastated.",
+   "mood": "roast",
+   "priority": 84,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "iq"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "scholarly"
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-room",
+   "text": "Room temperature IQ. The lights are on, nobody is home.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "iq"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "abysmal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-genius",
+   "text": "{result}. Bro is doing calculus mid-fight.",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "iq"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "peak",
+       "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mind-unbreakable",
+   "text": "Unbreakable mind. Mind games will not work on this one.",
+   "mood": "aura",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "mental-resistance"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wisdom-ancient",
+   "text": "Ancient wisdom. Speaks only in proverbs now.",
+   "mood": "aura",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "wisdom"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "agility-untouchable",
+   "text": "Untouchable. Good luck landing a single hit.",
+   "mood": "hype",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "agility"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pers-hothead",
+   "text": "Hot-headed. Thinks first, never.",
+   "mood": "roast",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "personality"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "hothead"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pers-lazy",
+   "text": "Lazy genius. Could solve it, will not.",
+   "mood": "smug",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "personality"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "lazy-genius"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pers-unhinged",
+   "text": "Unhinged. Ah. So that is the vibe.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "personality"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "unhinged"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pers-kind",
+   "text": "Kind-hearted. Protect them at all costs.",
+   "mood": "wholesome",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "personality"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "kind"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pers-arrogant",
+   "text": "Arrogant. Main villain of their own friend group.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "personality"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "arrogant"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "align-contradiction",
+   "text": "{previous} AND {result}? Make it make sense.",
+   "mood": "contradiction",
+   "priority": 84,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "alignment"
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "align-evil"
+     },
+     {
+      "metric": "tags",
+      "op": "intersects",
+      "value": [
+       "kind-hearted",
+       "cheerful"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "align-chaotic-evil",
+   "text": "Chaotic evil. We are not the good guys, are we?",
+   "mood": "ominous",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "alignment"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "chaotic-evil"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "align-lawful-good",
+   "text": "Lawful good. Hero licence approved.",
+   "mood": "wholesome",
+   "priority": 26,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "alignment"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "lawful-good"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "status-royal",
+   "text": "Royal blood. The crown is literally theirs.",
+   "mood": "shock",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "social-status"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "royal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "status-fugitive",
+   "text": "Wanted fugitive. There is a bounty with their face on it.",
+   "mood": "ominous",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "social-status"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "fugitive"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "job-ruler",
+   "text": "A ruler. They run a whole kingdom now.",
+   "mood": "shock",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "occupation"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ruler"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "job-unemployed",
+   "text": "Unemployed. All that destiny, no job.",
+   "mood": "roast",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "occupation"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "unemployed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "job-assassin",
+   "text": "An assassin. Sleep with one eye open.",
+   "mood": "ominous",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "occupation"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "assassin"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "motive-none",
+   "text": "Motivation: honestly, no idea. Same, bro.",
+   "mood": "roast",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "motivation"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "no-idea"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "motive-domination",
+   "text": "Rule the world. Normal Tuesday ambitions.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "motivation"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "domination"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "motive-revenge-orphan",
+   "text": "An orphan who wants revenge. We know exactly how this goes.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "motivation"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "revenge"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "orphan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "style-berserker",
+   "text": "A berserker. Subtlety has left the chat.",
+   "mood": "hype",
+   "priority": 48,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "fighting-style"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "berserker"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "style-improviser",
+   "text": "Fights with whatever is nearby. A chair is a weapon now.",
+   "mood": "smug",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "fighting-style"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "improviser"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-godly",
+   "text": "A godly weapon?! The wheel just handed them a cheat code.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "weapon"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "godly"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-rusty",
+   "text": "A rusty hand-me-down. Held together by hope and tetanus.",
+   "mood": "roast",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "weapon"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rusty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mastery-godly-novice",
+   "text": "Godly weapon, novice skills. Tragic.",
+   "mood": "contradiction",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "weapon-mastery"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "novice"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "previousResults",
+      "op": "includes",
+      "value": "godly"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mastery-one",
+   "text": "One with the weapon. It is basically a limb now.",
+   "mood": "aura",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "weapon-mastery"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "one-with-blade"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "exp-legend",
+   "text": "A hundred-battle legend. The résumé speaks for itself.",
+   "mood": "aura",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "combat-experience"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "legend"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "exp-none",
+   "text": "Never been in a real fight. First day on the job.",
+   "mood": "roast",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "combat-experience"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "none"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "passive-fool",
+   "text": "Room temperature IQ and luck of the fool. The universe protects its own.",
+   "mood": "contradiction",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "passive"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fool-luck"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "dim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "becoming-problem",
+   "text": "This character is actually becoming a problem.",
+   "mood": "ominous",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "metric": "combat",
+      "op": "gte",
+      "value": 62
+     },
+     {
+      "metric": "wheelGroup",
+      "op": "in",
+      "value": [
+       "combat",
+       "ability"
+      ]
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "ultimate-fizzle",
+   "text": "The ultimate move… fizzles out. Peak comedy.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "ultimate"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "fizzle"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ultimate-world",
+   "text": "A world-ending technique. Somebody call the authorities.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "ultimate"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "world-ender"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cooking-weakness",
+   "text": "Bro was cooking until that weakness.",
+   "mood": "contradiction",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "weakness"
+     },
+     {
+      "metric": "combat",
+      "op": "gte",
+      "value": 55
+     },
+     {
+      "metric": "combatGain",
+      "op": "lt",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "weakness-directions",
+   "text": "Terrible sense of direction. The journey is going to take three times as long.",
+   "mood": "roast",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "weakness"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "directions"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weakness-generic",
+   "text": "{result}. Every legend needs one.",
+   "mood": "deadpan",
+   "priority": 20,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "weakness"
+   }
+  },
+  {
+   "id": "downfall",
+   "text": "The downfall needs to be studied.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelGroup",
+      "op": "eq",
+      "value": "limitation"
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "flaw-pride-arrogant",
+   "text": "Arrogant with a fatal flaw of pride. Character arc writes itself.",
+   "mood": "smug",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "eq",
+        "value": "fatal-flaw"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "pride"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "arrogant"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flaw-generic",
+   "text": "Fatal flaw: {result}. That will come back to haunt them.",
+   "mood": "ominous",
+   "priority": 22,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "fatal-flaw"
+   }
+  },
+  {
+   "id": "fear-nothing",
+   "text": "Fears absolutely nothing. Built different.",
+   "mood": "aura",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "fear"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "nothing"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fear-spiders",
+   "text": "Afraid of spiders. Valid, honestly.",
+   "mood": "deadpan",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "fear"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "spiders"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fear-reflection",
+   "text": "Afraid of their own reflection. That is deep.",
+   "mood": "ominous",
+   "priority": 56,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "fear"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "reflection"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "curse-undying",
+   "text": "Curse of the undying. Forever is a long time.",
+   "mood": "ominous",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "curse"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "undying"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "curse-generic",
+   "text": "Cursed. Of course they are cursed.",
+   "mood": "ominous",
+   "priority": 34,
+   "when": {
+    "metric": "wheelId",
+    "op": "eq",
+    "value": "curse"
+   }
+  },
+  {
+   "id": "drawback-none",
+   "text": "No drawback, somehow. That should be illegal.",
+   "mood": "shock",
+   "priority": 76,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "power-drawback"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "no-drawback"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "form-mastered",
+   "text": "Fully mastered transformation. No limits, no excuses.",
+   "mood": "aura",
+   "priority": 76,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "eq",
+      "value": "transformation-limit"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "mastered"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fraudulent",
+   "text": "This might be the most fraudulent character we have created.",
+   "mood": "roast",
+   "priority": 91,
+   "when": {
+    "all": [
+     {
+      "metric": "complete",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "rareCount",
+      "op": "gte",
+      "value": 5
+     },
+     {
+      "metric": "combat",
+      "op": "lt",
+      "value": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "final-boss",
+   "text": "We might have accidentally created the final boss.",
+   "mood": "ominous",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "combat",
+      "op": "gte",
+      "value": 80
+     },
+     {
+      "metric": "tags",
+      "op": "intersects",
+      "value": [
+       "demon",
+       "devil",
+       "hollow",
+       "arrancar",
+       "curse",
+       "cursed-energy",
+       "devil-pact",
+       "demon-art",
+       "vampire",
+       "lich",
+       "etherious",
+       "homunculus",
+       "disaster"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "raid-boss",
+   "text": "Combat {combat}. This is not a protagonist anymore, it is a raid boss.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "metric": "crossed90",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "strong-character",
+   "text": "Combat {combat}. Ngl, this {race} is a strong character.",
+   "mood": "hype",
+   "priority": 80,
+   "when": {
+    "metric": "crossed80",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "glass-cannon",
+   "text": "All {topStat}, no durability. Glass cannon speedrun.",
+   "mood": "contradiction",
+   "priority": 75,
+   "when": {
+    "metric": "glassCannon",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "power-no-control",
+   "text": "Power through the roof, control in the basement. This will not end well.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "metric": "newContradiction",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "strategist",
+   "text": "High skill, high control. Now I know why they are the strategist.",
+   "mood": "smug",
+   "priority": 70,
+   "when": {
+    "metric": "strategic",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "comeback",
+   "text": "From {callback} to this? Comeback arc confirmed.",
+   "mood": "comeback",
+   "priority": 82,
+   "when": {
+    "metric": "recovery",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "rare-streak",
+   "text": "{streak} rare rolls in a row. The wheel is rigged… in our favour.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "metric": "rareStreak",
+    "op": "eq",
+    "value": 2
+   }
+  },
+  {
+   "id": "rare-streak-3",
+   "text": "{streak} rare rolls straight. Somebody check the wheel for hacks.",
+   "mood": "shock",
+   "priority": 93,
+   "when": {
+    "metric": "rareStreak",
+    "op": "gte",
+    "value": 3
+   }
+  },
+  {
+   "id": "bad-one",
+   "text": "{result}. Oof. Bottom of the wheel.",
+   "mood": "roast",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "badStreak",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "bad-two",
+   "text": "Two bad rolls in a row. Character development, surely.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "metric": "badStreak",
+    "op": "eq",
+    "value": 2
+   }
+  },
+  {
+   "id": "bad-three",
+   "text": "{badStreak} bad rolls straight. The wheel has a personal grudge.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "metric": "badStreak",
+    "op": "gte",
+    "value": 3
+   }
+  },
+  {
+   "id": "legendary",
+   "text": "{chance} odds. The wheel actually blessed us.",
+   "mood": "shock",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "rarity",
+      "op": "eq",
+      "value": "legendary"
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "mythic",
+   "text": "{result}: {chance}. Nobody is going to believe this clip.",
+   "mood": "shock",
+   "priority": 96,
+   "when": {
+    "all": [
+     {
+      "metric": "rarity",
+      "op": "eq",
+      "value": "mythic"
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "synergy",
+   "text": "Hold up, these powers actually combo. Big brain build.",
+   "mood": "smug",
+   "priority": 72,
+   "when": {
+    "metric": "newSynergy",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "aura",
+   "text": "Willpower maxed. The aura is aura-ing.",
+   "mood": "aura",
+   "priority": 70,
+   "when": {
+    "metric": "newAura",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "low-stat",
+   "text": "{lowStat} is still at rock bottom. Let us not talk about it.",
+   "mood": "roast",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "lowValue",
+      "op": "lte",
+      "value": 15
+     },
+     {
+      "metric": "rolls",
+      "op": "gte",
+      "value": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "top-stat",
+   "text": "{topStat} is already absurd. Leave some for the rest of us.",
+   "mood": "hype",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "topValue",
+      "op": "gte",
+      "value": 85
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-generic",
+   "text": "{result} at {chance}. Now that is what I am talking about.",
+   "mood": "hype",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-but-bad",
+   "text": "Rolled a {chance} outcome and it is… worse. Incredible.",
+   "mood": "contradiction",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-nice",
+   "text": "Eyyy, nice.",
+   "mood": "hype",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-i-see-it",
+   "text": "Okay, okay. I see it.",
+   "mood": "smug",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-next",
+   "text": "No complaints. Next wheel.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-building",
+   "text": "The build is building.",
+   "mood": "wholesome",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-allow-it",
+   "text": "Hmm. We will allow it.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-tracks",
+   "text": "That tracks.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-respectable",
+   "text": "Respectable roll.",
+   "mood": "wholesome",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-could-be-worse",
+   "text": "Could be worse. Could be way better.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-lowkey",
+   "text": "Lowkey fire.",
+   "mood": "hype",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-noted",
+   "text": "Writing that one down.",
+   "mood": "smug",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-take-it",
+   "text": "I'll take it.",
+   "mood": "wholesome",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-vibes",
+   "text": "Not peak, not mid. Just vibes.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-cooking",
+   "text": "The wheel is cooking something.",
+   "mood": "hype",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-fine",
+   "text": "{result}. Fine. Totally fine.",
+   "mood": "deadpan",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-plot",
+   "text": "{result}. That is going to matter later, trust.",
+   "mood": "smug",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-chat",
+   "text": "Chat, we are so back.",
+   "mood": "hype",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-main-character",
+   "text": "Small step for the main character.",
+   "mood": "wholesome",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "filler-canon",
+   "text": "{result}? Canon now. No take-backs.",
+   "mood": "smug",
+   "priority": 12,
+   "when": {
+    "all": [
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "pinned",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "title-any",
+   "text": "{result}. Hollup, that actually fits.",
+   "mood": "hype",
+   "priority": 30,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "title"
+   }
+  },
+  {
+   "id": "title-again",
+   "text": "New title just dropped: {result}.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "title"
+     },
+     {
+      "metric": "actions",
+      "op": "gte",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "title-rare",
+   "text": "{result} at {chance}?! The wheel is down bad for this character.",
+   "mood": "shock",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "title"
+     },
+     {
+      "metric": "probability",
+      "op": "lte",
+      "value": 0.02
+     }
+    ]
+   }
+  },
+  {
+   "id": "title-loser",
+   "text": "Professional Loser. The wheel said what it said.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "title"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "professional-loser"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "title-bread",
+   "text": "Knight of Bread. Respectfully, what.",
+   "mood": "contradiction",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "title"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "bread-knight"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "title-lucky-idiot",
+   "text": "The Lucky Idiot. With that IQ? Accurate.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "title"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "lucky-idiot"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "iq",
+      "op": "lte",
+      "value": 35
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-study",
+   "text": "Back to the books.",
+   "mood": "deadpan",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "study"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-train",
+   "text": "Training arc. Let's go.",
+   "mood": "hype",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "train"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-power",
+   "text": "Learn a power? Say less.",
+   "mood": "hype",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "learn-power"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-spell",
+   "text": "Inventing a spell. Absolutely nothing can go wrong.",
+   "mood": "smug",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "invent-spell"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-relationship",
+   "text": "Romance arc?? Okay, I see you.",
+   "mood": "wholesome",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "relationship"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-allies",
+   "text": "Squad up.",
+   "mood": "wholesome",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "allies"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-treasure",
+   "text": "Treasure hunting. Please be a godly weapon.",
+   "mood": "hype",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "treasure"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-war",
+   "text": "War. With {title} on the front lines.",
+   "mood": "ominous",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "war"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-prison",
+   "text": "Go to prison?? Straight up, no context?",
+   "mood": "roast",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "prison"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-prison-again",
+   "text": "Prison AGAIN. Bro has a loyalty card.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "prison"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "previousResults",
+      "op": "includes",
+      "value": "prison"
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-org",
+   "text": "Starting an organization. Founder era.",
+   "mood": "smug",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "organization"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-quest",
+   "text": "Side quest time.",
+   "mood": "hype",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "quest"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-business",
+   "text": "Entrepreneur arc. Shark Tank who?",
+   "mood": "smug",
+   "priority": 35,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "business"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-rank",
+   "text": "Climbing the ladder.",
+   "mood": "hype",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rank"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-explore",
+   "text": "Touching grass, professionally.",
+   "mood": "wholesome",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "explore"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-buy",
+   "text": "Shopping spree with {wealthTier} money.",
+   "mood": "smug",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "buy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-teacher",
+   "text": "Hiring a teacher. Hope they're real.",
+   "mood": "deadpan",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "teacher"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-rival",
+   "text": "A rival appears.",
+   "mood": "ominous",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "action"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rival"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deed-weapon",
+   "text": "Weapon upgrade time.",
+   "mood": "hype",
+   "priority": 30,
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "weapon-enhance"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "weapon-get"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "retire-early",
+   "text": "RETIRE?? After {years} years?? Bro just got here.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "retire"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "actions",
+      "op": "lte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "retire-normal",
+   "text": "Retiring as {title}. Respect.",
+   "mood": "wholesome",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "retire"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "actions",
+      "op": "gt",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "retire-legend",
+   "text": "Retiring a {renownTier} legend with {wealthTier} money. Peak life.",
+   "mood": "aura",
+   "priority": 94,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "retire"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "actions",
+      "op": "gte",
+      "value": 10
+     },
+     {
+      "metric": "renown",
+      "op": "gte",
+      "value": 60
+     }
+    ]
+   }
+  },
+  {
+   "id": "retire-broke",
+   "text": "Retired with {wealthTier} money. The pension plan was vibes.",
+   "mood": "roast",
+   "priority": 93,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "action"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "retire"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "wealth",
+      "op": "lte",
+      "value": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "study-dumber",
+   "text": "Studied so hard they got dumber. Incredible.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "study"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "study-smarter",
+   "text": "{result}. The books paid off.",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "study"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "good"
+     }
+    ]
+   }
+  },
+  {
+   "id": "study-same",
+   "text": "All that studying for the same brain.",
+   "mood": "deadpan",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "study"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "neutral"
+     }
+    ]
+   }
+  },
+  {
+   "id": "train-break",
+   "text": "BREAKTHROUGH. {result}!",
+   "mood": "hype",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-gains"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "breakthrough"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "train-solid",
+   "text": "Solid gains. Consistency wins.",
+   "mood": "wholesome",
+   "priority": 40,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-gains"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "solid"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "train-plateau",
+   "text": "Plateau. Gym rats know the pain.",
+   "mood": "deadpan",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-gains"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "plateau"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "train-injury",
+   "text": "Injured in training. Skipped warmups, I guarantee it.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-gains"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "injury"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "train-nap",
+   "text": "Skipped training for a nap. Honestly relatable.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-focus"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "slack"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-awaken",
+   "text": "{result}?! THEY AWAKENED.",
+   "mood": "aura",
+   "priority": 95,
+   "when": {
+    "all": [
+     {
+      "metric": "awakened",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "master",
+   "text": "A master noticed them. Training montage incoming.",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "train-gains"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "master-appears"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "power-any",
+   "text": "{result}. Bro can do even more now.",
+   "mood": "hype",
+   "priority": 40,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "learn-power"
+   }
+  },
+  {
+   "id": "power-rare",
+   "text": "{result} at {chance}?? That's too broken.",
+   "mood": "shock",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "learn-power"
+     },
+     {
+      "metric": "probability",
+      "op": "lte",
+      "value": 0.08
+     }
+    ]
+   }
+  },
+  {
+   "id": "spell-any",
+   "text": "{result}. Patent pending.",
+   "mood": "smug",
+   "priority": 40,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "invent-spell"
+   }
+  },
+  {
+   "id": "spell-backfire",
+   "text": "It backfired. {spell} was a mistake.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "spell-test"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "backfire"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "spell-forbidden",
+   "text": "Forbidden magic. Now the council has notes.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "spell-test"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "forbidden"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "spell-signature",
+   "text": "{spell} is the signature move now. Iconic.",
+   "mood": "hype",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "spell-test"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "signature"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-godly-path",
+   "text": "A godly weapon?! AYOO BET.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "any": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "treasure"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "godly"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "weapon-forge"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "awakened"
+        ]
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "weapon-acquire"
+       },
+       {
+        "metric": "optionId",
+        "op": "eq",
+        "value": "godly"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "godly-weapon",
+   "text": "{result}. Shi, that's too broken.",
+   "mood": "shock",
+   "priority": 95,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "godly-weapon"
+   }
+  },
+  {
+   "id": "godly-null",
+   "text": "NULLBRAND. Erases abilities. Game over for everyone else.",
+   "mood": "shock",
+   "priority": 98,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "godly-weapon"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "nullbrand"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-shattered",
+   "text": "Shattered. That weapon had a family.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "weapon-forge"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "shattered"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-stolen",
+   "text": "Someone STOLE it. Now it's personal.",
+   "mood": "contradiction",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "weapon-forge"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "stolen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weapon-cursed",
+   "text": "A cursed upgrade. It's hungry now.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "weapon-forge"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "cursed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-weapon-rusty",
+   "text": "A rusty weapon. Tetanus build.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "weapon-acquire"
+     },
+     {
+      "metric": "optionId",
+      "op": "eq",
+      "value": "rusty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "partner-race",
+   "text": "{result}? Perfect race (no bias).",
+   "mood": "wholesome",
+   "priority": 45,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "partner-race"
+   }
+  },
+  {
+   "id": "partner-race-rare",
+   "text": "Dating a {result}?! At {chance}??",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "partner-race"
+     },
+     {
+      "metric": "probability",
+      "op": "lte",
+      "value": 0.005
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-secret",
+   "text": "A secret relationship. This can only go well.",
+   "mood": "smug",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "secret"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-love",
+   "text": "True love. Somebody is cutting onions.",
+   "mood": "wholesome",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "true-love"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-disapproval",
+   "text": "The family said absolutely not.",
+   "mood": "roast",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "disapproval"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-investigation",
+   "text": "Someone's investigating them. Oh no.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "relationship"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "investigation"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "secret"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-neighbor",
+   "text": "The neighbor is SUSPICIOUS. Close the curtains.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "neighbor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-friend-hides",
+   "text": "A trusted friend helps hide them. Real ones exist.",
+   "mood": "wholesome",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "friend-hides"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-letters",
+   "text": "The LETTERS?? Dang, y'all cooked.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "letters"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-letters-burned",
+   "text": "HOLY W. Found the letters and burned 'em. Y'all stay safe.",
+   "mood": "hype",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "relationship"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "letters-burned"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "investigation"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-letters-burned-any",
+   "text": "Letters burned. Evidence? What evidence?",
+   "mood": "hype",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "letters-burned"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-families",
+   "text": "The families KNOW. It's so over.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "families-find-out"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-confront",
+   "text": "The parents are here. Nobody move.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "confrontation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-public",
+   "text": "They went public. Hard launch.",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "go-public"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-protect",
+   "text": "They protect each other. Ugh, cute.",
+   "mood": "wholesome",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "protect"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-rival-love",
+   "text": "A love triangle. The wheel watches dramas.",
+   "mood": "contradiction",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rival-love"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-marriage",
+   "text": "Married a {partner}! Wedding of the century.",
+   "mood": "wholesome",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "marriage"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-marriage-secret",
+   "text": "From a secret affair to MARRIED. Character development.",
+   "mood": "hype",
+   "priority": 93,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "relationship"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "marriage"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "secret"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-elope",
+   "text": "They ELOPED. The parents are fuming.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "elope"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-forever-secret",
+   "text": "A love kept secret forever. The investigator never knew.",
+   "mood": "deadpan",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "forever-secret"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-soul",
+   "text": "A SOUL BOND. Main character romance unlocked.",
+   "mood": "aura",
+   "priority": 96,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "soul-bond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-power-couple",
+   "text": "Power couple. Everyone else is scared.",
+   "mood": "hype",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "power-couple"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-betrayal",
+   "text": "Betrayal. After all that?? After {story}??",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "betrayal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-one-sided",
+   "text": "It was one-sided the whole time. Pain.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "one-sided"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-breakup",
+   "text": "They broke up. The family won.",
+   "mood": "deadpan",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "relationship"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "breakup"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "disapproval"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-breakup-any",
+   "text": "Broke up. Back to the main wheel, I guess.",
+   "mood": "deadpan",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "breakup"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rel-sacrifice",
+   "text": "No. Not like this. The {partner} gave everything.",
+   "mood": "ominous",
+   "priority": 96,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "relationship"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "sacrifice"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-nobody",
+   "text": "Nobody showed up. Not one person.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "allies"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "nobody"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-army",
+   "text": "A WHOLE ARMY joined?!",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "allies"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "army"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-beast",
+   "text": "A talking beast. Sure. Why not.",
+   "mood": "contradiction",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "allies"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beast"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-spy",
+   "text": "Secretly a spy. Remember this.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "ally-bond"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "spy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-leaves",
+   "text": "Left after one argument. Weak.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "ally-bond"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "leaves"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ally-saves",
+   "text": "They saved your life. Keep them forever.",
+   "mood": "wholesome",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "ally-bond"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "saves-life"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-gold",
+   "text": "GOLD. We are rich rich.",
+   "mood": "hype",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "gold"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-empty",
+   "text": "An empty chest. Somebody got here first.",
+   "mood": "roast",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "empty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-mimic",
+   "text": "It was a mimic. Of course it was.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "mimic"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-map",
+   "text": "A map to a BIGGER treasure. The greed arc begins.",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "map"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-map-chain",
+   "text": "Another map?? This is a scavenger hunt now.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "treasure"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "map"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "previousResults",
+      "op": "includes",
+      "value": "map"
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-cursed",
+   "text": "A cursed relic. Put it back. PUT IT BACK.",
+   "mood": "ominous",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "cursed-relic"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-dragon",
+   "text": "A DRAGON EGG. Pet dragon era.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "dragon-egg"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "treasure-crown",
+   "text": "A lost crown. Royalty energy.",
+   "mood": "smug",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "treasure"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "crown"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-side-both",
+   "text": "Fighting for both sides. Galaxy brain.",
+   "mood": "contradiction",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war-side"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "both-sides"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-side-self",
+   "text": "Fighting for themselves. Villain arc?",
+   "mood": "smug",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war-side"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "yourself"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-front",
+   "text": "Straight to the front lines.",
+   "mood": "ominous",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "front-lines"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-charge",
+   "text": "LEADING THE CHARGE. Anime music starts.",
+   "mood": "hype",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "lead-charge"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-ambush",
+   "text": "Ambushed. Classic.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ambushed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-ally-betrays",
+   "text": "THE SPY. I knew it. I said remember this.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ally-betrays"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-partner",
+   "text": "They captured the {partner}. Now it's personal.",
+   "mood": "ominous",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "partner-captured"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-rescue",
+   "text": "Daring rescue! The {partner} is safe!",
+   "mood": "hype",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rescue"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-tide",
+   "text": "The tide is turning.",
+   "mood": "hype",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "turn-tide"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-victory",
+   "text": "VICTORY. War hero status.",
+   "mood": "hype",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "victory"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-defeat",
+   "text": "Defeat. The war did not go well.",
+   "mood": "roast",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "defeat"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-desert",
+   "text": "Deserted the army. Coward arc unlocked.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "desert"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-last-stand",
+   "text": "A LEGENDARY LAST STAND. Goosebumps.",
+   "mood": "aura",
+   "priority": 97,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "last-stand"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "war-fallen",
+   "text": "Rest easy, {title}. Gone too soon.",
+   "mood": "ominous",
+   "priority": 96,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "war"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "fallen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-framed",
+   "text": "Wrongly accused. The system failed us.",
+   "mood": "deadpan",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison-reason"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "framed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-purpose",
+   "text": "Got into prison ON PURPOSE. Plot armor or plan?",
+   "mood": "contradiction",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison-reason"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "on-purpose"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-friend",
+   "text": "Made a friend in prison. Wholesome, honestly.",
+   "mood": "wholesome",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "cellmate"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-plan",
+   "text": "Escape plan loading…",
+   "mood": "smug",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "plan"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-caught",
+   "text": "Caught planning. Two more years.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "caught"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-escape",
+   "text": "PRISON BREAK. Absolute cinema.",
+   "mood": "hype",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "escape"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-rot",
+   "text": "Rotted for years. Rough.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rot"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-king",
+   "text": "King of the yard. They run the prison now.",
+   "mood": "smug",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "yard-king"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "prison-pardon",
+   "text": "Pardoned. Connections are everything.",
+   "mood": "smug",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "prison"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "pardoned"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-cult",
+   "text": "A cult. Oh, this is going somewhere bad.",
+   "mood": "ominous",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "org-type"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "cult"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-kingdom",
+   "text": "They started a KINGDOM.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "org-type"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "kingdom"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-rival",
+   "text": "A rival organization declared war on {org}.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "organization"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rival-org"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-crush",
+   "text": "Crushed the rival. {org} on top.",
+   "mood": "hype",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "organization"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "crush-rival"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-legend",
+   "text": "{org} is LEGENDARY now.",
+   "mood": "aura",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "organization"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "legendary"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-nation",
+   "text": "{org} became a NATION. From nothing.",
+   "mood": "shock",
+   "priority": 95,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "organization"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "nation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "org-disband",
+   "text": "{org} disbanded. Good run, I guess.",
+   "mood": "roast",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "organization"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "disband"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-twist",
+   "text": "The client LIED. Shocker.",
+   "mood": "contradiction",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "quest"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "twist"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-guide",
+   "text": "A mysterious guide. Totally trustworthy.",
+   "mood": "smug",
+   "priority": 55,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "quest"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "guide"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-done",
+   "text": "Quest complete: {quest}. W.",
+   "mood": "hype",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "quest"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "complete"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-legend",
+   "text": "A LEGENDARY quest. Bards are writing songs.",
+   "mood": "aura",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "quest"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "legendary-success"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-fail",
+   "text": "Quest failed. Refund please.",
+   "mood": "roast",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "quest"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "failed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quest-double",
+   "text": "Double-crossed! Called it at the twist.",
+   "mood": "shock",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "quest"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "double-cross"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "twist"
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-ramen",
+   "text": "A ramen stand. The dream.",
+   "mood": "wholesome",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business-type"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ramen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-casino",
+   "text": "A casino. The house always wins. Right?",
+   "mood": "smug",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business-type"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "casino"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-boom",
+   "text": "Business is BOOMING.",
+   "mood": "hype",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "boom"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-rival",
+   "text": "A rival opened across the street. Petty.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rival-shop"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-empire",
+   "text": "From {biz} to an EMPIRE.",
+   "mood": "hype",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "empire"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-bankrupt",
+   "text": "Bankrupt. The rival won.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "business"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "bankrupt"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "rival-shop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "biz-bankrupt-any",
+   "text": "Bankrupt. Financial literacy said no.",
+   "mood": "roast",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "business"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "bankrupt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-demoted",
+   "text": "Tried to rise in rank, got demoted. Iconic.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rank"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "demoted"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-framed",
+   "text": "FRAMED by a jealous rival. Straight to prison.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rank"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "framed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-knighted",
+   "text": "Knighted! Arise, {title}.",
+   "mood": "hype",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rank"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "knighted"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rank-elected",
+   "text": "Elected leader. The people have spoken.",
+   "mood": "hype",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rank"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "elected"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "explore-other",
+   "text": "Exploring ANOTHER UNIVERSE. Crossover episode.",
+   "mood": "shock",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "explore"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "other-world"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "explore-nothing",
+   "text": "Explored {place}. Found absolutely nothing.",
+   "mood": "deadpan",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "explore-find"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "nothing"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "explore-lost",
+   "text": "Got lost for years. Terrible sense of direction confirmed.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "explore-find"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "lost"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "tags",
+      "op": "includes",
+      "value": "weakness:directions"
+     }
+    ]
+   }
+  },
+  {
+   "id": "explore-lost-any",
+   "text": "Got lost for years. GPS could never.",
+   "mood": "roast",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "explore-find"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "lost"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "explore-monster",
+   "text": "A monster in {place}. Run.",
+   "mood": "ominous",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "explore-find"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "monster"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "buy-scam",
+   "text": "Got scammed. With {wealthTier} money too.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "buy"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "scam"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "buy-dragon",
+   "text": "Bought a PET DRAGON.",
+   "mood": "shock",
+   "priority": 92,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "buy"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "dragon"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "buy-mansion",
+   "text": "A mansion. Flex.",
+   "mood": "smug",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "buy"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "mansion"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "teacher-fraud",
+   "text": "The teacher was a fraud. Refund denied.",
+   "mood": "roast",
+   "priority": 75,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "teacher"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "fraud"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "teacher-dies",
+   "text": "The teacher died. Final lesson learned.",
+   "mood": "ominous",
+   "priority": 85,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "teacher"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "dies"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-race",
+   "text": "A {result} rival. Okay, game on.",
+   "mood": "ominous",
+   "priority": 45,
+   "when": {
+    "metric": "journeyWheel",
+    "op": "eq",
+    "value": "rival-race"
+   }
+  },
+  {
+   "id": "rival-humiliate",
+   "text": "Got humiliated by a {rival}. In public.",
+   "mood": "roast",
+   "priority": 65,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "humiliated"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-harder",
+   "text": "Training harder because of a {rival}. Rival arc!",
+   "mood": "hype",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "train-harder"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-kidnap",
+   "text": "The rival kidnapped the {partner}?!",
+   "mood": "shock",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "kidnap"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-save",
+   "text": "Saved the {partner}. Take THAT.",
+   "mood": "hype",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "save-partner"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-defeated",
+   "text": "Defeated the {rival} rival. Revenge served.",
+   "mood": "hype",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "all": [
+       {
+        "metric": "journeyWheel",
+        "op": "eq",
+        "value": "rivalry"
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "defeat-rival"
+        ]
+       }
+      ]
+     },
+     {
+      "metric": "storyPath",
+      "op": "includes",
+      "value": "humiliated"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-defeated-any",
+   "text": "Rival defeated. Rest of the world is next.",
+   "mood": "hype",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "defeat-rival"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-friends",
+   "text": "Rivals to friends. Peak anime.",
+   "mood": "wholesome",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "friends"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-wins",
+   "text": "The rival won. Haunted forever.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rival-wins"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rival-slain",
+   "text": "Slain by the rival. The darkest timeline.",
+   "mood": "ominous",
+   "priority": 96,
+   "when": {
+    "all": [
+     {
+      "metric": "journeyWheel",
+      "op": "eq",
+      "value": "rivalry"
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "slain"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-good",
+   "text": "{result}. Life is going well.",
+   "mood": "hype",
+   "priority": 22,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "good"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-bad",
+   "text": "{result}. Life said no.",
+   "mood": "roast",
+   "priority": 22,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "bad"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-chaos",
+   "text": "{result}. Chaos. Pure chaos.",
+   "mood": "contradiction",
+   "priority": 22,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "tone",
+      "op": "eq",
+      "value": "chaos"
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-callback",
+   "text": "After {story}? Sure. {result}.",
+   "mood": "deadpan",
+   "priority": 24,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "storyEvents",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-badstreak",
+   "text": "{badStreak} bad events in a row. Who did they anger?",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "life-rich",
+   "text": "{wealthTier} now. Money talks.",
+   "mood": "smug",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "metric": "phase",
+      "op": "eq",
+      "value": "journey"
+     },
+     {
+      "metric": "wealthGain",
+      "op": "gte",
+      "value": 20
+     }
+    ]
+   }
+  }
+ ]
+}

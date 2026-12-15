@@ -1,4 +1,4 @@
-import {createCharacter,nextWheel,applyChoice,rate} from './engine.js';
+import {createCharacter,nextWheel,applyChoice,rate,combatWeights} from './engine.js';
 
 // Read-only build analysis. These values never depend on reactions, media or RNG.
 export const rarityFor=p=>p<=.001?'mythic':p<=.01?'legendary':p<=.08?'rare':'common';
@@ -7,6 +7,8 @@ export function auraChange({pinned,bad,miss,awakened,probability,combatGain,reco
  return (miss?-1500:bad?-1000:awakened?2500:probability<=.001?10000:probability<=.01?2500:probability<=.08?500:0)
   +Math.max(-2000,Math.min(2000,Math.round(combatGain)*100))+(recovery?2000:0);
 }
+// Ruleset 2 attributes, exposed as metrics (0 for ruleset 1 characters, which do not have them).
+export const PROFILE_STATS=['endurance','agility','reflexes','iq','battleIq','wisdom','resistance','mastery'];
 const wheelCategory=w=>w.reactionCategory??(w.form?'awakening':['universe','identity','convergence','aptitude','training','catalyst','equipment'].includes(w.id)?w.id:'ability');
 function buildTraits(catalog,state,rating){
  const race=catalog.races.find(r=>r.id===state.raceId);
@@ -27,7 +29,7 @@ export function reactionHistory(catalog,character){
   state=applyChoice(catalog,state,wheel,option.id);
   const result=state.history.at(-1),rating=rate(catalog,state),traits=buildTraits(catalog,state,rating);
   const miss=!!wheel.form&&option.id!==wheel.form.id;
-  const score=o=>Object.entries(o.bonus??{}).reduce((sum,[key,value])=>sum+value*(catalog.rules.rating.combat[key]??0),0);
+  const weights=combatWeights(catalog,state),score=o=>Object.entries(o.bonus??{}).reduce((sum,[key,value])=>sum+value*(weights[key]??0),0);
   const scores=wheel.options.map(score),spread=Math.max(...scores)-Math.min(...scores);
   const bad=!wheel.pinned&&(miss||spread>=3&&score(option)===Math.min(...scores));
   const rare=!wheel.pinned&&result.probability<=.08;
@@ -40,7 +42,7 @@ export function reactionHistory(catalog,character){
   const context={...traits,probability:result.probability,rarity:rarityFor(result.probability),wheelId:wheel.id,wheelCategory:wheelCategory(wheel),
    rare:Number(rare),rareStreak,rareCount,bad:Number(bad),badStreak,badCount,priorBad,miss:Number(miss),misses,priorMisses,awakened:Number(awakened),
    combat:rating.combat,previousCombat:previous.combat,combatGain:rating.combat-previous.combat,raw:rating.raw,potential:rating.potential,
-   power:rating.stats.power??0,durability:rating.stats.durability??0,skill:rating.stats.skill??0,control:rating.stats.control??0,
+   stats:{...rating.stats},speed:rating.stats.speed??0,will:rating.stats.will??0,power:rating.stats.power??0,durability:rating.stats.durability??0,skill:rating.stats.skill??0,control:rating.stats.control??0,
    powerControlGap:gap(rating),previousGap:gap(previous),forms:state.forms.length,families:rating.active.length,previousFamilies:previous.active.length,
    systems:catalog.affinities.filter(a=>state.tags.includes(a.id)).length,rolls:state.history.length,complete:Number(state.complete),pinned:Number(result.pinned),
    recovery:Number(recovery),crossed80:Number(previous.combat<80&&rating.combat>=80),crossed90:Number(previous.combat<90&&rating.combat>=90),
@@ -48,6 +50,7 @@ export function reactionHistory(catalog,character){
    synergyCount:traits.synergies.length,newSynergy:Number(traits.synergies.some(s=>!priorTraits.synergies.includes(s))),
    glassCannon:Number((rating.stats.power??0)>=75&&(rating.stats.durability??0)<=35),strategic:Number((rating.stats.skill??0)>=85&&(rating.stats.control??0)>=75),
    storyTags,unexpectedStory:Number(storyTags.length>0&&result.probability<=.08&&!wheel.pinned),previousResult,setback,previousResults:state.history.slice(0,-1).map(h=>h.optionId),
+   wheelGroup:wheel.group??'',profileSlot:wheel.slot??'',...Object.fromEntries(PROFILE_STATS.map(k=>[k,rating.stats[k]??0])),
    powerfulOrigin:Number(Object.values(catalog.races.find(r=>r.id===state.raceId)?.base??{}).some(n=>n>=80))};
   context.auraDelta=auraChange(context);aura+=context.auraDelta;context.aura=aura;
   context.tags=[...new Set([...state.tags,...storyTags,...traits.synergies,...['rare','bad','miss','recovery','newContradiction','newAura','newSynergy','glassCannon','strategic','unexpectedStory'].filter(k=>context[k]),...(context.combat>=80?['powerful']:[]),...(context.auraDelta<0?['negative-aura']:[]),...(context.rareStreak>=2?['streak']:[])])];

@@ -16,6 +16,103 @@ Race and ancestry tags are merged for curated hybrids. Foreign affinity never gr
 
 ## Discipline wheels
 
+### Bloodline [subrace]
+
+Trigger: Always. Ruleset 2. Every lineage rolls how pure its blood runs.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Pureblood | 34 | Always | pureblood | An unbroken line. Ancestral traits breed true. |
+| Mixed heritage | 30 | Always | mixed-heritage | Two family lines, two sets of instincts. |
+| Diluted line | 18 | Always | diluted-line | The old blood runs thin, so wits had to make up the difference. |
+| Ancestral throwback | 10<br>×3 if legendary | Always | throwback | Born with traits the family has not shown in generations. |
+| Mutated strain | 6 | Always | mutated-strain | Something in the bloodline went sideways. It works, mostly. |
+| Primordial strain | 2<br>×3 if legendary | NOT (human) | primordial | The first form of their kind, before the line ever split. |
+
+### Homeland [kingdom]
+
+Trigger: Always. Ruleset 2. Homelands come from your power system. Every character can also be a nomad or an exile.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Sunforge Plateau | 10 | ki | sanctum-born | Mountain dojos where students train above the clouds. |
+| Ninefold Capital | 10 | ki | capital-born | A tournament city that crowns a new champion every year. |
+| The Red Wastes | 8 | ki | frontier-born | A cratered frontier left behind by old battles. |
+| Lantern Court | 10 | reiryoku | capital-born | Noble spirit houses ruling from paper-lantern palaces. |
+| Ashen Rim | 8 | reiryoku | frontier-born | Lawless outer districts where souls fend for themselves. |
+| Quiet Wards | 8 | reiryoku | sanctum-born | Archive halls where spirit arts are recorded and sealed. |
+| Village Hidden in Ash | 10 | chakra | capital-born | A volcanic village whose leader is chosen by trial. |
+| Mistfall Hollow | 9 | chakra | frontier-born | A fog-bound village known for silent assassins. |
+| Stormcrag Monastery | 7 | chakra | sanctum-born | Cliff temples where hand signs are studied like scripture. |
+| Free Port of Saltmere | 10 | haki | port-born | A pirate harbour where every bar fight becomes a legend. |
+| Sky-isle Vellumar | 6 | haki | sanctum-born | Floating islands above the clouds, rarely visited. |
+| Bastion of the Iron Tide | 9 | haki | capital-born | A fortress navy that hunts pirates across the seas. |
+| Gilded Arena Spire | 10 | nen | capital-born | A two-hundred-floor fighting tower with prize money on every level. |
+| Northern Hunter Lodge | 8 | nen | sanctum-born | Where licensed hunters train and trade secrets. |
+| Scrapsea Sprawl | 8 | nen | frontier-born | A city built on rubbish, where no one officially exists. |
+| Hollow Shrine Academy | 10 | cursed-energy | sanctum-born | A hidden school for sorcerers behind a shrine gate. |
+| Old Capital Barrier District | 9 | cursed-energy | capital-born | Ancient clans ruling from behind layered barriers. |
+| Cursed Ward Seventeen | 8 | cursed-energy | frontier-born | A sealed-off district that curses wander freely. |
+| Crown Quarter of Valdis | 10 | mana | capital-born | Nobles with grand grimoires living behind white walls. |
+| Forsaken Hamlet of Brindle | 9 | mana | frontier-born | A border village nobody expects anything from. |
+| Witchwood Marches | 7 | mana | sanctum-born | A forest kingdom where magic grows on the trees. |
+| Wisteria Ridge | 10 | breathing | sanctum-born | Mountain training grounds ringed by wisteria all year. |
+| Lantern Market Ward | 9 | breathing | capital-born | A night district that never sleeps, which demons love. |
+| Snowbound Hamlet | 8 | breathing | frontier-born | A remote mountain village where nights last too long. |
+| Harbour Guildtown of Calder | 10 | magic | port-born | A loud guild town where brawls count as team building. |
+| Crystal Spire Capital | 9 | magic | capital-born | The magic council governs from a tower of crystal. |
+| Dragon's Hollow Ruins | 7 | magic | frontier-born | Ruins where something enormous once slept. |
+| Brassgate Military State | 10 | alchemy | capital-born | A state where alchemists serve as officers. |
+| Desert Kingdom of Sareth | 8 | alchemy | sanctum-born | An eastern kingdom that studies the flow of the earth. |
+| Rust Basin | 8 | alchemy | frontier-born | A mining town built on cheap labour and cheaper automail. |
+| Silverleaf Kingdom | 10 | aether | capital-born | An old kingdom ruled by an elven court. |
+| Deepforge Hold | 9 | aether | sanctum-born | Mountain halls where runes are hammered into steel. |
+| Free City of Aldmere | 8 | aether | port-born | A trade city where adventurers sign up by the dozen. |
+| No fixed homeland | 8 | Always | nomad-born | Raised on the road, belonging everywhere and nowhere. |
+| Fallen kingdom | 4 | Always | exile-born | Their homeland no longer exists. They carry what is left of it. |
+| Hidden realm | 1 | Always | hidden-realm | A place not on any map, which outsiders were never meant to find. |
+
+### Age [age]
+
+Trigger: Always. Ruleset 2. Every character rolls an age band. Long-lived races are far more likely to be ancient.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Young adult (18–24 years) | 30 | Always | young-adult | {"agility":5,"wisdom":-5} |
+| In their prime (25–39 years) | 38 | Always | prime-age | {"endurance":5} |
+| Seasoned (40–59 years) | 20 | Always | seasoned | {"wisdom":8,"battleIq":5,"agility":-5} |
+| Elder (60–119 years) | 8 | Always | elder | {"wisdom":15,"battleIq":8,"agility":-10,"endurance":-8} |
+| Ancient (120–2400 years) | 4<br>×4 if (elf OR wood-elf OR dark-elf OR vampire OR dragon OR dragonborn OR angel OR shinjin OR lich OR demon OR devil OR celestial OR fae OR namekian) | NOT (human) | ancient-age | {"wisdom":20,"iq":5} |
+
+### Height [height]
+
+Trigger: Always. Ruleset 2. Every character rolls a height band; some races run small or large.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Short (145–162 cm) | 18<br>×4 if (halfling OR goblin OR tontatta OR dwarf) | Always | short-stature | {"agility":5} |
+| Average height (163–180 cm) | 44 | Always | — | {} |
+| Tall (181–196 cm) | 26 | Always | tall-stature | {"endurance":3} |
+| Towering (197–240 cm) | 9<br>×3 if (orc OR golem OR oni OR longarm OR longleg) | Always | towering | {"endurance":6,"agility":-4} |
+| Colossal (250–1200 cm) | 3<br>×25 if (giant OR ancient-giant) | NOT (human) | colossal | {"endurance":12,"agility":-10} |
+
+### Background [background]
+
+Trigger: Always. Ruleset 2. Every character rolls a background. Your homeland shifts the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Village upbringing | 20<br>×1.4 if frontier-born | Always | humble-roots | {"endurance":6} |
+| Street survivor | 15<br>×1.6 if frontier-born<br>×1.3 if capital-born | Always | street-born | {"reflexes":8,"resistance":4} |
+| Scholar's household | 12<br>×2 if sanctum-born | Always | scholarly | {"iq":10} |
+| Noble house | 10<br>×2 if capital-born<br>×3 if (noble OR royal) | Always | highborn | {"wisdom":3} |
+| Soldier's family | 13 | Always | military-family | {"battleIq":6} |
+| Orphaned young | 12 | Always | orphan | {"resistance":8} |
+| Raised at sea | 9<br>×2.5 if port-born | Always | seafarer | {"agility":5} |
+| Escaped experiment | 4 | Always | experiment | {"endurance":8,"resistance":-6} |
+| Born under a curse | 3 | Always | curse-marked | {"resistance":-4} |
+| Child of prophecy | 2 | Always | prophesied | {"wisdom":5} |
+
 ### Innate potential [aptitude]
 
 Trigger: Always.
@@ -26,6 +123,177 @@ Trigger: Always.
 | Gifted | 30 | Always | — | {"power":10,"control":10,"potential":15} |
 | Prodigy | 20 | Always | prodigy | {"power":18,"control":18,"skill":18,"will":15,"potential":25} |
 | Singularity | 8 | Always | prodigy | {"power":30,"control":30,"skill":30,"will":25,"potential":35} |
+
+### Endurance [endurance]
+
+Trigger: Always. Ruleset 2. Every character rolls endurance. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Gassed in a minute | 8<br>×2 if elder | Always | — | {"endurance":-25} |
+| Below average stamina | 20 | Always | — | {"endurance":-10} |
+| Average stamina | 37 | Always | — | {} |
+| Tireless | 23<br>×1.5 if humble-roots | Always | — | {"endurance":12} |
+| Iron lungs | 9<br>×1.5 if humble-roots | Always | — | {"endurance":25} |
+| Never tires | 3 | Always | — | {"endurance":40} |
+
+### Agility [agility]
+
+Trigger: Always. Ruleset 2. Every character rolls agility. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Clumsy | 8<br>×2.5 if elder<br>×2 if colossal | Always | — | {"agility":-25} |
+| Stiff | 20 | Always | — | {"agility":-10} |
+| Nimble enough | 37 | Always | — | {} |
+| Acrobatic | 23 | Always | — | {"agility":12} |
+| Fluid | 9<br>×1.5 if young-adult<br>×1.5 if short-stature | Always | — | {"agility":25} |
+| Untouchable | 3<br>×1.5 if young-adult | Always | — | {"agility":40} |
+
+### Reflexes [reflexes]
+
+Trigger: Always. Ruleset 2. Every character rolls reflexes. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Slow on the draw | 8 | Always | — | {"reflexes":-25} |
+| A beat behind | 20 | Always | — | {"reflexes":-10} |
+| Normal reflexes | 37 | Always | — | {} |
+| Quick | 23<br>×1.5 if street-born | Always | — | {"reflexes":12} |
+| Lightning reflexes | 9<br>×1.5 if street-born | Always | — | {"reflexes":25} |
+| Reacts before the attack | 3 | Always | — | {"reflexes":40} |
+
+### IQ [iq]
+
+Trigger: Always. Ruleset 2. Every character rolls iq. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Room temperature IQ | 8 | Always | dim | {"iq":-25} |
+| Below average IQ | 20 | Always | — | {"iq":-10} |
+| Average IQ | 37 | Always | — | {} |
+| Sharp | 23<br>×1.6 if scholarly | Always | — | {"iq":12} |
+| Genius | 9<br>×2 if scholarly | Always | iq-genius | {"iq":25} |
+| Generational genius | 3<br>×2 if scholarly | Always | iq-genius | {"iq":40} |
+
+### Battle IQ [battle-iq]
+
+Trigger: Always. Ruleset 2. Every character rolls battle iq. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Zero battle IQ | 8<br>×1.4 if young-adult | Always | zero-battle-iq | {"battleIq":-25} |
+| Reckless | 20 | Always | — | {"battleIq":-10} |
+| Competent fighter | 37 | Always | — | {} |
+| Tactician | 23<br>×1.5 if (seasoned OR elder OR military-family) | Always | — | {"battleIq":12} |
+| Battle genius | 9<br>×1.8 if (seasoned OR elder OR military-family) | Always | battle-genius | {"battleIq":25} |
+| Sees ten moves ahead | 3 | Always | battle-genius | {"battleIq":40} |
+
+### Wisdom [wisdom]
+
+Trigger: Always. Ruleset 2. Every character rolls wisdom. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Naive | 8<br>×1.5 if young-adult | Always | — | {"wisdom":-25} |
+| Impulsive | 20 | Always | — | {"wisdom":-10} |
+| Grounded | 37 | Always | — | {} |
+| Insightful | 23 | Always | — | {"wisdom":12} |
+| Sage-like | 9<br>×2.5 if (elder OR ancient-age) | Always | — | {"wisdom":25} |
+| Ancient wisdom | 3<br>×4 if (elder OR ancient-age) | Always | — | {"wisdom":40} |
+
+### Mental resistance [mental-resistance]
+
+Trigger: Always. Ruleset 2. Every character rolls mental resistance. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Fragile psyche | 8 | Always | fragile-mind | {"resistance":-25} |
+| Easily rattled | 20 | Always | — | {"resistance":-10} |
+| Steady | 37 | Always | — | {} |
+| Strong-willed | 23<br>×1.4 if (orphan OR street-born) | Always | — | {"resistance":12} |
+| Iron mind | 9<br>×1.6 if (orphan OR prophesied) | Always | iron-mind | {"resistance":25} |
+| Unbreakable mind | 3 | Always | iron-mind | {"resistance":40} |
+
+### Personality [personality]
+
+Trigger: Always. Ruleset 2. Every character rolls a personality. Your background and mind shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Hot-headed | 16 | Always | hothead | {"battleIq":-5,"endurance":4} |
+| Stoic | 14<br>×1.5 if orphan<br>×1.5 if iron-mind | Always | stoic | {"resistance":6} |
+| Relentlessly cheerful | 16 | Always | cheerful | {"resistance":4} |
+| Cunning | 12<br>×1.6 if street-born | Always | cunning | {"iq":5,"battleIq":4} |
+| Arrogant | 12<br>×2 if highborn<br>×1.5 if iq-genius | Always | arrogant | {"battleIq":-4} |
+| Kind-hearted | 14 | Always | kind-hearted | {"wisdom":4} |
+| Cold and calculating | 8<br>×1.8 if iq-genius | Always | calculating | {"battleIq":6,"wisdom":-3} |
+| Lazy genius | 6 | iq ≥ 55 | lazy-genius | {"iq":8,"endurance":-6} |
+| Unhinged | 4<br>×3 if experiment<br>×2 if fragile-mind | Always | unhinged | {"resistance":-8,"reflexes":6} |
+
+### Alignment [alignment]
+
+Trigger: Always. Ruleset 2. Every character rolls an alignment. Personality and ancestry shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Lawful good | 16<br>×1.8 if kind-hearted | Always | align-good, align-lawful | {} |
+| Neutral good | 18<br>×1.8 if kind-hearted<br>×1.4 if cheerful | Always | align-good | {} |
+| Chaotic good | 12<br>×1.5 if hothead | Always | align-good, align-chaotic | {} |
+| True neutral | 18<br>×1.5 if stoic | Always | align-neutral | {} |
+| Chaotic neutral | 12<br>×2 if unhinged | Always | align-chaotic | {} |
+| Lawful evil | 8<br>×2 if calculating<br>×1.6 if (demon OR devil OR hollow OR arrancar OR curse) | Always | align-evil, align-lawful | {} |
+| Neutral evil | 7<br>×2 if curse-marked<br>×1.6 if (demon OR devil OR hollow OR arrancar OR curse) | Always | align-evil | {} |
+| Chaotic evil | 6<br>×3 if unhinged<br>×1.6 if (demon OR devil OR hollow OR arrancar OR curse) | Always | align-evil, align-chaotic | {} |
+
+### Social status [social-status]
+
+Trigger: Always. Ruleset 2. Every character rolls a social standing. Background and alignment shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Outcast | 10<br>×3 if (curse-marked OR experiment)<br>×2 if exile-born | Always | outcast | {} |
+| Commoner | 40 | Always | commoner | {} |
+| Merchant class | 16 | Always | merchant-class | {} |
+| Minor nobility | 12<br>×3 if highborn | Always | gentry | {} |
+| Royal blood | 3<br>×4 if highborn<br>×5 if royal | Always | royal-blood | {} |
+| Wanted fugitive | 6<br>×2.5 if align-evil<br>×2 if experiment | Always | fugitive | {} |
+| Temple ward | 5<br>×2 if sanctum-born<br>×1.5 if orphan | Always | temple-ward | {} |
+
+### Occupation [occupation]
+
+Trigger: Always. Ruleset 2. Some jobs need the right standing or mind: knights need rank, scholars need learning, rulers need royal blood.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Mercenary | 14<br>×1.5 if military-family | Always | mercenary | {"battleIq":5} |
+| Scholar | 10 | (scholarly OR iq ≥ 60) | scholar-trade | {"iq":6} |
+| City guard | 12<br>×1.6 if align-lawful | Always | city-guard | {"endurance":4} |
+| Monster hunter | 12 | Always | monster-hunter | {"reflexes":5} |
+| Thief | 8<br>×2 if street-born<br>×1.5 if align-chaotic | Always | thief | {"agility":6} |
+| Royal knight | 6 | (gentry OR royal-blood OR highborn OR military-family) | royal-knight | {"battleIq":5,"mastery":6} |
+| Healer | 8<br>×2 if kind-hearted | Always | healer | {"wisdom":6} |
+| Blacksmith | 8 | Always | smith | {"endurance":4,"mastery":4} |
+| Sailor | 8<br>×3 if seafarer<br>×2 if port-born | Always | sailor | {} |
+| Assassin | 4<br>×2 if align-evil | NOT (align-good) | assassin | {"reflexes":8,"agility":6} |
+| Ruler | 2<br>×8 if royal-blood | royal-blood | ruler | {} |
+| Unemployed | 6<br>×3 if lazy-genius | Always | unemployed | {} |
+
+### Motivation [motivation]
+
+Trigger: Always. Ruleset 2. Every character rolls a motivation. Personality and history shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Revenge | 14<br>×2 if (orphan OR exile-born) | Always | motive-revenge | {} |
+| Become the strongest | 16<br>×2 if (arrogant OR hothead) | Always | motive-strongest | {} |
+| Protect their people | 18<br>×2 if kind-hearted<br>×1.3 if align-good | Always | motive-protect | {} |
+| Uncover forbidden knowledge | 10<br>×2 if (scholarly OR iq-genius) | Always | motive-knowledge | {} |
+| Wealth | 10<br>×2 if (merchant-class OR thief) | Always | motive-wealth | {} |
+| Freedom | 12<br>×2 if (fugitive OR outcast OR experiment) | Always | motive-freedom | {} |
+| Redemption | 8<br>×1.5 if align-evil | Always | motive-redemption | {} |
+| Rule the world | 6<br>×3 if align-evil<br>×1.5 if royal-blood | Always | motive-domination | {} |
+| Honestly, no idea | 6<br>×3 if dim | Always | motive-none | {} |
 
 ### A life before the rift [training]
 
@@ -287,6 +555,83 @@ Trigger: aether.
 | Wildspeaker | 25 | Always | wild | {"skill":15} |
 | Spellblade | 25 | Always | spellblade | {"power":15} |
 
+### Fighting style [fighting-style]
+
+Trigger: Always. Ruleset 2. Every character rolls a fighting style. Power system and personality shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Brawler | 18 | Always | unarmed, brawler | {"endurance":5} |
+| Martial artist | 16<br>×2 if ki<br>×1.5 if nen | Always | unarmed, martial-artist | {"reflexes":5,"mastery":6} |
+| Swordsman | 16<br>×3 if (breathing OR shinigami OR sword-bond) | Always | armed, blade-style | {"mastery":8} |
+| Polearm fighter | 8 | Always | armed, polearm-style | {"reflexes":3,"mastery":5} |
+| Marksman | 7<br>×4 if quincy<br>×1.5 if haki | Always | armed, ranged-style | {"reflexes":5} |
+| Long-range caster | 14<br>×2 if (mana OR magic OR alchemy OR aether) | Always | caster | {"iq":4} |
+| Battlefield tactician | 6 | battleIq ≥ 55 | tactician | {"battleIq":8} |
+| Berserker | 7<br>×2.5 if hothead<br>×2 if unhinged | Always | berserker | {"endurance":8,"battleIq":-8} |
+| Shadow fighter | 6<br>×3 if (assassin OR thief) | Always | armed, shadow-style | {"agility":6} |
+| Fights with whatever is nearby | 4 | Always | improviser | {} |
+
+### Weapon [weapon]
+
+Trigger: armed. Ruleset 2. Only armed fighting styles roll a weapon, and the style decides which weapons can appear.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Katana | 20 | blade-style | katana | {} |
+| Greatsword | 12 | blade-style | greatsword | {"endurance":3} |
+| Twin blades | 10 | (blade-style OR shadow-style) | twin-blades | {"agility":3} |
+| War spear | 14 | polearm-style | spear | {} |
+| Halberd | 8 | polearm-style | halberd | {} |
+| Longbow | 14 | ranged-style | longbow | {} |
+| Flintlock rifle | 8<br>×3 if haki | ranged-style | rifle | {} |
+| Throwing daggers | 12 | shadow-style | daggers | {} |
+| Garrote wire | 6 | shadow-style | wire | {} |
+| Rusty hand-me-down | 6 | Always | rusty-weapon | It is held together by hope. |
+| Godly weapon | 1 | Always | godly-weapon | A weapon from before recorded history. It chose them. |
+
+### Weapon mastery [weapon-mastery]
+
+Trigger: armed. Ruleset 2. Armed fighters roll how well they handle their weapon. Knights and veterans master it more often.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Novice | 25<br>×1.5 if rusty-weapon | Always | weapon-novice | {"mastery":-10} |
+| Trained | 40 | Always | — | {} |
+| Expert | 22<br>×1.6 if (royal-knight OR military-family) | Always | — | {"mastery":12} |
+| Master | 10<br>×2 if (royal-knight OR seasoned OR elder) | Always | weapon-master | {"mastery":22} |
+| One with the weapon | 3<br>×3 if godly-weapon | Always | weapon-master | {"mastery":35} |
+
+### Combat experience [combat-experience]
+
+Trigger: Always. Ruleset 2. Every character rolls their combat experience. Age and occupation shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Never been in a real fight | 15<br>×1.8 if (scholarly OR highborn) | Always | untested | {"battleIq":-8} |
+| Street fights | 25<br>×2 if street-born | Always | — | {"reflexes":3} |
+| Skirmishes | 25 | Always | — | {"battleIq":3} |
+| War veteran | 15<br>×2.5 if (seasoned OR elder)<br>×2 if (mercenary OR military-family) | Always | war-veteran | {"battleIq":10} |
+| Survived a massacre | 5<br>×2 if orphan | Always | survivor | {"resistance":8,"battleIq":8} |
+| Hundred-battle legend | 2<br>×3 if (elder OR ancient-age) | Always | hundred-battles | {"battleIq":18,"mastery":8} |
+
+### Passive ability [passive]
+
+Trigger: Always. Ruleset 2. Every character has one passive ability.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Danger sense | 18 | Always | — | {"reflexes":8} |
+| Rapid healing | 14 | Always | — | {"endurance":8} |
+| Iron stomach | 12 | Always | — | Can eat anything. Has eaten anything. |
+| Aura of intimidation | 10<br>×2 if arrogant | Always | — | {"resistance":5} |
+| Photographic memory | 10<br>×2 if scholarly | Always | — | {"iq":8} |
+| Night vision | 12 | Always | — | {"reflexes":3} |
+| Battle trance | 8<br>×2.5 if berserker | Always | — | {"battleIq":6} |
+| Energy regeneration | 10 | Always | — | {"endurance":5} |
+| Luck of the fool | 4<br>×4 if dim | Always | fool-luck | Things just keep working out, somehow. |
+| Ageless body | 1 | NOT (human) | ageless | They stopped ageing long ago. |
+
 ### Relic of the crossing [equipment]
 
 Trigger: Always.
@@ -298,6 +643,110 @@ Trigger: Always.
 | Resonance gauntlet | 25 | Always | focus | Focuses unstable energy. |
 | Soul anchor | 15 | Always | stabilized | Stabilizes incompatible soul energies. |
 | Crown of the rift | 5 | Always | rift-crown | An original convergence relic. |
+
+### Ultimate ability [ultimate]
+
+Trigger: (potential ≥ 70 OR 1+ transformation). Ruleset 2, rolled after transformations. Characters with high potential or an awakened transformation roll an ultimate ability.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Last-resort barrage | 30 | Always | — | {"power":6} |
+| Limit break | 25 | Always | — | {"power":8,"speed":6} |
+| Perfect counter | 20<br>×2.5 if battle-genius | Always | — | {"skill":8} |
+| Domain of absolute will | 10<br>×2 if iron-mind | Always | — | {"will":10,"control":6} |
+| World-ending technique | 5 | potential ≥ 85 | world-ender | {"power":15} |
+| It fizzles out | 10 | Always | fizzled-ultimate | The ultimate move. In theory. |
+
+### Weakness [weakness]
+
+Trigger: Always. Ruleset 2, rolled after transformations. Every character has a weakness. Stats, personality and ancestry shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Glass jaw | 12<br>×2 if durability ≤ 40 | Always | — | {"durability":-10} |
+| Runs out of stamina | 12<br>×2 if endurance ≤ 40 | Always | — | {"endurance":-12} |
+| Overthinks everything | 8<br>×3 if iq-genius | Always | — | {"battleIq":-8} |
+| Can't refuse a challenge | 12<br>×2.5 if (arrogant OR hothead) | Always | — | {"battleIq":-6} |
+| Terrible sense of direction | 10 | Always | — | Has been lost for most of the journey so far. |
+| Weak to their own element | 8 | Always | — | {"control":-6} |
+| Soft spot for enemies | 8<br>×3 if kind-hearted | Always | — | {"will":-5} |
+| Brittle bones | 6<br>×3 if elder | Always | — | {"durability":-15} |
+| Seawater weakness | 40 | fruit | — | Water drains their power completely. |
+| Sunlight weakness | 40 | (vampire OR demon) | — | Direct sunlight burns. |
+| Allergic to effort | 5<br>×4 if lazy-genius | Always | — | {"endurance":-8,"potential":-5} |
+
+### Fatal flaw [fatal-flaw]
+
+Trigger: Always. Ruleset 2, rolled after transformations. Every character has a fatal flaw. Personality and motivation shift the odds.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Pride | 16<br>×3 if arrogant<br>×1.5 if highborn | Always | flaw-pride | {} |
+| Wrath | 14<br>×3 if hothead | Always | flaw-wrath | {} |
+| Greed | 10<br>×2 if (motive-wealth OR merchant-class) | Always | flaw-greed | {} |
+| Naivety | 12<br>×2 if kind-hearted<br>×1.5 if young-adult | Always | flaw-naivety | {} |
+| Obsession | 12<br>×2.5 if (motive-revenge OR motive-strongest) | Always | flaw-obsession | {} |
+| Cowardice | 8<br>×2.5 if fragile-mind | Always | flaw-cowardice | {"will":-5} |
+| Recklessness | 12<br>×2.5 if berserker<br>×3 if zero-battle-iq | Always | flaw-recklessness | {"skill":-4} |
+| Trusts the wrong people | 10 | Always | flaw-trust | {} |
+| Cannot let go of the past | 6<br>×2 if (orphan OR exile-born) | Always | flaw-past | {} |
+
+### Greatest fear [fear]
+
+Trigger: NOT (iron-mind). Ruleset 2, rolled after transformations. Characters without an iron mind roll a fear.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Heights | 14 | Always | — | {} |
+| Deep water | 12<br>×3 if fruit | Always | — | {} |
+| Being forgotten | 10<br>×2 if orphan | Always | — | {} |
+| Losing control of their power | 10<br>×3 if (jinchuriki OR unhinged OR devil-pact) | Always | — | {} |
+| Fire | 8 | Always | — | {} |
+| Betrayal | 12<br>×2 if (street-born OR flaw-trust) | Always | — | {} |
+| Spiders | 10 | Always | — | {} |
+| Their own reflection | 4 | Always | — | {} |
+| Absolutely nothing | 3<br>×3 if stoic | Always | fearless | {"will":6} |
+
+### Curse [curse]
+
+Trigger: (curse-marked OR cursed-energy OR devil-pact OR demon OR hollow OR vampire OR curse OR align-evil). Ruleset 2, rolled after transformations. Only the curse-marked, the cursed and the wicked roll a curse.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Cursed seal | 20 | Always | — | {"control":-6} |
+| Blood price | 16 | Always | — | Every use of power costs blood. |
+| Shortened lifespan | 16 | Always | short-lived | {} |
+| Haunted | 14 | Always | — | {"will":-5} |
+| Chronically unlucky | 14 | Always | — | If something can go wrong, it does. |
+| Hunger of the void | 8 | Always | — | {"control":-10,"power":6} |
+| Curse of the undying | 2 | Always | undying | They cannot die, and they have stopped wanting to. |
+
+### Power drawback [power-drawback]
+
+Trigger: ((fruit OR blood-art OR devil-pact OR jinchuriki OR chimera OR demon-art OR sage-training) OR 1+ transformation). Ruleset 2, rolled after transformations. Characters with a volatile power source or a transformation roll its drawback.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Burns life force | 18 | Always | — | {"durability":-6} |
+| Massive cooldown | 20 | Always | — | {} |
+| Unstable output | 16<br>×2 if control ≤ 45 | Always | — | {"control":-8} |
+| Only works when emotional | 14<br>×2 if hothead | Always | — | {} |
+| Collateral damage | 16 | Always | — | {} |
+| Drains their memories | 6 | Always | — | {"iq":-8} |
+| No drawback, somehow | 4 | Always | no-drawback | {} |
+
+### Transformation limit [transformation-limit]
+
+Trigger: 1+ transformation. Ruleset 2, rolled after transformations. Only characters who awakened a transformation roll its limit.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Strict time limit | 30 | Always | — | {} |
+| Collapses afterwards | 25 | Always | — | {"endurance":-6} |
+| Loses control | 15<br>×2 if (hothead OR unhinged) | Always | — | {"control":-8} |
+| Needs a trigger | 15 | Always | — | {} |
+| Costs years of life | 10 | Always | short-lived | {} |
+| Fully mastered | 5 | Always | form-mastered | {"control":6} |
 
 ## Transformation graph
 
