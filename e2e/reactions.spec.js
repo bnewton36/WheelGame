@@ -14,8 +14,10 @@ test('all registered reaction choices load real media; sound, skip and automatic
  for(const category of manifest.categories){
   for(let i=0;i<category.assets.length;i++){
    await preview(page,category.id);const asset=category.assets[i];
-   if(asset.src.endsWith('.webm')&&!['freeze-frame','awkward-silence'].includes(asset.preset)){await expect(page.locator('[data-media] video')).toHaveJSProperty('readyState',4);await expect.poll(()=>page.locator('[data-media] video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);}
-   else await expect.poll(()=>page.locator('[data-media] img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
+   // Built-in reactions show their plain still, never the camera-motion edit or a filter.
+   await expect(page.locator('[data-media] video')).toHaveCount(0);await expect(page.locator('[data-media] img')).toHaveAttribute('src',asset.poster);await expect(page.locator('#reaction-dialog')).toHaveAttribute('data-plain','');
+   await expect.poll(()=>page.locator('[data-media] img').evaluate(img=>getComputedStyle(img.parentElement).filter+getComputedStyle(img.parentElement).animationName)).toBe('nonenone');
+   await expect.poll(()=>page.locator('[data-media] img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
    if(asset.id==='user-disbelief-headset-disbelief'||asset.id==='user-terrible-tiny-violin'){
     const mobile=asset.id.includes('tiny-violin');await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});await mkdir('.impeccable/review/reactions',{recursive:true});await page.screenshot({path:`.impeccable/review/reactions/user-${mobile?'mobile':'desktop'}.png`,fullPage:true});
    }
@@ -48,13 +50,14 @@ test('auto-forge waits for reactions, saving the spin first; skips preserve the 
  await expect(page.locator('#spin')).toHaveText('Forge another',{timeout:20000});await page.evaluate(()=>clearInterval(window.skipTimer));
  const actual=await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')));expect(actual.history).toEqual(expected.history);await expect(page.locator('#character-heading')).toBeFocused();
 });
-test('broken video falls back to its poster; missing visual media releases the player',async({page})=>{
+test('built-in reactions skip the video edit; missing visual media releases the player',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);
- await page.route('**/public/reactions/memes/lebron.webm',route=>route.fulfill({status:404,body:'Missing'}));
- await preview(page,'lucky');await expect(page.locator('[data-media] img')).toHaveAttribute('src','/public/reactions/memes/lebron.jpg');await expect(page.locator('[data-playback-status]')).toContainText('still version');await page.click('[data-skip]');
+ const videos=[];page.on('request',request=>{if(/\/public\/reactions\/memes\/.*\.(webm|gif)$/.test(request.url()))videos.push(request.url());});
+ await preview(page,'lucky');await expect(page.locator('[data-media] img')).toHaveAttribute('src','/public/reactions/memes/lebron.jpg');await expect(page.locator('[data-media] video')).toHaveCount(0);expect(videos).toEqual([]);await page.click('[data-skip]');
  await page.route('**/public/reactions/memes/worst-race*',route=>route.fulfill({status:404,body:'Missing'}));await page.selectOption('[name=category]','terrible');await page.click('[data-preview]');await expect(page.locator('#reaction-settings')).toBeVisible({timeout:6000});await expect(page.locator('#reaction-dialog')).not.toBeVisible();
 });
 test('a bad manifest does not block gameplay and off means no reaction requests',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('fatebound.depth.v1','1'));// completes a run; classic depth keeps it short
  await page.route('**/public/reactions/manifest.json',route=>route.fulfill({json:{version:1,categories:[]}}));await ready(page);await page.click('#reaction-settings-open');await expect(page.locator('[data-library-status]')).toContainText('unavailable');await expect(page.locator('[data-preview]')).toBeDisabled();await page.click('#reaction-settings-close');await page.click('#spin');await expect(page.locator('.journal li')).toHaveCount(1);
  await page.unroute('**/public/reactions/manifest.json');await page.reload();await studio(page);await page.uncheck('[name=enabled]');await page.click('#reaction-settings-close');
  const requested=[];page.on('request',request=>{if(/\/public\/reactions\/.*\.(jpg|webp|png|gif|webm|wav)$/.test(request.url()))requested.push(request.url());});
@@ -76,9 +79,9 @@ test('a local meme import persists across reload, previews safely and can be rem
  await page.locator('.reaction-import-details summary').click();await page.getByRole('button',{name:'Remove cat-stare.jpg'}).click();await expect(page.locator('[data-library-status]')).toContainText(`${reactionCount} local reactions`);
 });
 test('opening the studio during auto-forge pauses the run and never stacks reaction dialogs',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await page.click('#auto');await studio(page);await page.waitForTimeout(1800);await expect(page.locator('#reaction-settings')).toBeVisible();await expect(page.locator('#reaction-dialog')).not.toBeVisible();const length=await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length);await page.waitForTimeout(250);expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length)).toBe(length);await page.click('#reaction-settings-close');await expect(page.locator('#auto')).toHaveText('Auto forge');
+ await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await page.click('#auto');await studio(page);await expect.poll(()=>page.evaluate(()=>localStorage.getItem('fatebound.active.v1')),{timeout:10000}).not.toBeNull();await page.waitForTimeout(1800);await expect(page.locator('#reaction-settings')).toBeVisible();await expect(page.locator('#reaction-dialog')).not.toBeVisible();const length=await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length);await page.waitForTimeout(250);expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length)).toBe(length);await page.click('#reaction-settings-close');await expect(page.locator('#auto')).toHaveText('Auto forge');
 });
 test('imported GIF requires a still poster and imported video plays through the local media policy',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);await page.locator('.reaction-import-details summary').click();await page.setInputFiles('[name=media]','public/reactions/memes/strength-disbelief.gif');await page.fill('[name=caption]','custom clip {result}');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('still poster');
+ await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);await page.locator('.reaction-import-details summary').click();await page.setInputFiles('[name=media]','public/reactions/memes/dog-side-eye.gif');await page.fill('[name=caption]','custom clip {result}');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('still poster');
  await page.setInputFiles('[name=media]','public/reactions/memes/lebron.webm');await page.setInputFiles('[name=poster]','public/reactions/memes/lebron.jpg');await page.setInputFiles('[name=audio]','public/reactions/lucky.wav');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('Added');await page.click('[data-preview]');await expect(page.locator('[data-media] video')).toHaveJSProperty('readyState',4);await expect.poll(()=>page.locator('[data-media] video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);await page.click('[data-skip]');
 });

@@ -82,6 +82,10 @@
 #reaction-dialog[data-preset=freeze-frame] .reaction-media{filter:contrast(1.18)}
 #reaction-dialog:not([data-motion=reduced])[data-preset=freeze-frame] .reaction-copy{animation:freeze-caption .3s steps(1,end)}
 @keyframes cutaway{from{clip-path:inset(8% 0)}to{clip-path:inset(0)}}
+#reaction-dialog[data-plain] .reaction-frame,#reaction-dialog[data-plain] .reaction-media{filter:none!important;animation:none!important;transform:none!important}
+/* Reference cutaway: 0.3 s fade in, hold, 0.3 s fade out (12.5% of the 2.4 s reference each way). */
+#reaction-dialog[data-paced][open]{animation:paced-cutaway var(--cutaway-ms,2400ms) linear both}
+@keyframes paced-cutaway{0%{opacity:0}12.5%{opacity:1}87.5%{opacity:1}100%{opacity:0}}
 @keyframes dramatic-zoom{0%{transform:scale(1)}25%{transform:scale(1.08)}35%{transform:scale(1.08)}100%{transform:scale(1.32)}}
 @keyframes bass-impact{0%{transform:scale(1.14);filter:contrast(1.6)}55%{transform:scale(.98)}100%{transform:scale(1);filter:contrast(1)}}
 @keyframes disappointment{from{transform:scale(1.06);filter:grayscale(.3) brightness(1)}to{transform:scale(.91);filter:grayscale(1) brightness(.7)}}
@@ -93,3 +97,6 @@ body.reaction-playing .wheel-wrap{transition:transform 200ms ease-out;transform:
 body:has(#reaction-dialog[data-motion=reduced][open]) .wheel-wrap{transform:none;transition:none}
 @media(max-width:600px){#reaction-dialog{width:calc(100% - 20px)}.reaction-top,.reaction-bottom{padding:10px 14px}.reaction-top>span{font-size:11px;max-width:52%}.reaction-top button{font-size:12px!important;padding:8px!important}.reaction-frame{height:min(40dvh,340px)}.reaction-copy{padding:16px 16px 8px}#reaction-detail{font-size:12px}.reaction-bottom>span:last-child{display:none}#reaction-settings{padding:20px}.reaction-settings-heading h2{font-size:22px}.reaction-credit{padding-inline:14px;font-size:10px}#reaction-settings-open{margin-left:0}#reaction-dialog[data-style=cinematic] .reaction-frame{height:40dvh}}
 @media(prefers-reduced-motion:reduce){#reaction-dialog *,body.reaction-playing .wheel-wrap{animation:none!important;transition:none!important;transform:none!important}}
+.audio-layers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 18px}.audio-mixer output{font-variant-numeric:tabular-nums;opacity:.7;margin-left:4px}
+.audio-layers .reaction-field{margin:8px 0}
+.audio-mixer .reaction-field>span{font-size:inherit;font-weight:600;color:inherit}

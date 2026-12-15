@@ -42,10 +42,32 @@ test('upstream errors leave character intact and return an actionable failure',a
 });
 test('local reaction media has correct MIME types and bounded byte ranges',async()=>{
  await withServer({apiKey:''},async url=>{
-  for(const [file,type] of [['memes/strength-disbelief.gif','image/gif'],['memes/lebron.webm','video/webm'],['memes/cat-stare.jpg','image/jpeg'],['disbelief.wav','audio/wav']]){
+  for(const [file,type] of [['memes/dog-side-eye.gif','image/gif'],['memes/lebron.webm','video/webm'],['memes/cat-stare.jpg','image/jpeg'],['disbelief.wav','audio/wav']]){
    const response=await fetch(`${url}/public/reactions/${file}`,{headers:{Range:'bytes=0-31'}});assert.equal(response.status,206);assert.equal(response.headers.get('content-type'),type);assert.equal((await response.arrayBuffer()).byteLength,32);assert.match(response.headers.get('content-range'),/^bytes 0-31\//);
   }
   const invalid=await fetch(url+'/public/reactions/memes/lebron.webm',{headers:{Range:'bytes=999999999-'}});assert.equal(invalid.status,416);
   const suffix=await fetch(url+'/public/reactions/memes/lebron.webm',{headers:{Range:'bytes=-16'}});assert.equal(suffix.status,206);assert.equal((await suffix.arrayBuffer()).byteLength,16);
+ });
+});
+test('FX playground is local development tooling and is disabled in production mode',async()=>{
+ await withServer({apiKey:'',developerTools:false},async url=>{assert.equal((await fetch(url+'/public/fx-lab.html')).status,404);assert.equal((await fetch(url+'/src/fx-lab.js')).status,404);assert.equal((await fetch(url+'/src/wheel-renderer.js')).status,200);for(const p of ['/public/vfx-lab.html','/public/vfx-lab.css','/src/vfx-lab.js','/public/audio-lab.html','/public/audio-lab.css','/src/audio-lab.js','/docs/vfx/fatebound-vfx-lab.html'])assert.equal((await fetch(url+p)).status,404,p);for(const p of ['/public/audio/registry.json','/public/audio/director.json','/src/audio/index.js'])assert.equal((await fetch(url+p)).status,200,p);const clip=await fetch(url+'/public/audio/source/reference_01.mp3');assert.equal(clip.headers.get('content-type'),'audio/mpeg');assert.equal((await fetch(url+'/src/vfx/index.js')).status,200);});
+ await withServer({apiKey:'',developerTools:true},async url=>{assert.equal((await fetch(url+'/public/fx-lab.html')).status,200);assert.equal((await fetch(url+'/public/vfx-lab.html')).status,200);assert.equal((await fetch(url+'/public/audio-lab.html')).status,200);});
+});
+test('AI commentary is local-only, replays the rolls, sends only game data and cleans the reply',async()=>{
+ const partial={selections:character.selections,history:character.history.slice(0,4),name:'Private Name',email:'someone@example.com'};
+ const talk=(url,body,extra={})=>fetch(url+'/api/commentary',{method:'POST',headers:{'Content-Type':'application/json',...extra},body:JSON.stringify(body)});
+ await withServer({apiKey:''},async url=>{
+  assert.equal((await (await fetch(url+'/api/config')).json()).commentaryEnabled,false);
+  assert.equal((await talk(url,{character:partial,line:{text:'Eyyy, nice.',mood:'hype'}})).status,503);
+ });
+ let sent=null;
+ await withServer({apiKey:'test-private-key',textModel:'gpt-5-mini',fetchImpl:async(url,options)=>{sent={url,body:JSON.parse(options.body),auth:options.headers.Authorization};return {ok:true,json:async()=>({choices:[{message:{content:'"Bro really said\nmain character."'}}]})};}},async url=>{
+  assert.equal((await (await fetch(url+'/api/config')).json()).commentaryEnabled,true);
+  const response=await talk(url,{character:partial,line:{text:'Eyyy, nice.',mood:'hype'}});assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{text:'Bro really said main character.'});
+  assert.equal(sent.url,'https://api.openai.com/v1/chat/completions');assert.equal(sent.auth,'Bearer test-private-key');assert.equal(sent.body.reasoning_effort,'minimal');
+  const prompt=JSON.stringify(sent.body.messages);assert.ok(prompt.includes(character.history[3].name));assert.ok(!prompt.includes('Private Name')&&!prompt.includes('someone@example.com'));
+  assert.equal((await talk(url,{character:{history:[{wheelId:'nope',optionId:'x'}]},line:{}})).status,400);
+  assert.equal((await talk(url,{character:partial,line:{}},{Origin:'https://untrusted.example'})).status,403);
  });
 });

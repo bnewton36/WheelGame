@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir} from 'node:fs/promises';
-async function ready(page){await page.addInitScript(()=>localStorage.setItem('fatebound.reactions.v1',JSON.stringify({enabled:false})));await page.goto('/');await expect(page.locator('#spin')).toBeVisible();}
+// These tests cover the sheet, storage and portraits, so they use the 9-roll classic depth. e2e/profile.spec.js covers the full profile.
+async function ready(page){await page.addInitScript(()=>{localStorage.setItem('fatebound.reactions.v1',JSON.stringify({enabled:false}));if(!localStorage.getItem('fatebound.depth.v1'))localStorage.setItem('fatebound.depth.v1','1');});await page.goto('/');await expect(page.locator('#spin')).toBeVisible();await page.locator('.origin-settings>summary').click();}
 async function forge(page,race='rift-saiyan-shinigami'){
  await ready(page);await page.selectOption('#race-select',race);await page.fill('#seed-input','browser-proof');await page.click('#auto');await expect(page.locator('#spin')).toHaveText('Forge another');
 }
@@ -80,7 +81,7 @@ test('completed desktop sheet exposes earned abilities, naming, and export befor
 test('backup export/import validates and deduplicates characters',async({page})=>{
  await forge(page,'naruto-uchiha-clan');await page.click('[data-tab="collection"]');
  const downloaded=page.waitForEvent('download');await page.click('#export-all');const download=await downloaded;
- await page.setInputFiles('#import-file',await download.path());await expect(page.locator('#toast')).toContainText('Imported 1');await expect(page.locator('#collection-count')).toHaveText('1');
+ await page.setInputFiles('#import-file',await download.path());await expect(page.locator('#toast')).toContainText('Imported 1 validated character (1 already saved, updated)');await expect(page.locator('#collection-count')).toHaveText('1');
  await page.setInputFiles('#import-file',{name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{"version":1,"characters":[{}]}')});
  await expect(page.locator('#toast')).toContainText('Import failed');await expect(page.locator('#collection-count')).toHaveText('1');
 });

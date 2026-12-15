@@ -8,6 +8,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23243b87' stroke-width='2.5'/%3E%3Cpath d='M16 3v13l11 7M16 16 5 23' fill='none' stroke='%23243b87' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/public/game.css">
   <link rel="stylesheet" href="/public/reactions.css">
+  <link rel="stylesheet" href="/public/spinner.css">
+  <link rel="stylesheet" href="/public/profile.css">
+  <link rel="stylesheet" href="/public/journey.css">
   <script type="module" src="/src/app.js"></script>
 </head>
 <body>
@@ -15,7 +18,7 @@
   <header class="topbar">
     <a class="brand" href="#forge" aria-label="FATEBOUND home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 3v13l11 7M16 16 5 23" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>FATEBOUND</span></a>
     <nav aria-label="Main navigation"><button data-tab="forge" class="nav active">Forge</button><button data-tab="collection" class="nav">Collection <span id="collection-count">0</span></button><button data-tab="codex" class="nav">Universe codex</button><button data-tab="paths" class="nav">Ascension paths</button></nav>
-    <button id="reaction-settings-open" class="quiet top-help">Reactions on</button><button id="rules-button" class="quiet top-help">Rules</button>
+    <button id="audio-mute" class="quiet top-help" title="Mute or unmute all sound (M)">Sound on</button><button id="reaction-settings-open" class="quiet top-help">Reactions on</button><button id="rules-button" class="quiet top-help">Rules</button>
   </header>
   <main id="main" tabindex="-1">
     <div id="loading" class="loading">Opening the multiverse…</div>
@@ -32,7 +35,14 @@
     <p>Shitpost until the build gets serious. Skip any cut-in with Escape or the Skip button.</p>
     <label class="reaction-check"><input type="checkbox" name="enabled"> Play reactions during rolls</label>
     <label class="reaction-check"><input type="checkbox" name="sound"> Play reaction sounds</label>
-    <label class="reaction-field">Sound volume<input type="range" name="volume" min="0" max="1" step="0.05"></label>
+    <label class="reaction-check"><input type="checkbox" name="spinSound"> Play wheel tick sound</label>
+    <label class="reaction-field">Spin pacing<select id="pacing-select" name="pacing"></select><small class="reaction-setting-note">Reference matches the measured 2.9 s spin and reveal timing.</small></label>
+    <label class="reaction-field">Commentary<select id="commentary-select" name="commentary"><option>Loading…</option></select><small class="reaction-setting-note">How often lines appear. Big moments are always called out; lines never repeat within a character.</small></label>
+    <label class="reaction-check"><input type="checkbox" id="commentary-ai" name="commentaryAi" disabled> AI-written commentary</label>
+    <p class="reaction-setting-note" id="commentary-ai-note">Needs OPENAI_API_KEY on the local server. Curated lines are always available.</p>
+    <label class="reaction-field">Reaction sound volume<input type="range" name="volume" min="0" max="1" step="0.05"></label>
+    <h3>Sound mix</h3>
+    <div data-audio-mixer class="audio-mixer"><p class="reaction-setting-note">Sound controls load with the game.</p></div>
     <label class="reaction-field">Visual effects<select name="motion"><option value="system">Follow device motion preference</option><option value="reduced">Still images, no shake or zoom</option></select></label>
     <p class="reaction-setting-note">Reduced motion uses a still image for every GIF and video. Clips play without embedded audio; the sound toggle controls their separate sound effects.</p>
     <hr><h3>Preview the library</h3><p data-library-status role="status">Loading local reactions…</p>

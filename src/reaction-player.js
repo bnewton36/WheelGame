@@ -1,12 +1,12 @@
-import {validateReactions,reactionHistory,createReactionMemory,prepareMemory,chooseReaction,CINEMATIC_PRESETS} from './reactions.js';
+import {validateReactions,reactionHistory,createReactionMemory,prepareMemory,chooseReaction,CINEMATIC_PRESETS,assetEligibility,reactionRandom,weightedReaction} from './reactions.js';
 import {ReactionStudio} from './reaction-studio.js';
 import {ReactionAura} from './reaction-aura.js';
 import {readCustomReactions,saveCustomReaction,removeCustomReaction,materializeReaction,releaseCustomReaction} from './reaction-library.js';
 const key='fatebound.reactions.v1';
 export class ReactionPlayer{
  constructor(){
-  this.preferences={enabled:true,sound:false,volume:.5,motion:'system'};
-  try{const saved=JSON.parse(localStorage.getItem(key));if(saved){for(const name of ['enabled','sound'])if(typeof saved[name]==='boolean')this.preferences[name]=saved[name];if(Number.isFinite(saved.volume))this.preferences.volume=Math.min(1,Math.max(0,saved.volume));if(['system','reduced'].includes(saved.motion))this.preferences.motion=saved.motion;}}catch{}
+  this.preferences={enabled:true,sound:false,spinSound:true,volume:.5,motion:'system'};
+  try{const saved=JSON.parse(localStorage.getItem(key));if(saved){for(const name of ['enabled','sound','spinSound'])if(typeof saved[name]==='boolean')this.preferences[name]=saved[name];if(Number.isFinite(saved.volume))this.preferences.volume=Math.min(1,Math.max(0,saved.volume));if(['system','reduced'].includes(saved.motion))this.preferences.motion=saved.motion;}}catch{}
   this.mediaQuery=matchMedia('(prefers-reduced-motion: reduce)');
   this.dialog=document.querySelector('#reaction-dialog');this.settings=document.querySelector('#reaction-settings');this.audio=new Audio();this.audio.preload='none';
   this.aura=new ReactionAura(this.dialog.querySelector('canvas'));
@@ -22,6 +22,7 @@ export class ReactionPlayer{
   this.dialog.querySelector('[data-sound]').onclick=()=>{this.preferences.sound=!this.preferences.sound;this.save();this.syncSound();};
   this.settings.querySelector('[name=enabled]').onchange=e=>{this.preferences.enabled=e.target.checked;this.save();if(!e.target.checked)this.stop();};
   this.settings.querySelector('[name=sound]').onchange=e=>{this.preferences.sound=e.target.checked;this.save();this.syncSound();};
+  this.settings.querySelector('[name=spinSound]').onchange=e=>{this.preferences.spinSound=e.target.checked;this.save();};
   this.settings.querySelector('[name=volume]').oninput=e=>{this.preferences.volume=Number(e.target.value);this.save();this.audio.volume=this.preferences.volume;};
   this.settings.querySelector('[name=motion]').onchange=e=>{this.preferences.motion=e.target.value;this.save();this.stop();};
   this.settings.querySelector('[data-preview]').onclick=()=>this.preview();
@@ -31,7 +32,7 @@ export class ReactionPlayer{
  }
  get reduced(){return this.preferences.motion==='reduced'||this.mediaQuery.matches;}
  sync(){
-  for(const name of ['enabled','sound'])this.settings.querySelector(`[name=${name}]`).checked=this.preferences[name];
+  for(const name of ['enabled','sound','spinSound'])this.settings.querySelector(`[name=${name}]`).checked=this.preferences[name];
   this.settings.querySelector('[name=volume]').value=this.preferences.volume;
   this.settings.querySelector('[name=motion]').value=this.preferences.motion;
   this.dialog.querySelector('[data-sound]').textContent=this.preferences.sound?'Mute sound':'Enable sound';
@@ -71,17 +72,47 @@ export class ReactionPlayer{
    status.textContent='Added to this browser. Play preview to see it.';form.reset();
   }catch(error){status.textContent=error.message;}finally{button.disabled=false;}
  }
- async react(catalog,state){
-  if(!this.preferences.enabled||!this.manifest||document.hidden||this.settings.open||this.previewing)return;
-  if(this.memory.runId===state.id&&this.memory.lastRoll>=state.history.length)return;
-  try{
-   const snapshot=reactionHistory(catalog,state).at(-1);if(!snapshot)return;
-   this.memory=prepareMemory(this.memory,state.id,snapshot.context.rolls);
-   const event=chooseReaction(snapshot,this.manifest,this.memory,state.selections.seed||state.id);
-   try{localStorage.setItem('fatebound.reaction-history.v2',JSON.stringify(this.memory));}catch{}
-   if(event)await this.play(event);
-  }catch(error){console.warn('Reaction skipped:',error.message);this.stop();}
+ /** Decide (and record) the reaction for the latest roll without playing it; null when none fits. */
+ choose(catalog,state){
+  if(!this.preferences.enabled||!this.manifest||document.hidden||this.settings.open||this.previewing)return null;
+  if(this.memory.runId===state.id&&this.memory.lastRoll>=state.history.length)return null;
+  try{return this.chooseFor(reactionHistory(catalog,state).at(-1),state.id,state.selections.seed||state.id);}
+  catch(error){console.warn('Reaction skipped:',error.message);return null;}
  }
+ /** Decide (and record) the reaction for an already-built snapshot, e.g. a life-journey roll. */
+ chooseFor(snapshot,runId,seed){
+  if(!snapshot||!this.preferences.enabled||!this.manifest||document.hidden||this.settings.open||this.previewing)return null;
+  if(this.memory.runId===runId&&this.memory.lastRoll>=snapshot.context.rolls)return null;
+  try{
+   this.memory=prepareMemory(this.memory,runId,snapshot.context.rolls);
+   const event=chooseReaction(snapshot,this.manifest,this.memory,seed);
+   try{localStorage.setItem('fatebound.reaction-history.v2',JSON.stringify(this.memory));}catch{}
+   return event??null;
+  }catch(error){console.warn('Reaction skipped:',error.message);return null;}
+ }
+ /**
+  * A cutaway for a commentary line: media from the line's mood categories, captioned with the line.
+  * Prefers assets that fit the roll and are not cinematic; skips media families shown recently.
+  */
+ commentaryEvent(snapshot,line){
+  if(!this.preferences.enabled||!this.manifest||document.hidden||this.settings.open||this.previewing||!snapshot)return null;
+  const context=snapshot.context,memory=this.memory;memory.lastAsset??={};
+  const fresh=a=>{const last=memory.lastAsset[a.family??a.src];return !last||memory.turn-last.turn>Math.max(3,a.cooldown);};
+  for(const id of line.categories??[]){
+   const category=this.manifest.categories.find(c=>c.id===id);if(!category)continue;
+   const usable=category.assets.filter(a=>a.enabled!==false&&fresh(a)),calm=list=>list.filter(a=>!CINEMATIC_PRESETS.includes(a.preset));
+   const fitting=usable.filter(a=>!assetEligibility(a,context)),loose=usable.filter(a=>!a.raceConditions);
+   const pool=[calm(fitting),calm(loose),fitting,loose].find(p=>p.length);if(!pool)continue;
+   const asset=weightedReaction(pool,reactionRandom(`commentary:${line.id}:${context.rolls}:${memory.turn}`));if(!asset)continue;
+   memory.lastAsset[asset.family??asset.src]={turn:memory.turn,cooldown:asset.cooldown};
+   memory.recent.push({id:asset.id,family:asset.family??asset.src,category:id,turn:memory.turn,cooldown:asset.cooldown,template:line.id,caption:line.text,result:snapshot.entry.name,runId:memory.runId});memory.recent=memory.recent.slice(-64);
+   try{localStorage.setItem('fatebound.reaction-history.v2',JSON.stringify(memory));}catch{}
+   return {category:id,label:category.label,ruleId:`commentary:${line.id}`,priority:line.priority,asset,preset:asset.preset,rarity:context.rarity,cinematic:CINEMATIC_PRESETS.includes(asset.preset),caption:line.text,context,
+    detail:`${snapshot.entry.name} · ${(snapshot.entry.probability*100).toFixed(2)}% chance · Roll ${context.rolls}`};
+  }
+  return null;
+ }
+ async react(catalog,state){const event=this.choose(catalog,state);if(!event)return;try{await this.play(event);}catch(error){console.warn('Reaction skipped:',error.message);this.stop();}}
  async preview(manual=false){
   const category=this.manifest?.categories.find(c=>c.id===this.settings.querySelector('[name=category]').value);if(!category)return;
   this.previewCounts??=new Map();const count=this.previewCounts.get(category.id)??0;this.previewCounts.set(category.id,count+1);
@@ -102,6 +133,7 @@ export class ReactionPlayer{
     this.bass.gain.value=this.activePreset==='bass-impact'?10:0;this.audioContext.resume().catch(()=>{});
    }catch{}
   }
+  this.onSound?.(this.activeSound);
   this.audio.play().catch(()=>{if(this.finish)this.dialog.querySelector('[data-playback-status]').textContent='Sound could not play. You can continue or skip.';});
  }
  stop(){this.finish?.();}
@@ -116,7 +148,9 @@ export class ReactionPlayer{
   dialog.querySelector('[data-category]').textContent=`${event.label} · ${event.rarity}`;
   dialog.querySelector('[data-credit]').textContent=`${asset.license.author??'Local media'} · ${asset.license.name}`;
   status.textContent='';media.replaceChildren();
-  const staticMedia=this.reduced||preset==='freeze-frame'||preset==='awkward-silence'||asset.mediaType==='audio';
+  // Built-in reactions always show their plain still: no camera-motion GIF/WebM, filters or zoom. Imported reactions keep their own media.
+  const plain=!asset.custom;dialog.toggleAttribute('data-plain',plain);
+  const staticMedia=plain||this.reduced||preset==='freeze-frame'||preset==='awkward-silence'||asset.mediaType==='audio';
   const src=staticMedia?asset.poster:asset.src,isVideo=!staticMedia&&(asset.mediaType==='video'||/\.(mp4|webm)$/i.test(src)),element=document.createElement(isVideo?'video':'img');
   if(isVideo){element.muted=true;element.playsInline=true;element.preload='auto';element.poster=asset.poster;element.setAttribute('aria-label',asset.alt);}
   else element.alt=asset.alt;
@@ -129,7 +163,9 @@ export class ReactionPlayer{
     document.body.classList.remove('reaction-playing');this.audioContext?.suspend().catch(()=>{});if(dialog.open)dialog.close();
     if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});resolve();
    };
-   const duration=cinematic?Math.max(8000,asset.durationMs):asset.durationMs;
+   // Built-in stills follow the reference cutaway length (src/spin-pacing.js) when the game sets cutawayMs.
+   const paced=!cinematic&&plain&&this.cutawayMs>0,duration=cinematic?Math.max(8000,asset.durationMs):paced?this.cutawayMs:asset.durationMs;
+   dialog.toggleAttribute('data-paced',paced&&!this.reduced);dialog.style.setProperty('--cutaway-ms',`${duration}ms`);
    const start=()=>{if(started||!this.finish||this.token!==token)return;started=true;timer=setTimeout(()=>this.stop(),duration);this.syncSound();if(cinematic&&!this.reduced)phaseTimer=setTimeout(()=>{if(this.token!==token||!this.finish)return;dialog.dataset.phase='aura';if(!event.preserveCaption)dialog.querySelector('#reaction-caption').textContent=event.category==='broken'?'BEYOND THE SCALE.':'THE ROOM WENT QUIET.';this.aura.start(event.rarity,preset).catch(()=>{if(this.token===token&&this.finish){dialog.dataset.phase='meme';dialog.querySelector('#reaction-caption').textContent=event.caption;}});},2000);};
    const recover=()=>{
     if(!this.finish||this.token!==token)return;

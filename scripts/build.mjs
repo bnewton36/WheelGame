@@ -1,4 +1,4 @@
-import {mkdir,copyFile,cp,readFile} from 'node:fs/promises';
+import {mkdir,copyFile,cp,readFile,rm} from 'node:fs/promises';
 import {validateCatalog} from '../src/engine.js';
 import {validateReactions} from '../src/reactions.js';
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
@@ -7,8 +7,15 @@ const reactions=JSON.parse(await readFile('public/reactions/manifest.json','utf8
 const reactionErrors=validateReactions(reactions);if(reactionErrors.length)throw new Error(reactionErrors.join('\n'));
 for(const asset of reactions.categories.flatMap(c=>c.assets))for(const file of [asset.src,asset.poster,asset.sound].filter(Boolean))await readFile('.'+file);
 await readFile('public/reactions/memes/aura-silhouette.png');
+const {validateRegistry,validateDirector}=await import('../src/audio/registry.js');
+const audioRegistry=JSON.parse(await readFile('public/audio/registry.json','utf8')),audioDirector=JSON.parse(await readFile('public/audio/director.json','utf8'));
+const audioErrors=[...validateRegistry(audioRegistry),...validateDirector(audioDirector,audioRegistry)];if(audioErrors.length)throw new Error(audioErrors.join('\n'));
+for(const s of Object.values(audioRegistry.sources))await readFile('.'+s.file);
+const {validateCommentary}=await import('../src/commentary.js');
+const commentaryErrors=validateCommentary(JSON.parse(await readFile('public/commentary/lines.json','utf8')));if(commentaryErrors.length)throw new Error(commentaryErrors.join('\n'));
 await mkdir('dist',{recursive:true});
+for(const file of ['public/fx-lab.html','public/fx-lab.css','src/fx-lab.js','src/wheel-reveal.js','public/vfx-lab.html','public/vfx-lab.css','src/vfx-lab.js','public/audio-lab.html','public/audio-lab.css','src/audio-lab.js','docs/vfx/fatebound-vfx-lab.html'])await rm(`dist/${file}`,{force:true});
 await copyFile('index.html','dist/index.html');
-for(const folder of ['public','src','docs'])await cp(folder,`dist/${folder}`,{recursive:true});
+for(const folder of ['public','src','docs'])await cp(folder,`dist/${folder}`,{recursive:true,filter:file=>!/(?:^|[\\/])(?:(?:v?fx|audio)-lab\.(?:html|css|js)|fatebound-vfx-lab\.html|wheel-reveal\.js)$/.test(file)});
 await mkdir('dist/data',{recursive:true});await copyFile('data/catalog.json','dist/data/catalog.json');
 console.log('Static game built in dist/. AI portrait requests require the Node server; no secrets are included.');
