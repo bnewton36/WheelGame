@@ -22,43 +22,6 @@
       },
       "assets": [
         {
-          "id": "disbelief-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.jpg",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/disbelief.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "NAH WHAT THE FUCK IS {result}",
-            "{chance}. check his hard drive.",
-            "WHO LET BRO COOK"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "disbelief",
-          "tags": [
-            "rare",
-            "unexpectedStory"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "meme-cutaway"
-        },
-        {
           "id": "disbelief-cat-stare",
           "family": "cat-stare",
           "src": "/public/reactions/memes/cat-stare.jpg",
@@ -325,42 +288,6 @@
           ],
           "raceConditions": {},
           "preset": "bass-impact"
-        },
-        {
-          "id": "lucky-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.gif",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/lucky.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "{result}. the agenda survives.",
-            "THE GLAZING IS NOW MANDATORY",
-            "rng has this man on payroll"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
-          },
-          "mediaType": "gif",
-          "category": "lucky",
-          "tags": [
-            "rare"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "dramatic-zoom"
         },
         {
           "id": "lucky-cat-stare",
@@ -808,43 +735,6 @@
           "preset": "golden-shockwave"
         },
         {
-          "id": "comeback-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.gif",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/comeback.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "I NEVER DOUBTED HIM. delete my last posts.",
-            "WE ARE SO FUCKING BACK",
-            "{result}. the apology form is open.",
-            "Remember {callback}? Yeah. Delete the fucking slander."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
-          },
-          "mediaType": "gif",
-          "category": "comeback",
-          "tags": [
-            "recovery"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "bass-impact"
-        },
-        {
           "id": "comeback-celebration",
           "family": "celebration",
           "src": "/public/reactions/memes/celebration.jpg",
@@ -962,42 +852,6 @@
         "value": 1
       },
       "assets": [
-        {
-          "id": "overpowered-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.jpg",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/overpowered.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "WHO THE FUCK BALANCED THIS",
-            "combat {combat}. your goat is getting folded.",
-            "the power scalers are typing…"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "overpowered",
-          "tags": [
-            "powerful"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "dramatic-zoom"
-        },
         {
           "id": "overpowered-lebron",
           "family": "lebron",
@@ -1854,42 +1708,6 @@
           "preset": "screen-shake"
         },
         {
-          "id": "streak-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.gif",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/streak.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "THE RNG ALLEGATIONS ARE NEVER GOING AWAY",
-            "{streak} RARES. AGAIN, MOTHERFUCKER?",
-            "the wheel is an unpaid glazer"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
-          },
-          "mediaType": "gif",
-          "category": "streak",
-          "tags": [
-            "streak"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "dramatic-zoom"
-        },
-        {
           "id": "streak-lebron",
           "family": "lebron",
           "src": "/public/reactions/memes/lebron.jpg",
@@ -2106,42 +1924,6 @@
           "preset": "cosmic-explosion"
         },
         {
-          "id": "broken-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.gif",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/broken.wav",
-          "durationMs": 8000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "combat {combat}. power scaling has left the chat.",
-            "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
-            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
-          },
-          "mediaType": "gif",
-          "category": "broken",
-          "tags": [
-            "powerful"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "reality-distortion"
-        },
-        {
           "id": "broken-durability-shock",
           "family": "durability-shock",
           "src": "/public/reactions/memes/durability-shock.jpg",
@@ -2291,42 +2073,6 @@
           ],
           "raceConditions": {},
           "preset": "bass-impact"
-        },
-        {
-          "id": "mastermind-lucky-strength-disbelief",
-          "family": "strength-disbelief",
-          "src": "/public/reactions/memes/strength-disbelief.gif",
-          "poster": "/public/reactions/memes/strength-disbelief.jpg",
-          "sound": "/public/reactions/mastermind.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied video frame of a shocked person beneath an anime silhouette",
-          "captions": [
-            "ALL PART OF THE FUCKING PLAN.",
-            "{result}. the agenda has a spreadsheet.",
-            "{race} mains are calling this skill."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/strength-disbelief.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 33,
-            "changes": "Camera-motion gif edit; source attribution retained; separate captions"
-          },
-          "mediaType": "gif",
-          "category": "mastermind",
-          "tags": [
-            "rare"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "dramatic-zoom"
         },
         {
           "id": "mastermind-lucky-cat-stare",
