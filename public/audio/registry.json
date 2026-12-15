@@ -1,0 +1,905 @@
+{
+  "version": 1,
+  "targetLoudness": -20,
+  "sources": {
+    "reference-01": {
+      "file": "/public/audio/source/reference_01.mp3",
+      "preload": true,
+      "license": {
+        "name": "User-provided audio; third-party rights unverified",
+        "source": "src/fatebound_audio/reference_01.mp3 (supplied by the project owner)",
+        "changes": "Played as regions of the original file; nothing re-encoded"
+      }
+    },
+    "reference-02": {
+      "file": "/public/audio/source/reference_02.mp3",
+      "preload": false,
+      "license": {
+        "name": "User-provided audio; third-party rights unverified",
+        "source": "src/fatebound_audio/reference_02.mp3 (supplied by the project owner)",
+        "changes": "Played as regions of the original file; nothing re-encoded"
+      }
+    },
+    "reference-03": {
+      "file": "/public/audio/source/reference_03.mp3",
+      "preload": true,
+      "license": {
+        "name": "User-provided audio; third-party rights unverified",
+        "source": "src/fatebound_audio/reference_03.mp3 (supplied by the project owner)",
+        "changes": "Played as regions of the original file; nothing re-encoded"
+      }
+    }
+  },
+  "assets": [
+    {
+      "id": "clip-boom",
+      "label": "Boom (shared ending, part 1)",
+      "layer": "impact",
+      "source": {
+        "id": "reference-01",
+        "start": 3.634,
+        "end": 3.986
+      },
+      "events": [
+        "impact.big"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 3,
+      "volume": 1,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 70,
+      "duration": 0.352,
+      "hit": 0,
+      "notes": "Low hard hit that opens the ending shared by all three clips.",
+      "loudness": -2.4
+    },
+    {
+      "id": "clip-ring",
+      "label": "Ring hit (shared ending, part 2)",
+      "layer": "impact",
+      "source": {
+        "id": "reference-01",
+        "start": 3.996,
+        "end": 4.878
+      },
+      "events": [
+        "impact.ring"
+      ],
+      "rarity": [
+        "uncommon",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 60,
+      "duration": 0.882,
+      "hit": 0,
+      "notes": "Hit followed by a ringing tone near 550 Hz.",
+      "loudness": -11.1
+    },
+    {
+      "id": "clip-boom-ring",
+      "label": "Boom and ring (full ending)",
+      "layer": "impact",
+      "source": {
+        "id": "reference-01",
+        "start": 3.634,
+        "end": 4.878
+      },
+      "events": [
+        "impact.big",
+        "impact.cosmic"
+      ],
+      "rarity": [
+        "epic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 3,
+      "volume": 1,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 85,
+      "duration": 1.244,
+      "hit": 0,
+      "loudness": -6.3
+    },
+    {
+      "id": "clip-rumble-a",
+      "label": "Rumble build A (clip 01 opening)",
+      "layer": "anime",
+      "source": {
+        "id": "reference-01",
+        "start": 0.862,
+        "end": 3.588
+      },
+      "events": [
+        "anime.charge"
+      ],
+      "rarity": [
+        "legendary",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.85,
+      "delay": 0,
+      "cooldown": 4,
+      "priority": 75,
+      "duration": 2.726,
+      "hit": 2.726,
+      "notes": "Dense low rumble. Ends in a hard cut, so its hit is the end: the original clip's 46 ms of silence before the boom is reproduced.",
+      "loudness": -10.1
+    },
+    {
+      "id": "clip-rumble-b",
+      "label": "Rumble build B (clip 03 opening)",
+      "layer": "anime",
+      "source": {
+        "id": "reference-03",
+        "start": 0.12,
+        "end": 2.016
+      },
+      "events": [
+        "anime.charge"
+      ],
+      "rarity": [
+        "epic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.85,
+      "delay": 0,
+      "cooldown": 4,
+      "priority": 75,
+      "duration": 1.896,
+      "hit": 1.896,
+      "notes": "Bright noise falling to a low rumble.",
+      "loudness": -10.8
+    },
+    {
+      "id": "clip-full-01",
+      "label": "Build and boom (clip 01 complete)",
+      "layer": "anime",
+      "source": {
+        "id": "reference-01",
+        "start": 0.862,
+        "end": 4.878
+      },
+      "events": [
+        "reveal.composite"
+      ],
+      "rarity": [
+        "mythic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 8,
+      "priority": 90,
+      "duration": 4.016,
+      "hit": 2.772,
+      "notes": "The supplied clip as authored; scheduled so its boom lands on the wheel stop.",
+      "loudness": -8.2
+    },
+    {
+      "id": "clip-full-03",
+      "label": "Build and boom (clip 03 complete)",
+      "layer": "anime",
+      "source": {
+        "id": "reference-03",
+        "start": 0.12,
+        "end": 3.326
+      },
+      "events": [
+        "reveal.composite"
+      ],
+      "rarity": [
+        "mythic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 8,
+      "priority": 90,
+      "duration": 3.206,
+      "hit": 1.962,
+      "loudness": -8
+    },
+    {
+      "id": "clip-swell-to-boom",
+      "label": "Final swell into boom (clip 02 ending)",
+      "layer": "anime",
+      "source": {
+        "id": "reference-02",
+        "start": 6.666,
+        "end": 9.568
+      },
+      "events": [
+        "reveal.composite"
+      ],
+      "rarity": [
+        "outerversal",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.95,
+      "delay": 0,
+      "cooldown": 8,
+      "priority": 92,
+      "duration": 2.902,
+      "hit": 1.656,
+      "loudness": -7
+    },
+    {
+      "id": "clip-swell-a",
+      "label": "Tonal swell A (clip 02)",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 0.2,
+        "end": 2.02
+      },
+      "events": [
+        "meme.shock"
+      ],
+      "rarity": [
+        "rare",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 55,
+      "duration": 1.82,
+      "loudness": -28.3
+    },
+    {
+      "id": "clip-swell-b",
+      "label": "Tonal swell B (clip 02)",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 2.03,
+        "end": 3.786
+      },
+      "events": [
+        "meme.shock",
+        "meme.hype"
+      ],
+      "rarity": [
+        "rare",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 55,
+      "duration": 1.756,
+      "notes": "Pitch rises then glides down, possibly a voice.",
+      "loudness": -19.8
+    },
+    {
+      "id": "clip-swell-c",
+      "label": "Tonal swell C (clip 02)",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 3.85,
+        "end": 6.614
+      },
+      "events": [
+        "meme.hype"
+      ],
+      "rarity": [
+        "epic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 55,
+      "duration": 2.764,
+      "loudness": -21.1
+    },
+    {
+      "id": "clip-swell-d",
+      "label": "Tonal swell D (clip 02)",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 6.666,
+        "end": 8.274
+      },
+      "events": [
+        "meme.shock",
+        "meme.hype"
+      ],
+      "rarity": [
+        "rare",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 55,
+      "duration": 1.608,
+      "loudness": -20.7
+    },
+    {
+      "id": "clip-swell-deflated",
+      "label": "Deflated swell (clip 02, slowed)",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 2.03,
+        "end": 3.786
+      },
+      "rate": 0.7,
+      "events": [
+        "meme.disappointed",
+        "meme.scream"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "negative",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 8,
+      "priority": 55,
+      "duration": 2.509,
+      "notes": "Swell B slowed to 70% so it sags like a groan.",
+      "loudness": -20.7
+    },
+    {
+      "id": "egg-slowmo-boom",
+      "label": "Slow-motion boom",
+      "layer": "impact",
+      "source": {
+        "id": "reference-01",
+        "start": 3.634,
+        "end": 4.878
+      },
+      "rate": 0.5,
+      "events": [
+        "impact.big",
+        "impact.cosmic",
+        "impact.small"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 1,
+      "delay": 0,
+      "cooldown": 30,
+      "priority": 88,
+      "duration": 2.488,
+      "hit": 0,
+      "easterEgg": {
+        "chance": 0.015
+      },
+      "notes": "Easter egg: the ending at half speed.",
+      "loudness": -8
+    },
+    {
+      "id": "egg-reverse-swell",
+      "label": "Reversed swell",
+      "layer": "meme",
+      "source": {
+        "id": "reference-02",
+        "start": 0.2,
+        "end": 2.02
+      },
+      "reverse": true,
+      "events": [
+        "meme.shock",
+        "meme.disappointed"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 60,
+      "priority": 60,
+      "duration": 1.82,
+      "easterEgg": {
+        "chance": 0.01
+      },
+      "loudness": -28.5
+    },
+    {
+      "id": "egg-ring-triple",
+      "label": "Ring, ring, RING",
+      "layer": "impact",
+      "source": {
+        "id": "reference-01",
+        "start": 3.996,
+        "end": 4.878
+      },
+      "repeat": {
+        "count": 3,
+        "gap": 0.16,
+        "rateStep": 1.12
+      },
+      "events": [
+        "impact.ring"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 60,
+      "priority": 62,
+      "duration": 1.25,
+      "easterEgg": {
+        "chance": 0.02
+      },
+      "loudness": -8.1
+    },
+    {
+      "id": "egg-airhorn",
+      "label": "Airhorn",
+      "layer": "meme",
+      "synth": {
+        "recipe": "airhorn"
+      },
+      "events": [
+        "meme.hype"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 120,
+      "priority": 65,
+      "duration": 1.05,
+      "easterEgg": {
+        "chance": 0.004
+      },
+      "when": {
+        "metric": "bad",
+        "op": "eq",
+        "value": 0
+      },
+      "loudness": -8.7
+    },
+    {
+      "id": "syn-whir",
+      "label": "Wheel whir",
+      "layer": "wheel",
+      "synth": {
+        "recipe": "whir"
+      },
+      "loop": true,
+      "events": [
+        "wheel.spin"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.7,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 40,
+      "duration": 0,
+      "loudness": -11.4
+    },
+    {
+      "id": "syn-tick",
+      "label": "Pointer tick",
+      "layer": "pointer",
+      "synth": {
+        "recipe": "tick"
+      },
+      "events": [
+        "pointer.tick"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 1,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 20,
+      "duration": 0.04,
+      "preload": true,
+      "loudness": -24.8
+    },
+    {
+      "id": "syn-drone",
+      "label": "Rarity drone",
+      "layer": "energy",
+      "synth": {
+        "recipe": "drone"
+      },
+      "loop": true,
+      "events": [
+        "energy.ambience"
+      ],
+      "rarity": [
+        "rare",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.7,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 35,
+      "duration": 0,
+      "notes": "Tier follows the rarest segment on the wheel.",
+      "loudness": -8.9
+    },
+    {
+      "id": "syn-riser",
+      "label": "Tension riser",
+      "layer": "energy",
+      "synth": {
+        "recipe": "riser",
+        "params": {
+          "length": 1.6
+        }
+      },
+      "events": [
+        "energy.riser"
+      ],
+      "rarity": [
+        "legendary",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 2,
+      "priority": 72,
+      "duration": 1.7,
+      "hit": 1.6,
+      "loudness": -17.1
+    },
+    {
+      "id": "syn-subdrop",
+      "label": "Sub drop",
+      "layer": "impact",
+      "synth": {
+        "recipe": "subdrop"
+      },
+      "events": [
+        "impact.big",
+        "impact.cosmic"
+      ],
+      "rarity": [
+        "legendary",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.9,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 80,
+      "duration": 1.1,
+      "hit": 0,
+      "loudness": -12.7
+    },
+    {
+      "id": "syn-shimmer",
+      "label": "Bell shimmer",
+      "layer": "impact",
+      "synth": {
+        "recipe": "shimmer"
+      },
+      "events": [
+        "impact.small",
+        "impact.ring"
+      ],
+      "rarity": [
+        "uncommon",
+        "epic"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 50,
+      "duration": 1.3,
+      "loudness": -14.4
+    },
+    {
+      "id": "syn-thud",
+      "label": "Soft thud",
+      "layer": "impact",
+      "synth": {
+        "recipe": "subdrop",
+        "params": {
+          "length": 0.35
+        }
+      },
+      "events": [
+        "impact.small"
+      ],
+      "rarity": [
+        "common",
+        "rare"
+      ],
+      "sentiment": "neutral",
+      "weight": 2,
+      "volume": 0.55,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 45,
+      "duration": 0.35,
+      "hit": 0,
+      "loudness": -13.6
+    },
+    {
+      "id": "syn-fanfare",
+      "label": "Mini fanfare",
+      "layer": "meme",
+      "synth": {
+        "recipe": "fanfare"
+      },
+      "events": [
+        "meme.hype"
+      ],
+      "rarity": [
+        "common",
+        "legendary"
+      ],
+      "sentiment": "positive",
+      "weight": 2,
+      "volume": 0.75,
+      "delay": 0,
+      "cooldown": 4,
+      "priority": 55,
+      "duration": 1.2,
+      "loudness": -14
+    },
+    {
+      "id": "syn-womp",
+      "label": "Sad trombone",
+      "layer": "meme",
+      "synth": {
+        "recipe": "womp"
+      },
+      "events": [
+        "meme.disappointed"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "negative",
+      "weight": 3,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 3,
+      "priority": 58,
+      "duration": 2.2,
+      "loudness": -11
+    },
+    {
+      "id": "syn-womp-slow",
+      "label": "Extra-sad trombone",
+      "layer": "meme",
+      "synth": {
+        "recipe": "womp",
+        "params": {
+          "rate": 0.7,
+          "root": 58
+        }
+      },
+      "events": [
+        "meme.disappointed",
+        "meme.scream"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "negative",
+      "weight": 1,
+      "volume": 0.85,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 60,
+      "duration": 3.1,
+      "when": {
+        "metric": "badStreak",
+        "op": "gte",
+        "value": 3
+      },
+      "loudness": -11.1
+    },
+    {
+      "id": "syn-crickets",
+      "label": "Crickets",
+      "layer": "meme",
+      "synth": {
+        "recipe": "crickets"
+      },
+      "events": [
+        "meme.awkward"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 0.6,
+      "delay": 0,
+      "cooldown": 6,
+      "priority": 50,
+      "duration": 2.2,
+      "loudness": -22.6
+    },
+    {
+      "id": "syn-scratch",
+      "label": "Record scratch",
+      "layer": "meme",
+      "synth": {
+        "recipe": "scratch"
+      },
+      "events": [
+        "meme.scratch"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "comedic",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 4,
+      "priority": 66,
+      "duration": 0.45,
+      "loudness": -22.9
+    },
+    {
+      "id": "syn-heartbeat",
+      "label": "Heartbeat",
+      "layer": "energy",
+      "synth": {
+        "recipe": "heartbeat"
+      },
+      "events": [
+        "suspense.heartbeat"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 3,
+      "priority": 52,
+      "duration": 2,
+      "loudness": -17.6
+    },
+    {
+      "id": "syn-charge",
+      "label": "Aura charge",
+      "layer": "anime",
+      "synth": {
+        "recipe": "charge",
+        "params": {
+          "length": 1.4
+        }
+      },
+      "events": [
+        "anime.charge"
+      ],
+      "rarity": [
+        "epic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.75,
+      "delay": 0,
+      "cooldown": 2,
+      "priority": 74,
+      "duration": 1.46,
+      "hit": 1.4,
+      "loudness": -16.3
+    },
+    {
+      "id": "syn-release",
+      "label": "Power release",
+      "layer": "anime",
+      "synth": {
+        "recipe": "release"
+      },
+      "events": [
+        "anime.release"
+      ],
+      "rarity": [
+        "epic",
+        "boundless"
+      ],
+      "sentiment": "positive",
+      "weight": 1,
+      "volume": 0.8,
+      "delay": 0,
+      "cooldown": 2,
+      "priority": 82,
+      "duration": 2.3,
+      "loudness": -13.7
+    },
+    {
+      "id": "syn-music",
+      "label": "Forge pad (music bed)",
+      "layer": "music",
+      "synth": {
+        "recipe": "music"
+      },
+      "loop": true,
+      "events": [
+        "music.bed"
+      ],
+      "rarity": [
+        "common",
+        "boundless"
+      ],
+      "sentiment": "neutral",
+      "weight": 1,
+      "volume": 0.6,
+      "delay": 0,
+      "cooldown": 0,
+      "priority": 10,
+      "duration": 0,
+      "loudness": -24.7
+    }
+  ]
+}

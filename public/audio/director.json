@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "layers": {
+    "wheel":   {"label": "Wheel movement",       "volume": 0.6,  "maxVoices": 1},
+    "pointer": {"label": "Pointer ticks",        "volume": 0.7,  "maxVoices": 3},
+    "energy":  {"label": "Energy and ambience",  "volume": 0.7,  "maxVoices": 3},
+    "impact":  {"label": "Result impacts",       "volume": 0.85, "maxVoices": 3},
+    "meme":    {"label": "Meme reactions",       "volume": 0.8,  "maxVoices": 2},
+    "anime":   {"label": "Anime power-ups",      "volume": 0.8,  "maxVoices": 2},
+    "music":   {"label": "Background music",     "volume": 0.35, "maxVoices": 1}
+  },
+  "ducking": {
+    "impact": {"music": 0.5, "energy": 0.6, "wheel": 0.6},
+    "meme":   {"music": 0.3, "energy": 0.5},
+    "anime":  {"music": 0.25, "energy": 0.45, "wheel": 0.5}
+  },
+  "spin": {
+    "ambienceMinRarity": "rare",
+    "tickMinGap": 0.028,
+    "musicEnergy": 0.8
+  },
+  "profiles": [
+    {"id": "egg-overreaction", "label": "Easter egg: cosmic overreaction to a common roll", "priority": 99, "chance": 0.005, "easterEgg": true,
+     "when": {"all": [{"metric": "rarityIndex", "op": "lte", "value": 1}, {"metric": "bad", "op": "eq", "value": 0}, {"metric": "pinned", "op": "eq", "value": 0}]},
+     "steps": [
+       {"at": -1.0, "duck": {"layers": ["music", "wheel", "energy"], "to": 0.05, "attack": 0.3, "hold": 3.5, "release": 2}},
+       {"at": 0, "event": "anime.charge", "sync": "hit", "anyRarity": true},
+       {"at": 0, "event": "impact.cosmic", "anyRarity": true},
+       {"at": 0.9, "event": "meme.hype", "forceEasterEgg": "egg-airhorn"}
+     ]},
+    {"id": "cursed-rare-fakeout", "label": "Rare but terrible: fake-out", "priority": 98, "chance": 0.5,
+     "when": {"all": [{"metric": "rare", "op": "eq", "value": 1}, {"metric": "bad", "op": "eq", "value": 1}]},
+     "steps": [
+       {"at": -1.2, "duck": {"layers": ["music"], "to": 0.2, "attack": 0.4, "hold": 1.4, "release": 2}},
+       {"at": 0, "event": "energy.riser", "sync": "hit", "anyRarity": true},
+       {"at": 0, "event": "meme.scratch"},
+       {"at": 0, "silence": {"hold": 0.9, "release": 1.5}},
+       {"at": 0.9, "event": "meme.disappointed"}
+     ]},
+    {"id": "cursed-rare", "label": "Rare but terrible", "priority": 97,
+     "when": {"all": [{"metric": "rare", "op": "eq", "value": 1}, {"metric": "bad", "op": "eq", "value": 1}]},
+     "steps": [
+       {"at": 0, "event": "impact.small"},
+       {"at": 0.05, "event": "meme.scratch"},
+       {"at": 0.1, "silence": {"hold": 0.6, "release": 1.2}},
+       {"at": 0.8, "event": "meme.disappointed"}
+     ]},
+    {"id": "comedy-meltdown", "label": "Four or more bad rolls in a row", "priority": 96,
+     "when": {"metric": "badStreak", "op": "gte", "value": 4},
+     "steps": [
+       {"at": 0, "silence": {"hold": 1.4, "release": 2}},
+       {"at": 0.25, "event": "suspense.heartbeat"},
+       {"at": 1.5, "event": "meme.scream"},
+       {"at": 3.9, "event": "meme.awkward", "gain": 0.7}
+     ]},
+    {"id": "comedy-silence", "label": "Third bad roll: sudden silence, delayed reaction", "priority": 95,
+     "when": {"metric": "badStreak", "op": "eq", "value": 3},
+     "steps": [
+       {"at": 0, "event": "meme.scratch"},
+       {"at": 0.05, "silence": {"hold": 1.0, "release": 1.6}},
+       {"at": 1.05, "event": "meme.disappointed"}
+     ]},
+    {"id": "comedy-awkward", "label": "Second bad roll: awkward pause", "priority": 94,
+     "when": {"metric": "badStreak", "op": "eq", "value": 2},
+     "steps": [
+       {"at": 0, "event": "impact.small", "gain": 0.7},
+       {"at": 0.45, "event": "meme.awkward"},
+       {"at": 1.7, "event": "meme.disappointed", "gain": 0.85}
+     ]},
+    {"id": "flop", "label": "Bad roll", "priority": 90,
+     "when": {"metric": "bad", "op": "eq", "value": 1},
+     "steps": [
+       {"at": 0, "event": "impact.small", "gain": 0.8},
+       {"at": 0.35, "event": "meme.disappointed"}
+     ]},
+    {"id": "cosmic-reveal", "label": "Outerversal or Boundless: blackout, then the full reveal", "priority": 88,
+     "when": {"metric": "rarityIndex", "op": "gte", "value": 8},
+     "steps": [
+       {"at": -1.1, "duck": {"layers": ["music", "wheel", "energy", "pointer"], "to": 0.04, "attack": 0.35, "hold": 3.6, "release": 2.5}},
+       {"at": 0, "event": "reveal.composite", "sync": "hit", "fallback": "energy.riser"},
+       {"at": 0, "event": "impact.cosmic"},
+       {"at": 0.02, "event": "anime.release"},
+       {"at": 0.9, "event": "meme.shock"}
+     ]},
+    {"id": "mythic-reveal", "label": "Mythic, Divine or Multiversal: ducked build-up and release", "priority": 86,
+     "when": {"metric": "rarityIndex", "op": "gte", "value": 5},
+     "steps": [
+       {"at": -0.9, "duck": {"layers": ["music", "wheel", "energy"], "to": 0.12, "attack": 0.3, "hold": 2.8, "release": 2}},
+       {"at": 0, "event": "anime.charge", "sync": "hit"},
+       {"at": 0, "event": "impact.big"},
+       {"at": 0.02, "event": "anime.release"},
+       {"at": 0.8, "event": "meme.hype", "mood": "positive"}
+     ]},
+    {"id": "near-miss", "label": "Near miss: the pointer just passed a far rarer segment", "priority": 84,
+     "when": {"all": [{"metric": "nearMiss", "op": "eq", "value": 1}, {"metric": "rare", "op": "eq", "value": 0}]},
+     "steps": [
+       {"at": -0.9, "event": "suspense.heartbeat", "optional": true},
+       {"at": 0, "event": "impact.small", "gain": 0.7},
+       {"at": 0.45, "event": "meme.disappointed", "gain": 0.7}
+     ]},
+    {"id": "legendary", "label": "Legendary", "priority": 80,
+     "when": {"metric": "rarityIndex", "op": "eq", "value": 4},
+     "steps": [
+       {"at": 0, "event": "energy.riser", "sync": "hit"},
+       {"at": 0, "event": "impact.big"},
+       {"at": 0.6, "event": "meme.hype", "mood": "positive"}
+     ]},
+    {"id": "big-upgrade", "label": "Big upgrade or comeback", "priority": 75,
+     "when": {"any": [{"metric": "combatGain", "op": "gte", "value": 8}, {"metric": "recovery", "op": "eq", "value": 1}]},
+     "steps": [
+       {"at": 0, "event": "impact.big", "anyRarity": true},
+       {"at": 0.05, "event": "impact.ring", "anyRarity": true},
+       {"at": 0.5, "event": "meme.hype", "mood": "positive"}
+     ]},
+    {"id": "rare", "label": "Rare or Epic", "priority": 70,
+     "when": {"metric": "rarityIndex", "op": "gte", "value": 2},
+     "steps": [
+       {"at": 0, "event": "impact.small"},
+       {"at": 0.03, "event": "impact.ring"},
+       {"at": 0.5, "event": "meme.shock"}
+     ]},
+    {"id": "contradiction", "label": "New contradiction in the build", "priority": 65,
+     "when": {"metric": "newContradiction", "op": "eq", "value": 1},
+     "steps": [
+       {"at": 0, "event": "impact.small"},
+       {"at": 0.4, "event": "meme.awkward", "gain": 0.6}
+     ]},
+    {"id": "default", "label": "Ordinary roll", "priority": 0,
+     "when": {"metric": "rolls", "op": "gte", "value": 0},
+     "steps": [
+       {"at": 0, "event": "impact.small"}
+     ]}
+  ]
+}
