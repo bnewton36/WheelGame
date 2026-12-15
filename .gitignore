@@ -7,3 +7,8 @@ dist/
 *.log
 test-results/
 playwright-report/
+
+# Local reference videos and source archives (large; not shipped)
+/*.mp4
+/*.mov
+/*.mkv
