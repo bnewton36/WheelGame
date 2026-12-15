@@ -1,101 +1,146 @@
 ---
 name: FATEBOUND
-description: Current desktop Forge implementation; agent-selected direction awaiting user feedback.
+description: Pure-black spinner identity; implemented Phases 1–4 awaiting visual approval.
 colors:
-  blue: "#243b87"
-  ink: "#18233d"
-  muted: "#536077"
-  line: "#d6dce7"
-  paper: "#fff"
-  surface: "#f4f6fa"
-  coral: "#cb4933"
-  blue-hover: "#172b6b"
-  control-border: "#aeb8cc"
-  secondary-hover: "#edf1fa"
-  result-bg: "#e6f3eb"
-  result-text: "#315b44"
-  tag-bg: "#edf1f9"
-  tag-text: "#334668"
-  wheel-01: "#adc6fa"
-  wheel-02: "#d8c7f4"
-  wheel-03: "#a9dec7"
-  wheel-04: "#f4d77d"
-  wheel-05: "#f4b7a5"
-  wheel-06: "#9bd9df"
-  wheel-07: "#c1ccef"
-  wheel-08: "#e6bcd7"
-  wheel-09: "#b7d695"
-  wheel-10: "#f0c799"
-  wheel-11: "#b8d9ed"
-  wheel-12: "#d7c8aa"
+  stage-black: "#000000"
+  ink: "#f4f4f5"
+  muted: "#aaaab2"
+  line: "#2b2b30"
+  paper: "#0e0e10"
+  control-bg: "#111114"
+  control-border: "#3a3a40"
+  primary-hover: "#dcdce3"
+  secondary-bg: "#151518"
+  secondary-text: "#dddde4"
+  secondary-hover: "#252529"
+  quiet-text: "#d6d6dd"
+  field-text: "#eeeef2"
+  focus: "#b6a4ff"
+  rim: "#242426"
+  rim-highlight: "#424245"
+  sector-stroke: "#141416"
+  hub: "#161619"
+  hub-border: "#28282d"
+  tag-bg: "#22212c"
+  tag-text: "#d1c9ed"
+  origin-01: "#ec3938"
+  origin-02: "#f0b51d"
+  origin-03: "#29b749"
+  origin-04: "#2465df"
+  origin-05: "#a339d4"
+  origin-06: "#ef5b21"
+  origin-07: "#09a9b8"
+  origin-08: "#d52d85"
+  origin-09: "#6bb82a"
+  origin-10: "#7848d8"
+  origin-11: "#e29b18"
+  origin-12: "#2283ce"
+  training-01: "#e83b24"
+  training-02: "#f5a019"
+  training-03: "#c92346"
+  training-04: "#ec651c"
+  training-05: "#a32335"
+  training-06: "#d9ac16"
+  powers-01: "#146fe3"
+  powers-02: "#06a4c6"
+  powers-03: "#5432d9"
+  powers-04: "#1641a5"
+  powers-05: "#107c9e"
+  powers-06: "#7e39dc"
+  awakenings-01: "#9f19dc"
+  awakenings-02: "#e122a7"
+  awakenings-03: "#5821af"
+  awakenings-04: "#be25dc"
+  awakenings-05: "#7b18ca"
+  awakenings-06: "#d82272"
+  fx-common: "#e7413f"
+  fx-uncommon: "#54df40"
+  fx-rare: "#29d8fa"
+  fx-epic: "#ee43c4"
+  fx-legendary: "#ffba23"
+  fx-mythic: "#ae55ff"
+  fx-divine: "#ffe6a2"
+  fx-multiversal: "#6c8dff"
+  fx-outerversal: "#94edff"
+  fx-boundless: "#ffffff"
 typography:
   body:
     fontFamily: "Segoe UI, system-ui, sans-serif"
     fontSize: "16px"
     lineHeight: 1.5
-  secondary:
-    fontSize: "14px"
-    lineHeight: 1.5
-  title:
-    fontSize: "17px"
-    fontWeight: 700
+  heading:
+    fontSize: "21px"
+    fontWeight: 600
     lineHeight: 1.2
-  headline:
-    fontSize: "24px"
-    fontWeight: 700
+    letterSpacing: "0"
+  result:
+    fontSize: "27px"
+    fontWeight: 650
     lineHeight: 1.2
     letterSpacing: "-0.02em"
   action:
-    fontSize: "16px"
+    fontSize: "14px"
     fontWeight: 650
     lineHeight: 1.5
+  navigation:
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.5
+  metadata:
+    fontSize: "12px"
+    lineHeight: 1.5
+  label:
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.5
 rounded:
-  control: "5px"
-  button: "6px"
+  control: "4px"
   tag: "3px"
+  dialog: "10px"
 spacing:
   compact: "8px"
   control-gap: "12px"
   standard: "16px"
   section: "20px"
   roomy: "24px"
-  column: "30px"
+  page: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.control-bg}"
     typography: "{typography.action}"
-    rounded: "{rounded.button}"
+    rounded: "{rounded.control}"
     padding: "11px 22px"
   button-primary-hover:
-    backgroundColor: "{colors.blue-hover}"
+    backgroundColor: "{colors.primary-hover}"
   button-secondary:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.secondary-bg}"
+    textColor: "{colors.secondary-text}"
     typography: "{typography.action}"
-    rounded: "{rounded.button}"
+    rounded: "{rounded.control}"
     padding: "11px 22px"
   button-secondary-hover:
     backgroundColor: "{colors.secondary-hover}"
   button-quiet:
-    textColor: "{colors.blue}"
+    textColor: "{colors.quiet-text}"
     padding: "10px 0"
   input:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.control-bg}"
+    textColor: "{colors.field-text}"
     rounded: "{rounded.control}"
     padding: "8px 11px"
+  navigation:
+    backgroundColor: "{colors.stage-black}"
+    typography: "{typography.navigation}"
   tag:
     backgroundColor: "{colors.tag-bg}"
     textColor: "{colors.tag-text}"
     rounded: "{rounded.tag}"
     padding: "3px 7px"
-  navigation:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.paper}"
   result:
-    backgroundColor: "{colors.result-bg}"
-    padding: "18px"
+    textColor: "{colors.ink}"
+    typography: "{typography.result}"
+    padding: "8px 0 0"
   saved-card:
     backgroundColor: "{colors.paper}"
 ---
@@ -104,124 +149,158 @@ components:
 
 ## Overview
 
-**Creative North Star: "Character-drafting workspace"**
+**Creative North Star: "The spinning artifact"**
 
-A bright character-drafting workspace uses cool white surfaces, ink-blue navigation, thin dividers, and colored wheel outcomes. This is a code-led, agent-selected replacement for the dark/gold dashboard the user rejected as "AI slop UI"; this new look has not been approved by the user.
+A pure-black stage gives the saturated wheel first attention. The heavy charcoal rim, small dark hub, radial white labels and quiet controls make the artifact the visual center. Rare possibilities carry their own materials and outward energy before the roll; the surrounding page stays spare.
 
-This record describes the active implementation in public/game.css, src/wheel.js, src/forge-view.js, src/app.js, and index.html. It is not a finish-review verdict. The old public/styles.css and public/refinements.css are unlinked legacy sources. Desktop Forge is the redesigned surface; smaller screens have basic reflow, with phone-specific refinement deferred.
+This replaces the former bright character-drafting identity. The spinner is an Experience surface; the separate developer FX playground is an Operate surface. This record describes the implemented Phases 1–4 on desktop and phone, awaiting the user's visual approval. Refined spin choreography, final reveal design and revised reaction transitions in Phases 5–7 remain deferred.
+
+The active cascade is `public/game.css`, then `public/reactions.css`, then `public/spinner.css`; the playground adds `public/fx-lab.css`. Spinner overrides win. Geometry, materials, aura and particles are separate Canvas modules. The replacement adds no runtime dependencies or raster assets; existing reaction and guide-art provenance remains intact.
 
 **Key Characteristics:**
 
-- Flat white working areas on a cool neutral page.
-- Ink-blue actions and navigation, with a coral wheel pointer.
-- Outcome colors shared by the wheel and its textual key.
+- Pure black around a large, centered, programmatically drawn wheel.
+- Saturated category palettes with local probability-based rarity effects.
+- Compact category heading, immediate current result and minimal controls.
+- Exact weighted sectors, inspectable names and explicit probabilities.
+- Static reduced-motion presentation and bounded rendering work.
 
 ## Colors
 
-The palette pairs a cool neutral workspace with a strong blue action color and lighter categorical wheel colors.
-
-Sidecar tonal ramps are synthesized panel previews, not additional implementation tokens.
+Saturated outcome colors carry the spectacle against black and charcoal; white and gray keep controls quiet. Frontmatter owns the literal values. Sidecar tonal ramps are synthesized swatch previews, not extra implementation tokens.
 
 ### Primary
 
-- **Ink blue:** navigation, primary actions, links, and the current generation phase. Its deeper hover value appears on primary actions.
-- **Coral:** the fixed landing pointer. The focus outline uses a separate darker coral, recorded in the sidecar.
+- **Stage black:** the page, navigation and space around the wheel.
+- **Ink white:** primary actions and the current result; the fixed pointer and radial labels are white.
+- **Category palettes:** origin cycles through twelve colors; training uses six warm reds, oranges and golds; powers uses six blues and cyans with violet; awakenings uses six purples and magentas. Each numbered palette is ordered as recorded above.
+
+Universe, identity and convergence use origin colors; aptitude, training and catalyst use training colors; form wheels use awakenings; other wheels use powers. Category colors follow display order. An uncommon game sector brightens its category RGB channels by 7%, capped at 255.
 
 ### Secondary
 
-- **Outcome palette:** the twelve ordered wheel tokens repeat by index. They identify outcomes, not strength or rarity.
-- **Result green:** the last-roll panel and unlocked paths use a pale green fill. Result metadata uses a darker green.
-- **Tag blue:** pale affinity labels with dark blue text.
+- **Rarity FX colors:** the ten `fx-*` tokens color materials, emissions and synthetic lab sectors. They do not replace the game's category palette.
+- **Focus violet:** keyboard focus, with a two-pixel outline and four-pixel offset.
+- **Affinity violet:** compact noninteractive tags on dark purple-gray.
 
 ### Neutral
 
-- **Ink:** primary text and wheel outlines.
-- **Muted:** explanatory copy, probability values, and metadata.
-- **Paper / Surface:** white working areas on the cool page background.
-- **Line / Control border:** quiet dividers and stronger input/secondary-action edges.
+- **Rim / Rim highlight / Sector stroke:** dark wheel structure and fine segment separation.
+- **Hub / Hub border:** a quiet center, separate from the saturated face.
+- **Paper:** subdued completed-character and collection surfaces.
+- **Control background / Border / Secondary states:** small dark fields and secondary actions.
+- **Muted / Quiet text / Field text:** supporting labels, links and entered values; essential outcomes remain explicit text.
 
-**The Shared Outcome Key Rule.** A wheel sector and its outcome-list swatch use the same indexed color. Text and chance remain visible independently of that color.
+**The Local Energy Rule.** Rarity energy belongs to its originating sector. Keep the black stage clear of a permanent whole-wheel halo.
+
+**The Shared Outcome Key Rule.** A game sector and its outcome-list swatch share the resolved category color. Names and probabilities remain available independently of color.
 
 ## Typography
 
-The body stack is the locally available sans-serif stack recorded above; no font asset is loaded. Secondary copy is compact and headings are bold. Current headings also inherit the system stack, which is an implementation limitation rather than a prescribed display identity.
+The implementation inherits the locally available Segoe UI/system sans-serif body stack; no font asset is loaded. Compact controls and metadata support the wheel instead of behaving like a display headline. The inherited system face on headings remains a typography craft limitation, not a prescribed display identity for future surfaces.
 
-The documented title and headline roles cover the recurring section hierarchy. The Forge heading uses a smaller title (23px); the wheel prompt uses a larger headline (28px). The finished character name reaches 36px and reduces to 30px at the narrow breakpoint. Probability values use tabular numerals. These surface-specific sizes are observations, not an expanded global display scale.
+The spinner category uses the heading role; the result below it uses the result role. On phones these reduce to 18px and 22px respectively. The navigation reduces to 11px and spin actions to 13px. Outcome names use 13px, with 12px tabular probabilities; the supplementary rarity label is 10px. The lab title is 19px and its wheel heading is 23px, reducing to 21px when stacked.
+
+Canvas labels are bold white radial text with a dark outline. They occupy a logical radius of 252 in a 1000-unit square, flip upright on the left side, and use 25, 20 or 15 logical pixels according to sector arc. Arcs below 0.07 radians omit a face label; the full textual list and inspection preserve the name. Larger sectors allow up to three wrapped lines; narrow sectors truncate rather than resizing their angles.
 
 ## Layout
 
-The shell centers content within a maximum width of 1280px. Navigation has a minimum height of 64px. Origin settings form four desktop columns: 220px, 270px, 210px, and the remaining width, with 20px gaps.
+The spinner shell has a 1280px maximum content width. The black navigation is at least 60px tall. Category and result sit above the centered wheel; Spin and Auto forge sit beneath it. Origin controls, exact odds and character details use disclosures, leaving the default stage compact.
 
-Desktop Forge uses a flexible wheel area and a 350px results column separated by a line. Its white working area has 20px top, 28px horizontal, and 22px bottom padding, with a 30px column gap. The wheel grows to 500px and scales down to its available width. Outcomes scroll within a 460px maximum list height.
+The desktop wheel wrapper is `min(720px, calc(100svh - 285px), 100%)`; at widths from 1600px it can reach 780px. At 1000px and below, navigation wraps and settings use two columns; the wrapper is limited by 680px and viewport height. Main gutters become 32px at 1344px, then 16px at 760px. At 760px and below, the wheel wrapper spans the viewport through a 32px width extension and negative 16px side margins. Its internal Canvas margin reserves room outside the rim for local emissions. The centered stack persists on phones.
 
-The finished sheet uses a flexible character column and 260px portrait column with a 32px gap. Four ratings share one row; detail lists use two columns. These are current Forge arrangements, not requirements for other surfaces.
+The odds list has a 650px containing width and a 460px maximum scrolling height, reducing to 360px on phones. Journal content is limited to 850px. Existing collection, codex, paths and completed-character content retain their responsive grids under the new dark theme.
 
-At 1344px, page gutters become 32px and the results column becomes 320px. At 1000px, navigation wraps, settings become two columns, results narrow to 280px, and ratings become two columns. At 760px, gutters become 16px, Forge stacks, and the portrait workspace follows the character sheet. These rules provide basic reflow; phone refinement is deferred.
+The developer playground at `/public/fx-lab.html` is separate from normal Forge navigation. A maximum 1440px grid places the preview beside a 300px controls column, with a 36px gap and 32px padding. At 900px it stacks inside 750px with 24px padding; controls are limited to 520px. Its synthetic presets, forced outcomes and performance comparisons stay confined to that page. Static production builds exclude the playground HTML, CSS, script and test-reveal module; the server also refuses these resources when developer tools are disabled (the default in production).
 
 ## Elevation & Depth
 
-The workspace is flat. Dividers and white-to-neutral surface changes separate regions without individual raised cards. The rules dialog uses a diffuse shadow and a dark translucent backdrop (#18233d70); the toast uses a smaller shadow. The pointer has a small white drop shadow to separate it from the wheel.
+Page surfaces remain flat. Tonal separation and thin borders organize content; the wheel creates depth through its heavy rim, clipped interior material, and additive external energy. Existing dialogs and transient toast feedback retain diffuse shadows. No permanent ambient page glow is part of the identity.
 
-**The Flat Workspace Rule.** Working surfaces use white fill and dividing lines. Floating feedback and the rules dialog carry the shadow treatments.
+The wheel uses a 1000-unit coordinate system centered at 500,500. Filled sectors end at radius 370; the charcoal rim ends at 387; a two-unit highlight runs at 374. Sector boundaries use a 1.4-unit stroke. A cached geometry canvas is composited with live materials and labels; a separate overlay canvas carries external energy.
 
-Exact shadows, focus treatments, and timing live in the sidecar.
+**The Exact Sector Rule.** Every game sector occupies its eligible weight divided by total eligible weight. Display ordering may change; engine pools, outcome weights and seeded randomness do not.
 
 ## Shapes
 
-Controls have small rounded corners, with a slightly smaller radius for tags. Large working surfaces and collection cards are square. The wheel and its central hub are circles; its pointer is a CSS triangle. The three-spoke circular mark appears in the brand and wheel hub as inline SVG.
+The wheel and small hub are circular; the hub spans 12% of the wrapper and has a five-pixel border, reduced to three pixels on phones. The landing pointer is a white CSS triangle positioned at 10.2% from the wrapper top. Standard controls use small rounded corners; tags are slightly tighter. Large collection surfaces remain square. Floating dialogs retain their rounder corners.
 
 ## Components
 
 ### Buttons
 
-Primary and secondary actions share padding, weight, and a minimum height of 46px. The primary is blue with white text; the secondary is white with a control-colored border. Quiet actions are underlined blue text. Hover changes color over 120ms. Disabled buttons use 65% opacity; a busy spin uses an aria-disabled wait state.
+Primary Spin is white with dark text; Auto forge is charcoal with a fine border. Both are at least 46px tall. Spin has a 200px minimum width on desktop and 170px on phones. Hover changes the fill over 120ms; disabled actions use 65% opacity and a busy action uses a wait cursor. Quiet actions remain underlined. Keyboard focus is visibly violet. Reduced motion disables transitions.
 
 ### Inputs / Fields
 
-White fields have a minimum height of 44px and a visible label. Disabled origin controls use a cool gray fill and retain full opacity for legibility. Focus uses a three-pixel outline with a four-pixel offset; the dark navigation switches it to pale yellow.
+Dark fields retain visible labels, a 44px minimum height, light entered text and a white caret. Disabled controls retain full opacity with muted text and darker borders. The compact Forge quality selector is 28px tall; the lab's stacked selectors use 44px minimum height. Lab sliders and checkboxes use violet accents.
 
-### Navigation
+### Navigation / Containers
 
-The blue header contains the brand, four text tabs, and Rules. The active tab uses a white underline at the bottom edge. Navigation wraps below the brand at the middle breakpoint and can scroll horizontally at the narrow breakpoint.
+Navigation is compact white and gray text on black; the active tab has a two-pixel underline. At narrower widths the tabs move below the brand, with horizontal navigation scrolling if needed. Tags remain noninteractive. Saved cards and the completed dossier use paper-dark fill without resting shadows. Toasts use a light fill and dark text. The current result is centered directly below its category, with transparent background and no result card border.
 
-### Tags / Containers
+### Exact weighted wheel
 
-Affinity tags are compact pale-blue text labels. The last-roll container turns pale green after a result and displays a name with an explicit probability or chosen status. Collection cards use a white surface with square corners and padded details, without a resting shadow.
+Each sector has angle `2π × eligible weight / total eligible weight`. The display-only distribution spreads outcomes at or below 8% among broader sectors, without mutating engine order or consuming its RNG. Landing targets the supplied outcome's displayed midpoint beneath the fixed pointer. Pointer inspection identifies segments; the keyboard-accessible outcome list exposes the same names, colors and chances. Tiny outcomes remain geometrically tiny.
 
-### Weighted wheel
+Current game spins retain 2400ms manual and 850ms automatic timing with quartic deceleration; reduced motion uses zero duration. These are retained behaviors, not the deferred spin choreography redesign.
 
-The canvas uses an 800px backing square and scales within the wheel area. Segment angles follow outcome weight. Small slices omit canvas labels, while the complete list remains available alongside. The fixed coral pointer marks the landing position; a circular hub displays the current phase. Manual spins last 2400ms and automatic spins 850ms with quartic deceleration; reduced motion sets the duration to zero.
+### Local rarity materials and energy
 
-### Character sheet and portraits
+FX tiers use conditional odds in the currently eligible pool, not character ratings or the rarity of the complete character path. Read this table top to bottom; each interval is exact and upper bounds are inclusive.
 
-Completion replaces the wheel with the character sheet. The portrait slot is conditional on an existing generated portrait record; it has no default illustration in the normal empty state. A missing saved image becomes an honest text status on the neutral surface, with 16px padding and 14px copy. The original guide asset remains part of Collection. No new raster was introduced by this redesign.
+| Tier | Eligible-pool probability | Material / external character | Nominal particles per second per sector |
+| --- | --- | --- | ---: |
+| Common | Above 18% | Flat category fill; no emitter | 0 |
+| Uncommon | Above 8%, through 18% | Brighter category fill; no emitter | 0 |
+| Rare | Above 4%, through 8% | Shimmer and subtle edge sparkle | 5 |
+| Epic | Above 2%, through 4% | Pulse and outward echo arcs | 7 |
+| Legendary | Above 1%, through 2% | Flame tongues and sparks | 16 |
+| Mythic | Above 0.5%, through 1% | Pressure ribbons and internal rings | 10 |
+| Divine | Above 0.2%, through 0.5% | Gold-white rays and halo arc | 8 |
+| Multiversal | Above 0.1%, through 0.2% | Vortex rings and orbit points | 14 |
+| Outerversal | Above 0.02%, through 0.1% | Procedural branching lightning | 18 |
+| Boundless | Through 0.02% | Prismatic ribbons, white core and sampled geometry bands | 20 |
 
-### Status feedback
+Interior materials are clipped to the exact sector. External emitters begin at its rim midpoint, rotate with the wheel and occupy narrow angular lanes to limit overlap. Particles leave the rim into independent world-space motion, with a small tangential velocity contribution from rotation. Emission rate scales with intensity and density; expired particles are reused.
 
-Toasts sit at the bottom-right with 24px edge offsets, narrowing to 16px offsets on small screens. They do not intercept pointer events. Their ink fill, white text, and compact shadow distinguish temporary feedback from the working surface.
+| Quality | Particle cap | Effect detail | Maximum device-pixel ratio |
+| --- | ---: | ---: | ---: |
+| Low | 48 | 1 | 1 |
+| Medium | 110 | 2 | 1.25 |
+| High (default) | 220 | 3 | 1.5 |
+| Ultra | 360 | 4 | 2 |
+
+Rendering stops when the document is hidden, the renderer is inactive, or its canvas is outside the viewport. Reduced motion freezes material time, emits no particles and disables slow rotation; resize or inspection can request a fresh still. The lab reports measured browser FPS, draw time and live particle count. Its comparison is local evidence, not a hardware performance guarantee.
+
+### Developer FX playground
+
+The playground shares the renderer but imports no game state. Equal synthetic sectors make each effect easy to inspect. Controls cover presets, quality, interior/exterior toggles, slow rotation, intensity, density, aura length, glow, forced test outcomes and performance comparison. Preview reveal is only a minimal test highlight/status. Its 2200ms test spin and forced outcomes do not establish final game choreography.
+
+### Existing reaction cutaways and portraits
+
+Existing reactions retain their rough internet meme comedy and anime power-scaling variety: raw letterboxed frames, deadpan captions, exaggerated fried treatment, agenda framing, monochrome manga treatment and cinematic sequences. They temporarily take focus in a native dialog with Skip, Escape, focus restoration and optional sound. The media remains contained at 44–48dvh; the dialog is limited to 94dvh with reachable credits.
+
+Current cinematic playback transitions to its Canvas silhouette/aura at 2000ms after media starts and runs for at least 8000ms. Other durations come from each asset. These replace stale documentation values, not runtime behavior. Reaction aura colors remain their separate common gray, rare cyan, legendary gold and mythic violet scheme; do not confuse them with the ten spinner FX tiers. Reduced motion uses still posters without the animated Canvas sequence. Sound is opt-in with stored volume and mute preference.
+
+Local reaction studio imports preserve media aspect ratio, plain-text captions and provenance. User-provided media and licensed sources stay distinguishable in credits and `docs/REACTIONS.md`; duplicate media families do not earn extra rotation weight. Existing generated portraits remain distinct from the original guide illustration; unavailable saved images have an honest text status. No new artwork was generated for the spinner.
 
 ## Do's and Don'ts
 
-### Reaction cut-ins (December 2026 extension)
-
-The user's requested identity for reactions is the contrast between rough internet meme comedy and intimidating anime power-scaling sequences. The bright Forge workspace remains intact. Reactions temporarily take focus in a native dialog, with an always-available Skip action and Escape support.
-
-The 57-entry curated library mixes supplied compressed frames, human reactions, cartoon memes, public-domain/CC-licensed animals and NBA photography. Raw frames use black letterboxing, deadpan memes put lowercase copy on a white caption field, deep-fried memes exaggerate saturation and contrast with yellow text, agenda posts use an italic caption and gold edge, and manga-inspired treatment uses monochrome contrast. Explicit captions, profanity and playful roasting belong to this surface. Do not replace this variety with a uniform generated expression pack. Uploaded originals retain their aspect ratio; repeated copies share one rotation family rather than getting extra weight.
-
-Rare successful outcomes transition after 750ms into a silhouette isolated from the supplied ZIP frame, with original Canvas branching lightning, energy rings, glowing eyes and a dramatic centered title. Common, rare, legendary and mythic effects use gray, cyan, gold and violet respectively; probability labels remain explicit. The media region is contained at 44–48dvh, the dialog at 94dvh, and the credits remain reachable. Reduced motion uses still posters and no animated Canvas. Sound is opt-in, with volume and a persistent mute choice.
-
-Reaction studio includes previews and a local IndexedDB import workflow for images, GIFs, videos, posters and sound. Captions are plain text. User-supplied and licensed provenance remain distinguishable; credits appear adjacent to playback and in `docs/REACTIONS.md`. No rights clearance is inferred from the ZIP's filenames.
-
 ### Do:
 
-- **Do** keep outcome swatches synchronized with the wheel's ordered palette.
-- **Do** retain explicit outcome names and probabilities alongside color.
-- **Do** label generated portraits distinctly from the original guide artwork.
-- **Do** respect reduced motion for wheel spins and result feedback.
+- **Do** keep the stage pure black and the saturated wheel dominant.
+- **Do** preserve exact weighted sectors and a readable textual outcome list.
+- **Do** keep rarity energy local to each sector and distinguish rarity from character strength.
+- **Do** pause hidden or offscreen rendering, recycle particles and respect reduced motion.
+- **Do** retain reaction credits, Skip, Escape and opt-in sound.
+- **Do** label generated portraits distinctly from original guide artwork.
 
 ### Don't:
 
-- **Don't** treat the rejected dark/gold dashboard as the active design source.
-- **Don't** turn Forge's wheel-and-results composition into a rule for every surface.
-- **Don't** treat this implementation record as user approval or a completed phone design.
+- **Don't** restore the obsolete light workspace palette or the former dark/gold dashboard identity.
+- **Don't** inflate tiny sectors or use the lab's equal sectors and forced results in the game.
+- **Don't** turn temporary reaction treatments into permanent page decoration.
+- **Don't** introduce generated wheel artwork or runtime dependencies for this Canvas system.
+- **Don't** treat this document as visual approval or claim that Phases 5–7 are complete.
 

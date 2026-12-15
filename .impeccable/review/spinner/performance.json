@@ -1,0 +1,32 @@
+[
+  {
+    "setting": "off",
+    "fps": 180,
+    "drawMs": 0.08,
+    "peakParticles": 0
+  },
+  {
+    "setting": "low",
+    "fps": 180,
+    "drawMs": 0.34,
+    "peakParticles": 48
+  },
+  {
+    "setting": "medium",
+    "fps": 180,
+    "drawMs": 0.34,
+    "peakParticles": 73
+  },
+  {
+    "setting": "high",
+    "fps": 180,
+    "drawMs": 0.33,
+    "peakParticles": 72
+  },
+  {
+    "setting": "ultra",
+    "fps": 180,
+    "drawMs": 0.34,
+    "peakParticles": 76
+  }
+]

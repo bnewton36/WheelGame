@@ -1,80 +1,852 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-22T19:35:42.387Z",
+  "generatedAt": "2026-12-11T01:07:06.743Z",
   "title": "Design System: FATEBOUND",
   "extensions": {
-    "reactionMedia": {
-      "surface": "Forge cut-ins",
-      "updated": "2026-12-08",
-      "treatments": ["raw", "deadpan", "fried", "agenda", "manga", "cinematic"],
-      "colors": {"backdrop": "#080b16df", "stage": "#08090c", "common": "#b7c5da", "rare": "#80eaff", "legendary": "#ffd77b", "mythic": "#b59aff", "memeYellow": "#f4ff54"},
-      "maxWidth": "760px",
-      "maxHeight": "94dvh",
-      "cinematicTransitionMs": 750,
-      "cinematicMinimumMs": 4200,
-      "reducedMotion": "Static poster, no camera or Canvas animation",
-      "mediaProvenance": "public/reactions/memes/provenance.json"
-    },
     "colorMeta": {
-      "blue": {
-        "role": "primary",
-        "displayName": "Blue",
+      "stage-black": {
+        "role": "neutral",
+        "displayName": "Stage Black",
         "tonalRamp": [
-          "oklch(15% 0.0489 267.2)",
-          "oklch(26% 0.0847 267.2)",
-          "oklch(38% 0.1238 267.2)",
-          "oklch(49% 0.1303 267.2)",
-          "oklch(61% 0.1303 267.2)",
-          "oklch(72% 0.1303 267.2)",
-          "oklch(84% 0.1043 267.2)",
-          "oklch(95% 0.0326 267.2)"
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
         "tonalRamp": [
-          "oklch(15% 0.0193 265.6)",
-          "oklch(26% 0.0335 265.6)",
-          "oklch(38% 0.0489 265.6)",
-          "oklch(49% 0.0515 265.6)",
-          "oklch(61% 0.0515 265.6)",
-          "oklch(72% 0.0515 265.6)",
-          "oklch(84% 0.0412 265.6)",
-          "oklch(95% 0.0129 265.6)"
+          "oklch(15% 0.0005 286.4)",
+          "oklch(26% 0.0009 286.4)",
+          "oklch(38% 0.0013 286.4)",
+          "oklch(49% 0.0013 286.4)",
+          "oklch(61% 0.0013 286.4)",
+          "oklch(72% 0.0013 286.4)",
+          "oklch(84% 0.0011 286.4)",
+          "oklch(95% 0.0003 286.4)"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Muted",
         "tonalRamp": [
-          "oklch(15% 0.0152 261.8)",
-          "oklch(26% 0.0263 261.8)",
-          "oklch(38% 0.0385 261.8)",
-          "oklch(49% 0.0405 261.8)",
-          "oklch(61% 0.0405 261.8)",
-          "oklch(72% 0.0405 261.8)",
-          "oklch(84% 0.0324 261.8)",
-          "oklch(95% 0.0101 261.8)"
+          "oklch(15% 0.0043 286.1)",
+          "oklch(26% 0.0074 286.1)",
+          "oklch(38% 0.0108 286.1)",
+          "oklch(49% 0.0114 286.1)",
+          "oklch(61% 0.0114 286.1)",
+          "oklch(72% 0.0114 286.1)",
+          "oklch(84% 0.0091 286.1)",
+          "oklch(95% 0.0028 286.1)"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Line",
         "tonalRamp": [
-          "oklch(15% 0.0062 262.7)",
-          "oklch(26% 0.0107 262.7)",
-          "oklch(38% 0.0156 262.7)",
-          "oklch(49% 0.0164 262.7)",
-          "oklch(61% 0.0164 262.7)",
-          "oklch(72% 0.0164 262.7)",
-          "oklch(84% 0.0131 262.7)",
-          "oklch(95% 0.0041 262.7)"
+          "oklch(15% 0.0034 285.8)",
+          "oklch(26% 0.0059 285.8)",
+          "oklch(38% 0.0086 285.8)",
+          "oklch(49% 0.0090 285.8)",
+          "oklch(61% 0.0090 285.8)",
+          "oklch(72% 0.0090 285.8)",
+          "oklch(84% 0.0072 285.8)",
+          "oklch(95% 0.0023 285.8)"
         ]
       },
       "paper": {
         "role": "neutral",
         "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0016 285.9)",
+          "oklch(26% 0.0027 285.9)",
+          "oklch(38% 0.0039 285.9)",
+          "oklch(49% 0.0042 285.9)",
+          "oklch(61% 0.0042 285.9)",
+          "oklch(72% 0.0042 285.9)",
+          "oklch(84% 0.0033 285.9)",
+          "oklch(95% 0.0010 285.9)"
+        ]
+      },
+      "control-bg": {
+        "role": "neutral",
+        "displayName": "Control Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0023 285.8)",
+          "oklch(26% 0.0040 285.8)",
+          "oklch(38% 0.0058 285.8)",
+          "oklch(49% 0.0061 285.8)",
+          "oklch(61% 0.0061 285.8)",
+          "oklch(72% 0.0061 285.8)",
+          "oklch(84% 0.0049 285.8)",
+          "oklch(95% 0.0015 285.8)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "tonalRamp": [
+          "oklch(15% 0.0039 285.9)",
+          "oklch(26% 0.0067 285.9)",
+          "oklch(38% 0.0098 285.9)",
+          "oklch(49% 0.0103 285.9)",
+          "oklch(61% 0.0103 285.9)",
+          "oklch(72% 0.0103 285.9)",
+          "oklch(84% 0.0083 285.9)",
+          "oklch(95% 0.0026 285.9)"
+        ]
+      },
+      "primary-hover": {
+        "role": "neutral",
+        "displayName": "Primary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0036 286.2)",
+          "oklch(26% 0.0062 286.2)",
+          "oklch(38% 0.0090 286.2)",
+          "oklch(49% 0.0095 286.2)",
+          "oklch(61% 0.0095 286.2)",
+          "oklch(72% 0.0095 286.2)",
+          "oklch(84% 0.0076 286.2)",
+          "oklch(95% 0.0024 286.2)"
+        ]
+      },
+      "secondary-bg": {
+        "role": "neutral",
+        "displayName": "Secondary Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0022 285.8)",
+          "oklch(26% 0.0039 285.8)",
+          "oklch(38% 0.0057 285.8)",
+          "oklch(49% 0.0060 285.8)",
+          "oklch(61% 0.0060 285.8)",
+          "oklch(72% 0.0060 285.8)",
+          "oklch(84% 0.0048 285.8)",
+          "oklch(95% 0.0015 285.8)"
+        ]
+      },
+      "secondary-text": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "tonalRamp": [
+          "oklch(15% 0.0036 286.2)",
+          "oklch(26% 0.0062 286.2)",
+          "oklch(38% 0.0090 286.2)",
+          "oklch(49% 0.0095 286.2)",
+          "oklch(61% 0.0095 286.2)",
+          "oklch(72% 0.0095 286.2)",
+          "oklch(84% 0.0076 286.2)",
+          "oklch(95% 0.0024 286.2)"
+        ]
+      },
+      "secondary-hover": {
+        "role": "neutral",
+        "displayName": "Secondary Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0028 285.9)",
+          "oklch(26% 0.0048 285.9)",
+          "oklch(38% 0.0070 285.9)",
+          "oklch(49% 0.0074 285.9)",
+          "oklch(61% 0.0074 285.9)",
+          "oklch(72% 0.0074 285.9)",
+          "oklch(84% 0.0059 285.9)",
+          "oklch(95% 0.0018 285.9)"
+        ]
+      },
+      "quiet-text": {
+        "role": "neutral",
+        "displayName": "Quiet Text",
+        "tonalRamp": [
+          "oklch(15% 0.0036 286.2)",
+          "oklch(26% 0.0062 286.2)",
+          "oklch(38% 0.0091 286.2)",
+          "oklch(49% 0.0095 286.2)",
+          "oklch(61% 0.0095 286.2)",
+          "oklch(72% 0.0095 286.2)",
+          "oklch(84% 0.0076 286.2)",
+          "oklch(95% 0.0024 286.2)"
+        ]
+      },
+      "field-text": {
+        "role": "neutral",
+        "displayName": "Field Text",
+        "tonalRamp": [
+          "oklch(15% 0.0020 286.3)",
+          "oklch(26% 0.0035 286.3)",
+          "oklch(38% 0.0051 286.3)",
+          "oklch(49% 0.0053 286.3)",
+          "oklch(61% 0.0053 286.3)",
+          "oklch(72% 0.0053 286.3)",
+          "oklch(84% 0.0043 286.3)",
+          "oklch(95% 0.0013 286.3)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0484 292.2)",
+          "oklch(26% 0.0838 292.2)",
+          "oklch(38% 0.1225 292.2)",
+          "oklch(49% 0.1289 292.2)",
+          "oklch(61% 0.1289 292.2)",
+          "oklch(72% 0.1289 292.2)",
+          "oklch(84% 0.1032 292.2)",
+          "oklch(95% 0.0322 292.2)"
+        ]
+      },
+      "rim": {
+        "role": "neutral",
+        "displayName": "Rim",
+        "tonalRamp": [
+          "oklch(15% 0.0014 286.1)",
+          "oklch(26% 0.0024 286.1)",
+          "oklch(38% 0.0035 286.1)",
+          "oklch(49% 0.0037 286.1)",
+          "oklch(61% 0.0037 286.1)",
+          "oklch(72% 0.0037 286.1)",
+          "oklch(84% 0.0030 286.1)",
+          "oklch(95% 0.0009 286.1)"
+        ]
+      },
+      "rim-highlight": {
+        "role": "neutral",
+        "displayName": "Rim Highlight",
+        "tonalRamp": [
+          "oklch(15% 0.0019 286.2)",
+          "oklch(26% 0.0033 286.2)",
+          "oklch(38% 0.0048 286.2)",
+          "oklch(49% 0.0050 286.2)",
+          "oklch(61% 0.0050 286.2)",
+          "oklch(72% 0.0050 286.2)",
+          "oklch(84% 0.0040 286.2)",
+          "oklch(95% 0.0013 286.2)"
+        ]
+      },
+      "sector-stroke": {
+        "role": "neutral",
+        "displayName": "Sector Stroke",
+        "tonalRamp": [
+          "oklch(15% 0.0015 286.0)",
+          "oklch(26% 0.0026 286.0)",
+          "oklch(38% 0.0038 286.0)",
+          "oklch(49% 0.0040 286.0)",
+          "oklch(61% 0.0040 286.0)",
+          "oklch(72% 0.0040 286.0)",
+          "oklch(84% 0.0032 286.0)",
+          "oklch(95% 0.0010 286.0)"
+        ]
+      },
+      "hub": {
+        "role": "neutral",
+        "displayName": "Hub",
+        "tonalRamp": [
+          "oklch(15% 0.0022 285.9)",
+          "oklch(26% 0.0039 285.9)",
+          "oklch(38% 0.0056 285.9)",
+          "oklch(49% 0.0059 285.9)",
+          "oklch(61% 0.0059 285.9)",
+          "oklch(72% 0.0059 285.9)",
+          "oklch(84% 0.0047 285.9)",
+          "oklch(95% 0.0015 285.9)"
+        ]
+      },
+      "hub-border": {
+        "role": "neutral",
+        "displayName": "Hub Border",
+        "tonalRamp": [
+          "oklch(15% 0.0034 285.8)",
+          "oklch(26% 0.0059 285.8)",
+          "oklch(38% 0.0087 285.8)",
+          "oklch(49% 0.0091 285.8)",
+          "oklch(61% 0.0091 285.8)",
+          "oklch(72% 0.0091 285.8)",
+          "oklch(84% 0.0073 285.8)",
+          "oklch(95% 0.0023 285.8)"
+        ]
+      },
+      "tag-bg": {
+        "role": "secondary",
+        "displayName": "Tag Bg",
+        "tonalRamp": [
+          "oklch(15% 0.0077 289.0)",
+          "oklch(26% 0.0134 289.0)",
+          "oklch(38% 0.0196 289.0)",
+          "oklch(49% 0.0206 289.0)",
+          "oklch(61% 0.0206 289.0)",
+          "oklch(72% 0.0206 289.0)",
+          "oklch(84% 0.0165 289.0)",
+          "oklch(95% 0.0052 289.0)"
+        ]
+      },
+      "tag-text": {
+        "role": "secondary",
+        "displayName": "Tag Text",
+        "tonalRamp": [
+          "oklch(15% 0.0188 295.5)",
+          "oklch(26% 0.0326 295.5)",
+          "oklch(38% 0.0477 295.5)",
+          "oklch(49% 0.0502 295.5)",
+          "oklch(61% 0.0502 295.5)",
+          "oklch(72% 0.0502 295.5)",
+          "oklch(84% 0.0401 295.5)",
+          "oklch(95% 0.0125 295.5)"
+        ]
+      },
+      "origin-01": {
+        "role": "secondary",
+        "displayName": "Origin 01",
+        "tonalRamp": [
+          "oklch(15% 0.0807 26.4)",
+          "oklch(26% 0.1399 26.4)",
+          "oklch(38% 0.2044 26.4)",
+          "oklch(49% 0.2152 26.4)",
+          "oklch(61% 0.2152 26.4)",
+          "oklch(72% 0.2152 26.4)",
+          "oklch(84% 0.1722 26.4)",
+          "oklch(95% 0.0538 26.4)"
+        ]
+      },
+      "origin-02": {
+        "role": "secondary",
+        "displayName": "Origin 02",
+        "tonalRamp": [
+          "oklch(15% 0.0600 83.9)",
+          "oklch(26% 0.1040 83.9)",
+          "oklch(38% 0.1520 83.9)",
+          "oklch(49% 0.1600 83.9)",
+          "oklch(61% 0.1600 83.9)",
+          "oklch(72% 0.1600 83.9)",
+          "oklch(84% 0.1280 83.9)",
+          "oklch(95% 0.0400 83.9)"
+        ]
+      },
+      "origin-03": {
+        "role": "secondary",
+        "displayName": "Origin 03",
+        "tonalRamp": [
+          "oklch(15% 0.0716 146.5)",
+          "oklch(26% 0.1242 146.5)",
+          "oklch(38% 0.1815 146.5)",
+          "oklch(49% 0.1910 146.5)",
+          "oklch(61% 0.1910 146.5)",
+          "oklch(72% 0.1910 146.5)",
+          "oklch(84% 0.1528 146.5)",
+          "oklch(95% 0.0478 146.5)"
+        ]
+      },
+      "origin-04": {
+        "role": "secondary",
+        "displayName": "Origin 04",
+        "tonalRamp": [
+          "oklch(15% 0.0742 261.5)",
+          "oklch(26% 0.1285 261.5)",
+          "oklch(38% 0.1879 261.5)",
+          "oklch(49% 0.1978 261.5)",
+          "oklch(61% 0.1978 261.5)",
+          "oklch(72% 0.1978 261.5)",
+          "oklch(84% 0.1582 261.5)",
+          "oklch(95% 0.0494 261.5)"
+        ]
+      },
+      "origin-05": {
+        "role": "secondary",
+        "displayName": "Origin 05",
+        "tonalRamp": [
+          "oklch(15% 0.0863 312.6)",
+          "oklch(26% 0.1496 312.6)",
+          "oklch(38% 0.2187 312.6)",
+          "oklch(49% 0.2302 312.6)",
+          "oklch(61% 0.2302 312.6)",
+          "oklch(72% 0.2302 312.6)",
+          "oklch(84% 0.1841 312.6)",
+          "oklch(95% 0.0575 312.6)"
+        ]
+      },
+      "origin-06": {
+        "role": "secondary",
+        "displayName": "Origin 06",
+        "tonalRamp": [
+          "oklch(15% 0.0728 39.2)",
+          "oklch(26% 0.1261 39.2)",
+          "oklch(38% 0.1843 39.2)",
+          "oklch(49% 0.1940 39.2)",
+          "oklch(61% 0.1940 39.2)",
+          "oklch(72% 0.1940 39.2)",
+          "oklch(84% 0.1552 39.2)",
+          "oklch(95% 0.0485 39.2)"
+        ]
+      },
+      "origin-07": {
+        "role": "secondary",
+        "displayName": "Origin 07",
+        "tonalRamp": [
+          "oklch(15% 0.0427 206.1)",
+          "oklch(26% 0.0740 206.1)",
+          "oklch(38% 0.1081 206.1)",
+          "oklch(49% 0.1138 206.1)",
+          "oklch(61% 0.1138 206.1)",
+          "oklch(72% 0.1138 206.1)",
+          "oklch(84% 0.0910 206.1)",
+          "oklch(95% 0.0284 206.1)"
+        ]
+      },
+      "origin-08": {
+        "role": "secondary",
+        "displayName": "Origin 08",
+        "tonalRamp": [
+          "oklch(15% 0.0802 354.4)",
+          "oklch(26% 0.1390 354.4)",
+          "oklch(38% 0.2031 354.4)",
+          "oklch(49% 0.2138 354.4)",
+          "oklch(61% 0.2138 354.4)",
+          "oklch(72% 0.2138 354.4)",
+          "oklch(84% 0.1711 354.4)",
+          "oklch(95% 0.0535 354.4)"
+        ]
+      },
+      "origin-09": {
+        "role": "secondary",
+        "displayName": "Origin 09",
+        "tonalRamp": [
+          "oklch(15% 0.0698 134.4)",
+          "oklch(26% 0.1210 134.4)",
+          "oklch(38% 0.1769 134.4)",
+          "oklch(49% 0.1862 134.4)",
+          "oklch(61% 0.1862 134.4)",
+          "oklch(72% 0.1862 134.4)",
+          "oklch(84% 0.1490 134.4)",
+          "oklch(95% 0.0466 134.4)"
+        ]
+      },
+      "origin-10": {
+        "role": "secondary",
+        "displayName": "Origin 10",
+        "tonalRamp": [
+          "oklch(15% 0.0781 293.4)",
+          "oklch(26% 0.1353 293.4)",
+          "oklch(38% 0.1978 293.4)",
+          "oklch(49% 0.2082 293.4)",
+          "oklch(61% 0.2082 293.4)",
+          "oklch(72% 0.2082 293.4)",
+          "oklch(84% 0.1666 293.4)",
+          "oklch(95% 0.0521 293.4)"
+        ]
+      },
+      "origin-11": {
+        "role": "secondary",
+        "displayName": "Origin 11",
+        "tonalRamp": [
+          "oklch(15% 0.0568 75.0)",
+          "oklch(26% 0.0984 75.0)",
+          "oklch(38% 0.1438 75.0)",
+          "oklch(49% 0.1514 75.0)",
+          "oklch(61% 0.1514 75.0)",
+          "oklch(72% 0.1514 75.0)",
+          "oklch(84% 0.1211 75.0)",
+          "oklch(95% 0.0379 75.0)"
+        ]
+      },
+      "origin-12": {
+        "role": "secondary",
+        "displayName": "Origin 12",
+        "tonalRamp": [
+          "oklch(15% 0.0536 247.4)",
+          "oklch(26% 0.0930 247.4)",
+          "oklch(38% 0.1359 247.4)",
+          "oklch(49% 0.1430 247.4)",
+          "oklch(61% 0.1430 247.4)",
+          "oklch(72% 0.1430 247.4)",
+          "oklch(84% 0.1144 247.4)",
+          "oklch(95% 0.0358 247.4)"
+        ]
+      },
+      "training-01": {
+        "role": "secondary",
+        "displayName": "Training 01",
+        "tonalRamp": [
+          "oklch(15% 0.0797 31.0)",
+          "oklch(26% 0.1381 31.0)",
+          "oklch(38% 0.2019 31.0)",
+          "oklch(49% 0.2125 31.0)",
+          "oklch(61% 0.2125 31.0)",
+          "oklch(72% 0.2125 31.0)",
+          "oklch(84% 0.1700 31.0)",
+          "oklch(95% 0.0531 31.0)"
+        ]
+      },
+      "training-02": {
+        "role": "secondary",
+        "displayName": "Training 02",
+        "tonalRamp": [
+          "oklch(15% 0.0607 70.4)",
+          "oklch(26% 0.1052 70.4)",
+          "oklch(38% 0.1538 70.4)",
+          "oklch(49% 0.1619 70.4)",
+          "oklch(61% 0.1619 70.4)",
+          "oklch(72% 0.1619 70.4)",
+          "oklch(84% 0.1295 70.4)",
+          "oklch(95% 0.0405 70.4)"
+        ]
+      },
+      "training-03": {
+        "role": "secondary",
+        "displayName": "Training 03",
+        "tonalRamp": [
+          "oklch(15% 0.0743 16.3)",
+          "oklch(26% 0.1287 16.3)",
+          "oklch(38% 0.1881 16.3)",
+          "oklch(49% 0.1981 16.3)",
+          "oklch(61% 0.1981 16.3)",
+          "oklch(72% 0.1981 16.3)",
+          "oklch(84% 0.1584 16.3)",
+          "oklch(95% 0.0495 16.3)"
+        ]
+      },
+      "training-04": {
+        "role": "secondary",
+        "displayName": "Training 04",
+        "tonalRamp": [
+          "oklch(15% 0.0689 43.7)",
+          "oklch(26% 0.1195 43.7)",
+          "oklch(38% 0.1746 43.7)",
+          "oklch(49% 0.1838 43.7)",
+          "oklch(61% 0.1838 43.7)",
+          "oklch(72% 0.1838 43.7)",
+          "oklch(84% 0.1471 43.7)",
+          "oklch(95% 0.0460 43.7)"
+        ]
+      },
+      "training-05": {
+        "role": "secondary",
+        "displayName": "Training 05",
+        "tonalRamp": [
+          "oklch(15% 0.0611 19.0)",
+          "oklch(26% 0.1058 19.0)",
+          "oklch(38% 0.1547 19.0)",
+          "oklch(49% 0.1628 19.0)",
+          "oklch(61% 0.1628 19.0)",
+          "oklch(72% 0.1628 19.0)",
+          "oklch(84% 0.1303 19.0)",
+          "oklch(95% 0.0407 19.0)"
+        ]
+      },
+      "training-06": {
+        "role": "secondary",
+        "displayName": "Training 06",
+        "tonalRamp": [
+          "oklch(15% 0.0571 89.1)",
+          "oklch(26% 0.0989 89.1)",
+          "oklch(38% 0.1446 89.1)",
+          "oklch(49% 0.1522 89.1)",
+          "oklch(61% 0.1522 89.1)",
+          "oklch(72% 0.1522 89.1)",
+          "oklch(84% 0.1217 89.1)",
+          "oklch(95% 0.0380 89.1)"
+        ]
+      },
+      "powers-01": {
+        "role": "secondary",
+        "displayName": "Powers 01",
+        "tonalRamp": [
+          "oklch(15% 0.0727 257.8)",
+          "oklch(26% 0.1260 257.8)",
+          "oklch(38% 0.1841 257.8)",
+          "oklch(49% 0.1938 257.8)",
+          "oklch(61% 0.1938 257.8)",
+          "oklch(72% 0.1938 257.8)",
+          "oklch(84% 0.1550 257.8)",
+          "oklch(95% 0.0484 257.8)"
+        ]
+      },
+      "powers-02": {
+        "role": "secondary",
+        "displayName": "Powers 02",
+        "tonalRamp": [
+          "oklch(15% 0.0450 219.7)",
+          "oklch(26% 0.0780 219.7)",
+          "oklch(38% 0.1140 219.7)",
+          "oklch(49% 0.1200 219.7)",
+          "oklch(61% 0.1200 219.7)",
+          "oklch(72% 0.1200 219.7)",
+          "oklch(84% 0.0960 219.7)",
+          "oklch(95% 0.0300 219.7)"
+        ]
+      },
+      "powers-03": {
+        "role": "secondary",
+        "displayName": "Powers 03",
+        "tonalRamp": [
+          "oklch(15% 0.0879 282.2)",
+          "oklch(26% 0.1524 282.2)",
+          "oklch(38% 0.2228 282.2)",
+          "oklch(49% 0.2345 282.2)",
+          "oklch(61% 0.2345 282.2)",
+          "oklch(72% 0.2345 282.2)",
+          "oklch(84% 0.1876 282.2)",
+          "oklch(95% 0.0586 282.2)"
+        ]
+      },
+      "powers-04": {
+        "role": "secondary",
+        "displayName": "Powers 04",
+        "tonalRamp": [
+          "oklch(15% 0.0631 263.3)",
+          "oklch(26% 0.1093 263.3)",
+          "oklch(38% 0.1598 263.3)",
+          "oklch(49% 0.1682 263.3)",
+          "oklch(61% 0.1682 263.3)",
+          "oklch(72% 0.1682 263.3)",
+          "oklch(84% 0.1345 263.3)",
+          "oklch(95% 0.0420 263.3)"
+        ]
+      },
+      "powers-05": {
+        "role": "secondary",
+        "displayName": "Powers 05",
+        "tonalRamp": [
+          "oklch(15% 0.0380 226.4)",
+          "oklch(26% 0.0659 226.4)",
+          "oklch(38% 0.0963 226.4)",
+          "oklch(49% 0.1014 226.4)",
+          "oklch(61% 0.1014 226.4)",
+          "oklch(72% 0.1014 226.4)",
+          "oklch(84% 0.0811 226.4)",
+          "oklch(95% 0.0253 226.4)"
+        ]
+      },
+      "powers-06": {
+        "role": "secondary",
+        "displayName": "Powers 06",
+        "tonalRamp": [
+          "oklch(15% 0.0863 297.0)",
+          "oklch(26% 0.1495 297.0)",
+          "oklch(38% 0.2185 297.0)",
+          "oklch(49% 0.2300 297.0)",
+          "oklch(61% 0.2300 297.0)",
+          "oklch(72% 0.2300 297.0)",
+          "oklch(84% 0.1840 297.0)",
+          "oklch(95% 0.0575 297.0)"
+        ]
+      },
+      "awakenings-01": {
+        "role": "secondary",
+        "displayName": "Awakenings 01",
+        "tonalRamp": [
+          "oklch(15% 0.0981 310.8)",
+          "oklch(26% 0.1700 310.8)",
+          "oklch(38% 0.2484 310.8)",
+          "oklch(49% 0.2615 310.8)",
+          "oklch(61% 0.2615 310.8)",
+          "oklch(72% 0.2615 310.8)",
+          "oklch(84% 0.2092 310.8)",
+          "oklch(95% 0.0654 310.8)"
+        ]
+      },
+      "awakenings-02": {
+        "role": "secondary",
+        "displayName": "Awakenings 02",
+        "tonalRamp": [
+          "oklch(15% 0.0923 344.7)",
+          "oklch(26% 0.1600 344.7)",
+          "oklch(38% 0.2339 344.7)",
+          "oklch(49% 0.2462 344.7)",
+          "oklch(61% 0.2462 344.7)",
+          "oklch(72% 0.2462 344.7)",
+          "oklch(84% 0.1969 344.7)",
+          "oklch(95% 0.0615 344.7)"
+        ]
+      },
+      "awakenings-03": {
+        "role": "secondary",
+        "displayName": "Awakenings 03",
+        "tonalRamp": [
+          "oklch(15% 0.0762 292.9)",
+          "oklch(26% 0.1321 292.9)",
+          "oklch(38% 0.1930 292.9)",
+          "oklch(49% 0.2032 292.9)",
+          "oklch(61% 0.2032 292.9)",
+          "oklch(72% 0.2032 292.9)",
+          "oklch(84% 0.1625 292.9)",
+          "oklch(95% 0.0508 292.9)"
+        ]
+      },
+      "awakenings-04": {
+        "role": "secondary",
+        "displayName": "Awakenings 04",
+        "tonalRamp": [
+          "oklch(15% 0.0988 320.0)",
+          "oklch(26% 0.1713 320.0)",
+          "oklch(38% 0.2504 320.0)",
+          "oklch(49% 0.2636 320.0)",
+          "oklch(61% 0.2636 320.0)",
+          "oklch(72% 0.2636 320.0)",
+          "oklch(84% 0.2109 320.0)",
+          "oklch(95% 0.0659 320.0)"
+        ]
+      },
+      "awakenings-05": {
+        "role": "secondary",
+        "displayName": "Awakenings 05",
+        "tonalRamp": [
+          "oklch(15% 0.0897 302.3)",
+          "oklch(26% 0.1555 302.3)",
+          "oklch(38% 0.2273 302.3)",
+          "oklch(49% 0.2393 302.3)",
+          "oklch(61% 0.2393 302.3)",
+          "oklch(72% 0.2393 302.3)",
+          "oklch(84% 0.1914 302.3)",
+          "oklch(95% 0.0598 302.3)"
+        ]
+      },
+      "awakenings-06": {
+        "role": "secondary",
+        "displayName": "Awakenings 06",
+        "tonalRamp": [
+          "oklch(15% 0.0817 1.5)",
+          "oklch(26% 0.1416 1.5)",
+          "oklch(38% 0.2069 1.5)",
+          "oklch(49% 0.2178 1.5)",
+          "oklch(61% 0.2178 1.5)",
+          "oklch(72% 0.2178 1.5)",
+          "oklch(84% 0.1742 1.5)",
+          "oklch(95% 0.0544 1.5)"
+        ]
+      },
+      "fx-common": {
+        "role": "secondary",
+        "displayName": "Fx Common",
+        "tonalRamp": [
+          "oklch(15% 0.0762 26.0)",
+          "oklch(26% 0.1321 26.0)",
+          "oklch(38% 0.1931 26.0)",
+          "oklch(49% 0.2032 26.0)",
+          "oklch(61% 0.2032 26.0)",
+          "oklch(72% 0.2032 26.0)",
+          "oklch(84% 0.1626 26.0)",
+          "oklch(95% 0.0508 26.0)"
+        ]
+      },
+      "fx-uncommon": {
+        "role": "secondary",
+        "displayName": "Fx Uncommon",
+        "tonalRamp": [
+          "oklch(15% 0.0862 141.3)",
+          "oklch(26% 0.1494 141.3)",
+          "oklch(38% 0.2183 141.3)",
+          "oklch(49% 0.2298 141.3)",
+          "oklch(61% 0.2298 141.3)",
+          "oklch(72% 0.2298 141.3)",
+          "oklch(84% 0.1839 141.3)",
+          "oklch(95% 0.0575 141.3)"
+        ]
+      },
+      "fx-rare": {
+        "role": "secondary",
+        "displayName": "Fx Rare",
+        "tonalRamp": [
+          "oklch(15% 0.0516 215.3)",
+          "oklch(26% 0.0895 215.3)",
+          "oklch(38% 0.1308 215.3)",
+          "oklch(49% 0.1377 215.3)",
+          "oklch(61% 0.1377 215.3)",
+          "oklch(72% 0.1377 215.3)",
+          "oklch(84% 0.1102 215.3)",
+          "oklch(95% 0.0344 215.3)"
+        ]
+      },
+      "fx-epic": {
+        "role": "secondary",
+        "displayName": "Fx Epic",
+        "tonalRamp": [
+          "oklch(15% 0.0907 339.7)",
+          "oklch(26% 0.1572 339.7)",
+          "oklch(38% 0.2298 339.7)",
+          "oklch(49% 0.2419 339.7)",
+          "oklch(61% 0.2419 339.7)",
+          "oklch(72% 0.2419 339.7)",
+          "oklch(84% 0.1935 339.7)",
+          "oklch(95% 0.0605 339.7)"
+        ]
+      },
+      "fx-legendary": {
+        "role": "secondary",
+        "displayName": "Fx Legendary",
+        "tonalRamp": [
+          "oklch(15% 0.0619 80.2)",
+          "oklch(26% 0.1073 80.2)",
+          "oklch(38% 0.1568 80.2)",
+          "oklch(49% 0.1651 80.2)",
+          "oklch(61% 0.1651 80.2)",
+          "oklch(72% 0.1651 80.2)",
+          "oklch(84% 0.1321 80.2)",
+          "oklch(95% 0.0413 80.2)"
+        ]
+      },
+      "fx-mythic": {
+        "role": "secondary",
+        "displayName": "Fx Mythic",
+        "tonalRamp": [
+          "oklch(15% 0.0908 304.3)",
+          "oklch(26% 0.1573 304.3)",
+          "oklch(38% 0.2300 304.3)",
+          "oklch(49% 0.2421 304.3)",
+          "oklch(61% 0.2421 304.3)",
+          "oklch(72% 0.2421 304.3)",
+          "oklch(84% 0.1936 304.3)",
+          "oklch(95% 0.0605 304.3)"
+        ]
+      },
+      "fx-divine": {
+        "role": "secondary",
+        "displayName": "Fx Divine",
+        "tonalRamp": [
+          "oklch(15% 0.0337 90.2)",
+          "oklch(26% 0.0585 90.2)",
+          "oklch(38% 0.0855 90.2)",
+          "oklch(49% 0.0900 90.2)",
+          "oklch(61% 0.0900 90.2)",
+          "oklch(72% 0.0900 90.2)",
+          "oklch(84% 0.0720 90.2)",
+          "oklch(95% 0.0225 90.2)"
+        ]
+      },
+      "fx-multiversal": {
+        "role": "secondary",
+        "displayName": "Fx Multiversal",
+        "tonalRamp": [
+          "oklch(15% 0.0645 269.2)",
+          "oklch(26% 0.1119 269.2)",
+          "oklch(38% 0.1635 269.2)",
+          "oklch(49% 0.1721 269.2)",
+          "oklch(61% 0.1721 269.2)",
+          "oklch(72% 0.1721 269.2)",
+          "oklch(84% 0.1377 269.2)",
+          "oklch(95% 0.0430 269.2)"
+        ]
+      },
+      "fx-outerversal": {
+        "role": "secondary",
+        "displayName": "Fx Outerversal",
+        "tonalRamp": [
+          "oklch(15% 0.0333 211.9)",
+          "oklch(26% 0.0577 211.9)",
+          "oklch(38% 0.0844 211.9)",
+          "oklch(49% 0.0888 211.9)",
+          "oklch(61% 0.0888 211.9)",
+          "oklch(72% 0.0888 211.9)",
+          "oklch(84% 0.0710 211.9)",
+          "oklch(95% 0.0222 211.9)"
+        ]
+      },
+      "fx-boundless": {
+        "role": "secondary",
+        "displayName": "Fx Boundless",
         "tonalRamp": [
           "oklch(15% 0.0000 89.9)",
           "oklch(26% 0.0000 89.9)",
@@ -85,376 +857,99 @@
           "oklch(84% 0.0000 89.9)",
           "oklch(95% 0.0000 89.9)"
         ]
-      },
-      "surface": {
-        "role": "neutral",
-        "displayName": "Surface",
-        "tonalRamp": [
-          "oklch(15% 0.0022 264.5)",
-          "oklch(26% 0.0037 264.5)",
-          "oklch(38% 0.0055 264.5)",
-          "oklch(49% 0.0057 264.5)",
-          "oklch(61% 0.0057 264.5)",
-          "oklch(72% 0.0057 264.5)",
-          "oklch(84% 0.0046 264.5)",
-          "oklch(95% 0.0014 264.5)"
-        ]
-      },
-      "coral": {
-        "role": "primary",
-        "displayName": "Coral",
-        "tonalRamp": [
-          "oklch(15% 0.0635 32.0)",
-          "oklch(26% 0.1101 32.0)",
-          "oklch(38% 0.1609 32.0)",
-          "oklch(49% 0.1694 32.0)",
-          "oklch(61% 0.1694 32.0)",
-          "oklch(72% 0.1694 32.0)",
-          "oklch(84% 0.1355 32.0)",
-          "oklch(95% 0.0423 32.0)"
-        ]
-      },
-      "blue-hover": {
-        "role": "primary",
-        "displayName": "Blue Hover",
-        "tonalRamp": [
-          "oklch(15% 0.0430 266.5)",
-          "oklch(26% 0.0745 266.5)",
-          "oklch(38% 0.1089 266.5)",
-          "oklch(49% 0.1146 266.5)",
-          "oklch(61% 0.1146 266.5)",
-          "oklch(72% 0.1146 266.5)",
-          "oklch(84% 0.0917 266.5)",
-          "oklch(95% 0.0287 266.5)"
-        ]
-      },
-      "control-border": {
-        "role": "neutral",
-        "displayName": "Control Border",
-        "tonalRamp": [
-          "oklch(15% 0.0115 264.4)",
-          "oklch(26% 0.0199 264.4)",
-          "oklch(38% 0.0290 264.4)",
-          "oklch(49% 0.0306 264.4)",
-          "oklch(61% 0.0306 264.4)",
-          "oklch(72% 0.0306 264.4)",
-          "oklch(84% 0.0245 264.4)",
-          "oklch(95% 0.0076 264.4)"
-        ]
-      },
-      "secondary-hover": {
-        "role": "neutral",
-        "displayName": "Secondary Hover",
-        "tonalRamp": [
-          "oklch(15% 0.0048 266.7)",
-          "oklch(26% 0.0083 266.7)",
-          "oklch(38% 0.0122 266.7)",
-          "oklch(49% 0.0128 266.7)",
-          "oklch(61% 0.0128 266.7)",
-          "oklch(72% 0.0128 266.7)",
-          "oklch(84% 0.0102 266.7)",
-          "oklch(95% 0.0032 266.7)"
-        ]
-      },
-      "result-bg": {
-        "role": "secondary",
-        "displayName": "Result Bg",
-        "tonalRamp": [
-          "oklch(15% 0.0065 159.1)",
-          "oklch(26% 0.0113 159.1)",
-          "oklch(38% 0.0165 159.1)",
-          "oklch(49% 0.0174 159.1)",
-          "oklch(61% 0.0174 159.1)",
-          "oklch(72% 0.0174 159.1)",
-          "oklch(84% 0.0139 159.1)",
-          "oklch(95% 0.0043 159.1)"
-        ]
-      },
-      "result-text": {
-        "role": "secondary",
-        "displayName": "Result Text",
-        "tonalRamp": [
-          "oklch(15% 0.0230 158.5)",
-          "oklch(26% 0.0398 158.5)",
-          "oklch(38% 0.0581 158.5)",
-          "oklch(49% 0.0612 158.5)",
-          "oklch(61% 0.0612 158.5)",
-          "oklch(72% 0.0612 158.5)",
-          "oklch(84% 0.0490 158.5)",
-          "oklch(95% 0.0153 158.5)"
-        ]
-      },
-      "tag-bg": {
-        "role": "secondary",
-        "displayName": "Tag Bg",
-        "tonalRamp": [
-          "oklch(15% 0.0043 264.5)",
-          "oklch(26% 0.0075 264.5)",
-          "oklch(38% 0.0110 264.5)",
-          "oklch(49% 0.0116 264.5)",
-          "oklch(61% 0.0116 264.5)",
-          "oklch(72% 0.0116 264.5)",
-          "oklch(84% 0.0092 264.5)",
-          "oklch(95% 0.0029 264.5)"
-        ]
-      },
-      "tag-text": {
-        "role": "secondary",
-        "displayName": "Tag Text",
-        "tonalRamp": [
-          "oklch(15% 0.0236 261.6)",
-          "oklch(26% 0.0409 261.6)",
-          "oklch(38% 0.0597 261.6)",
-          "oklch(49% 0.0629 261.6)",
-          "oklch(61% 0.0629 261.6)",
-          "oklch(72% 0.0629 261.6)",
-          "oklch(84% 0.0503 261.6)",
-          "oklch(95% 0.0157 261.6)"
-        ]
-      },
-      "wheel-01": {
-        "role": "secondary",
-        "displayName": "Wheel 01",
-        "tonalRamp": [
-          "oklch(15% 0.0294 264.7)",
-          "oklch(26% 0.0510 264.7)",
-          "oklch(38% 0.0745 264.7)",
-          "oklch(49% 0.0785 264.7)",
-          "oklch(61% 0.0785 264.7)",
-          "oklch(72% 0.0785 264.7)",
-          "oklch(84% 0.0628 264.7)",
-          "oklch(95% 0.0196 264.7)"
-        ]
-      },
-      "wheel-02": {
-        "role": "secondary",
-        "displayName": "Wheel 02",
-        "tonalRamp": [
-          "oklch(15% 0.0240 302.3)",
-          "oklch(26% 0.0417 302.3)",
-          "oklch(38% 0.0609 302.3)",
-          "oklch(49% 0.0641 302.3)",
-          "oklch(61% 0.0641 302.3)",
-          "oklch(72% 0.0641 302.3)",
-          "oklch(84% 0.0513 302.3)",
-          "oklch(95% 0.0160 302.3)"
-        ]
-      },
-      "wheel-03": {
-        "role": "secondary",
-        "displayName": "Wheel 03",
-        "tonalRamp": [
-          "oklch(15% 0.0238 166.4)",
-          "oklch(26% 0.0412 166.4)",
-          "oklch(38% 0.0602 166.4)",
-          "oklch(49% 0.0633 166.4)",
-          "oklch(61% 0.0633 166.4)",
-          "oklch(72% 0.0633 166.4)",
-          "oklch(84% 0.0507 166.4)",
-          "oklch(95% 0.0158 166.4)"
-        ]
-      },
-      "wheel-04": {
-        "role": "secondary",
-        "displayName": "Wheel 04",
-        "tonalRamp": [
-          "oklch(15% 0.0430 92.1)",
-          "oklch(26% 0.0745 92.1)",
-          "oklch(38% 0.1089 92.1)",
-          "oklch(49% 0.1146 92.1)",
-          "oklch(61% 0.1146 92.1)",
-          "oklch(72% 0.1146 92.1)",
-          "oklch(84% 0.0917 92.1)",
-          "oklch(95% 0.0286 92.1)"
-        ]
-      },
-      "wheel-05": {
-        "role": "secondary",
-        "displayName": "Wheel 05",
-        "tonalRamp": [
-          "oklch(15% 0.0284 37.1)",
-          "oklch(26% 0.0492 37.1)",
-          "oklch(38% 0.0719 37.1)",
-          "oklch(49% 0.0757 37.1)",
-          "oklch(61% 0.0757 37.1)",
-          "oklch(72% 0.0757 37.1)",
-          "oklch(84% 0.0605 37.1)",
-          "oklch(95% 0.0189 37.1)"
-        ]
-      },
-      "wheel-06": {
-        "role": "secondary",
-        "displayName": "Wheel 06",
-        "tonalRamp": [
-          "oklch(15% 0.0238 203.6)",
-          "oklch(26% 0.0412 203.6)",
-          "oklch(38% 0.0602 203.6)",
-          "oklch(49% 0.0634 203.6)",
-          "oklch(61% 0.0634 203.6)",
-          "oklch(72% 0.0634 203.6)",
-          "oklch(84% 0.0507 203.6)",
-          "oklch(95% 0.0158 203.6)"
-        ]
-      },
-      "wheel-07": {
-        "role": "secondary",
-        "displayName": "Wheel 07",
-        "tonalRamp": [
-          "oklch(15% 0.0189 271.5)",
-          "oklch(26% 0.0327 271.5)",
-          "oklch(38% 0.0478 271.5)",
-          "oklch(49% 0.0503 271.5)",
-          "oklch(61% 0.0503 271.5)",
-          "oklch(72% 0.0503 271.5)",
-          "oklch(84% 0.0403 271.5)",
-          "oklch(95% 0.0126 271.5)"
-        ]
-      },
-      "wheel-08": {
-        "role": "secondary",
-        "displayName": "Wheel 08",
-        "tonalRamp": [
-          "oklch(15% 0.0223 339.7)",
-          "oklch(26% 0.0387 339.7)",
-          "oklch(38% 0.0566 339.7)",
-          "oklch(49% 0.0596 339.7)",
-          "oklch(61% 0.0596 339.7)",
-          "oklch(72% 0.0596 339.7)",
-          "oklch(84% 0.0477 339.7)",
-          "oklch(95% 0.0149 339.7)"
-        ]
-      },
-      "wheel-09": {
-        "role": "secondary",
-        "displayName": "Wheel 09",
-        "tonalRamp": [
-          "oklch(15% 0.0348 129.0)",
-          "oklch(26% 0.0604 129.0)",
-          "oklch(38% 0.0883 129.0)",
-          "oklch(49% 0.0929 129.0)",
-          "oklch(61% 0.0929 129.0)",
-          "oklch(72% 0.0929 129.0)",
-          "oklch(84% 0.0743 129.0)",
-          "oklch(95% 0.0232 129.0)"
-        ]
-      },
-      "wheel-10": {
-        "role": "secondary",
-        "displayName": "Wheel 10",
-        "tonalRamp": [
-          "oklch(15% 0.0285 69.8)",
-          "oklch(26% 0.0495 69.8)",
-          "oklch(38% 0.0723 69.8)",
-          "oklch(49% 0.0761 69.8)",
-          "oklch(61% 0.0761 69.8)",
-          "oklch(72% 0.0761 69.8)",
-          "oklch(84% 0.0609 69.8)",
-          "oklch(95% 0.0190 69.8)"
-        ]
-      },
-      "wheel-11": {
-        "role": "secondary",
-        "displayName": "Wheel 11",
-        "tonalRamp": [
-          "oklch(15% 0.0168 234.6)",
-          "oklch(26% 0.0290 234.6)",
-          "oklch(38% 0.0424 234.6)",
-          "oklch(49% 0.0447 234.6)",
-          "oklch(61% 0.0447 234.6)",
-          "oklch(72% 0.0447 234.6)",
-          "oklch(84% 0.0357 234.6)",
-          "oklch(95% 0.0112 234.6)"
-        ]
-      },
-      "wheel-12": {
-        "role": "secondary",
-        "displayName": "Wheel 12",
-        "tonalRamp": [
-          "oklch(15% 0.0164 84.6)",
-          "oklch(26% 0.0284 84.6)",
-          "oklch(38% 0.0415 84.6)",
-          "oklch(49% 0.0437 84.6)",
-          "oklch(61% 0.0437 84.6)",
-          "oklch(72% 0.0437 84.6)",
-          "oklch(84% 0.0350 84.6)",
-          "oklch(95% 0.0109 84.6)"
-        ]
       }
     },
     "typographyMeta": {
       "body": {
         "displayName": "Body",
-        "purpose": "Body text and inherited control stack; not a prescribed display font."
+        "purpose": "Inherited local sans-serif stack; no webfont."
       },
-      "secondary": {
-        "displayName": "Secondary",
-        "purpose": "Explanations and probability metadata."
+      "heading": {
+        "displayName": "Category heading",
+        "purpose": "Compact wheel title; inherited system face is a recorded limitation, not a prescribed display identity."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Small section headings."
-      },
-      "headline": {
-        "displayName": "Headline",
-        "purpose": "General section hierarchy."
+      "result": {
+        "displayName": "Current result",
+        "purpose": "Immediate outcome under the category."
       },
       "action": {
-        "displayName": "Action",
-        "purpose": "Primary and secondary buttons."
+        "displayName": "Spinner action",
+        "purpose": "Spin and Auto forge controls."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Quiet text tabs."
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Tabular probabilities and supplementary labels."
+      },
+      "label": {
+        "displayName": "Field label",
+        "purpose": "Origin-setting controls."
       }
     },
     "shadows": [
       {
-        "name": "rules-dialog",
-        "value": "0 18px 65px #18233d33",
-        "purpose": "Rules dialog box-shadow."
+        "name": "dialog",
+        "value": "0 18px 65px #0009",
+        "purpose": "Floating rules/settings dialog."
       },
       {
         "name": "toast",
-        "value": "0 8px 24px #18233d25",
-        "purpose": "Floating status feedback box-shadow."
+        "value": "0 8px 24px #0008",
+        "purpose": "Transient light status surface."
       },
       {
-        "name": "wheel-pointer",
-        "value": "drop-shadow(0 2px 0 white)",
-        "purpose": "Pointer filter separating coral from wheel segments."
+        "name": "pointer",
+        "value": "drop-shadow(0 2px 2px #000)",
+        "purpose": "Separate the white pointer from the wheel face."
       }
     ],
     "motion": [
       {
         "name": "button-background",
         "value": "background-color .12s",
-        "purpose": "Button hover transition; disabled under reduced motion."
+        "purpose": "Hover fill; disabled under reduced motion."
       },
       {
         "name": "toast-position",
         "value": "transform .2s",
-        "purpose": "Toast moves from translateY(-8px) to translateY(0). Reduced motion removes transition."
-      },
-      {
-        "name": "rare-reveal",
-        "value": "1.5s ease-out",
-        "purpose": "Result background moves from #ffe19a at 0% and 25% to #e6f3eb at 100%; removed under reduced motion."
+        "purpose": "Transient toast translation; disabled under reduced motion."
       },
       {
         "name": "wheel-manual",
         "value": "2400ms",
-        "purpose": "Manual spin duration."
+        "purpose": "Retained game spin timing; not the deferred choreography redesign."
       },
       {
         "name": "wheel-auto",
         "value": "850ms",
-        "purpose": "Automatic spin duration."
+        "purpose": "Retained automatic spin timing."
       },
       {
         "name": "wheel-easing",
         "value": "1-(1-t)**4",
-        "purpose": "Quartic deceleration; wheel duration becomes 0ms under reduced motion."
+        "purpose": "Quartic deceleration; zero duration under reduced motion."
+      },
+      {
+        "name": "lab-spin",
+        "value": "2200ms",
+        "purpose": "Synthetic developer spin only."
+      },
+      {
+        "name": "lab-slow",
+        "value": "0.16rad/s",
+        "purpose": "Developer slow rotation; disabled under reduced motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "compact-desktop",
+        "name": "large-wheel",
+        "value": "1600px"
+      },
+      {
+        "name": "page-gutters",
         "value": "1344px"
       },
       {
@@ -462,51 +957,216 @@
         "value": "1000px"
       },
       {
-        "name": "stacked-layout",
+        "name": "stacked-lab",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
         "value": "760px"
       }
-    ]
+    ],
+    "focus": {
+      "outline": "2px solid #b6a4ff",
+      "offset": "4px"
+    },
+    "wheelFX": {
+      "source": "src/wheel-fx-registry.js",
+      "probabilityBasis": "Conditional probability within the eligible pool; independent of character strength and complete-path rarity.",
+      "tiers": [
+        {
+          "id": "common",
+          "colorToken": "fx-common",
+          "kind": "flat",
+          "maxProbability": null,
+          "particlesPerSecond": 0
+        },
+        {
+          "id": "uncommon",
+          "colorToken": "fx-uncommon",
+          "kind": "bright",
+          "maxProbability": 0.18,
+          "particlesPerSecond": 0
+        },
+        {
+          "id": "rare",
+          "colorToken": "fx-rare",
+          "kind": "shimmer",
+          "maxProbability": 0.08,
+          "particlesPerSecond": 5
+        },
+        {
+          "id": "epic",
+          "colorToken": "fx-epic",
+          "kind": "pulse",
+          "maxProbability": 0.04,
+          "particlesPerSecond": 7
+        },
+        {
+          "id": "legendary",
+          "colorToken": "fx-legendary",
+          "kind": "flame",
+          "maxProbability": 0.02,
+          "particlesPerSecond": 16
+        },
+        {
+          "id": "mythic",
+          "colorToken": "fx-mythic",
+          "kind": "pressure",
+          "maxProbability": 0.01,
+          "particlesPerSecond": 10
+        },
+        {
+          "id": "divine",
+          "colorToken": "fx-divine",
+          "kind": "rays",
+          "maxProbability": 0.005,
+          "particlesPerSecond": 8
+        },
+        {
+          "id": "multiversal",
+          "colorToken": "fx-multiversal",
+          "kind": "vortex",
+          "maxProbability": 0.002,
+          "particlesPerSecond": 14
+        },
+        {
+          "id": "outerversal",
+          "colorToken": "fx-outerversal",
+          "kind": "lightning",
+          "maxProbability": 0.001,
+          "particlesPerSecond": 18
+        },
+        {
+          "id": "boundless",
+          "colorToken": "fx-boundless",
+          "kind": "prism",
+          "maxProbability": 0.0002,
+          "particlesPerSecond": 20
+        }
+      ],
+      "thresholdRule": "Apply from lowest upper bound upward; common is above 0.18. Upper bounds are inclusive.",
+      "quality": {
+        "low": {
+          "particles": 48,
+          "detail": 1,
+          "dpr": 1
+        },
+        "medium": {
+          "particles": 110,
+          "detail": 2,
+          "dpr": 1.25
+        },
+        "high": {
+          "particles": 220,
+          "detail": 3,
+          "dpr": 1.5
+        },
+        "ultra": {
+          "particles": 360,
+          "detail": 4,
+          "dpr": 2
+        }
+      },
+      "defaults": {
+        "quality": "high",
+        "internal": true,
+        "external": true,
+        "intensity": 1,
+        "density": 1,
+        "auraLength": 1,
+        "glow": 1
+      },
+      "geometry": {
+        "logicalSize": 1000,
+        "faceRadius": 370,
+        "rimRadius": 387,
+        "highlightRadius": 374,
+        "labelRadius": 252,
+        "minLabeledArc": 0.07,
+        "sectorStroke": 1.4
+      },
+      "reducedMotion": "Static time sample, no particle emissions or slow rotation; redraw on resize or inspection.",
+      "pause": "Document hidden, inactive renderer, or offscreen canvas.",
+      "labIsolation": "Synthetic equal sectors and forced outcomes only at /public/fx-lab.html; no game state imports. Playground and wheel-reveal.js excluded from static production build and denied by server with developerTools false."
+    },
+    "reactionMedia": {
+      "surface": "Temporary reaction cutaways",
+      "treatments": [
+        "raw",
+        "deadpan",
+        "fried",
+        "agenda",
+        "manga",
+        "cinematic"
+      ],
+      "colors": {
+        "stage": "#08090c",
+        "common": "#b7c5da",
+        "rare": "#80eaff",
+        "legendary": "#ffd77b",
+        "mythic": "#b59aff"
+      },
+      "maxWidth": "760px",
+      "maxHeight": "94dvh",
+      "cinematicTransitionMs": 2000,
+      "cinematicMinimumMs": 8000,
+      "reducedMotion": "Still posters; no cinematic Canvas aura.",
+      "mediaProvenance": "public/reactions/memes/provenance.json",
+      "scope": "Existing behavior retained. Revised reaction transitions remain deferred."
+    },
+    "implementationStatus": {
+      "phases": "1–4",
+      "visualApproval": "Awaiting user review",
+      "deferred": [
+        "Refined spin choreography",
+        "Final reveal design",
+        "Revised reaction transitions"
+      ],
+      "runtimeDependenciesAdded": 0,
+      "newRasterAssets": 0,
+      "notCanonized": "Inherited system font on headings remains a craft limitation; no new display-font rule is established."
+    }
   },
   "components": [
     {
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Spin and export actions.",
+      "description": "Quiet white Spin action below the wheel.",
       "html": "<button class=\"ds-primary\">Spin the wheel</button>",
-      "css": ".ds-primary{font:650 16px/1.5 'Segoe UI',system-ui,sans-serif;min-height:46px;padding:11px 22px;border-radius:6px;cursor:pointer;transition:background-color .12s;border:0;background:var(--blue,#243b87);color:white}.ds-primary:hover{background:#172b6b}.ds-primary:focus-visible{outline:3px solid #bf442e;outline-offset:4px}.ds-primary:disabled{opacity:.65;cursor:not-allowed}.ds-primary[aria-disabled=true]{cursor:wait}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+      "css": ".ds-primary{font:650 14px/1.5 'Segoe UI',system-ui,sans-serif;min-height:46px;min-width:200px;padding:11px 22px;border-radius:4px;cursor:pointer;transition:background-color .12s;border:0;background:var(--ink,#f4f4f5);color:#111114}.ds-primary:hover{background:#dcdce3}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-quiet:focus-visible{outline:2px solid #b6a4ff;outline-offset:4px}.ds-primary:disabled{opacity:.65;cursor:not-allowed}.ds-primary[aria-disabled=true]{cursor:wait}@media(max-width:760px){.ds-primary{font-size:13px;min-width:170px;padding:10px 18px}}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
     },
     {
       "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Auto forge and related actions.",
+      "description": "Dark bordered Auto forge action.",
       "html": "<button class=\"ds-secondary\">Auto forge</button>",
-      "css": ".ds-secondary{font:650 16px/1.5 'Segoe UI',system-ui,sans-serif;min-height:46px;padding:11px 22px;border-radius:6px;cursor:pointer;transition:background-color .12s;border:1px solid #aeb8cc;background:white;color:var(--ink,#18233d)}.ds-secondary:hover{background:#edf1fa}.ds-secondary:focus-visible{outline:3px solid #bf442e;outline-offset:4px}.ds-secondary:disabled{opacity:.65;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+      "css": ".ds-secondary{font:650 14px/1.5 'Segoe UI',system-ui,sans-serif;min-height:46px;padding:11px 22px;border-radius:4px;cursor:pointer;transition:background-color .12s;border:1px solid #3a3a40;background:#151518;color:#dddde4}.ds-secondary:hover{background:#252529}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-quiet:focus-visible{outline:2px solid #b6a4ff;outline-offset:4px}.ds-secondary:disabled{opacity:.65;cursor:not-allowed}@media(max-width:760px){.ds-secondary{font-size:13px;padding:10px 18px}}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
     },
     {
       "name": "Quiet action",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Inline rules and restart actions.",
+      "description": "Underlined supplementary rules and restart actions.",
       "html": "<button class=\"ds-quiet\">How it works</button>",
-      "css": ".ds-quiet{font:16px/1.5 'Segoe UI',system-ui,sans-serif;border:0;background:transparent;color:var(--blue,#243b87);text-decoration:underline;text-underline-offset:4px;padding:10px 0;cursor:pointer;transition:background-color .12s}.ds-quiet:hover{color:#12245e}.ds-quiet:focus-visible{outline:3px solid #bf442e;outline-offset:4px}.ds-quiet:disabled{opacity:.65;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-quiet{transition:none}}"
+      "css": ".ds-quiet{font:16px/1.5 'Segoe UI',system-ui,sans-serif;border:0;background:transparent;color:#d6d6dd;text-decoration:underline;text-underline-offset:4px;padding:10px 0;cursor:pointer}.ds-quiet:hover{color:#fff}.ds-primary:focus-visible,.ds-secondary:focus-visible,.ds-quiet:focus-visible{outline:2px solid #b6a4ff;outline-offset:4px}.ds-quiet:disabled{opacity:.65;cursor:not-allowed}"
     },
     {
       "name": "Labeled field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Seed and character naming controls.",
-      "html": "<label class=\"ds-field-label\" for=\"ds-seed\">Seed</label><input class=\"ds-field\" id=\"ds-seed\" placeholder=\"Replay the same rolls\">",
-      "css": ".ds-field-label{display:block;font:600 14px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink,#18233d);margin-bottom:4px}.ds-field{font:16px/1.5 'Segoe UI',system-ui,sans-serif;min-height:44px;border:1px solid #aeb8cc;border-radius:5px;background:white;color:var(--ink,#18233d);padding:8px 11px;max-width:100%;min-width:0;caret-color:var(--blue,#243b87)}.ds-field::placeholder{color:#59657a;opacity:1}.ds-field:focus-visible{outline:3px solid #bf442e;outline-offset:4px}.ds-field:disabled{color:#536077;background:#e8ecf3;border-color:#cbd2df;opacity:1}"
+      "description": "Seed field within the origin settings disclosure.",
+      "html": "<label class=\"ds-label\" for=\"ds-seed\">Seed</label><input class=\"ds-field\" id=\"ds-seed\" placeholder=\"Replay the same rolls\">",
+      "css": ".ds-label{display:block;font:600 12px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink,#f4f4f5);margin-bottom:4px}.ds-field{font:13px/1.5 'Segoe UI',system-ui,sans-serif;min-height:44px;border:1px solid #3a3a40;border-radius:4px;background:#111114;color:#eeeef2;padding:8px 11px;max-width:100%;min-width:0;caret-color:#fff}.ds-field::placeholder{color:#9999a3;opacity:1}.ds-field:focus-visible{outline:2px solid #b6a4ff;outline-offset:4px}.ds-field:disabled{background:#151518;color:#9898a2;border-color:#303036;opacity:1}"
     },
     {
-      "name": "Navigation tabs",
+      "name": "Navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "White active underline in the ink-blue header.",
+      "description": "Compact text tabs on black with a pale active underline.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Sample navigation\"><button class=\"ds-tab ds-active\">Forge</button><button class=\"ds-tab\">Collection</button><button class=\"ds-tab\">Universe codex</button></nav>",
-      "css": ".ds-nav{display:flex;gap:26px;min-height:64px;padding:0 20px;background:var(--blue,#243b87);overflow-x:auto}.ds-tab{position:relative;font:600 16px/1.5 'Segoe UI',system-ui,sans-serif;color:#e1e7ff;background:none;border:0;padding:0 2px;white-space:nowrap;cursor:pointer}.ds-tab:hover,.ds-active{color:white}.ds-active:after{content:'';height:3px;position:absolute;bottom:0;left:0;right:0;background:white}.ds-tab:focus-visible{outline:3px solid #ffd57b;outline-offset:4px}"
+      "css": ".ds-nav{display:flex;gap:26px;min-height:60px;padding:0 20px;background:#000;overflow-x:auto}.ds-tab{position:relative;font:500 13px/1.5 'Segoe UI',system-ui,sans-serif;color:#9999a3;background:none;border:0;padding:0 2px;white-space:nowrap;cursor:pointer}.ds-tab:hover,.ds-active{color:#fff}.ds-active:after{content:'';height:2px;position:absolute;bottom:0;left:0;right:0;background:#e5e5ea}.ds-tab:focus-visible{outline:2px solid #b6a4ff;outline-offset:4px}@media(max-width:760px){.ds-nav{gap:20px;min-height:42px}.ds-tab{font-size:11px}}"
     },
     {
       "name": "Affinity tag",
@@ -514,70 +1174,66 @@
       "refersTo": "tag",
       "description": "Noninteractive character affinity label.",
       "html": "<span class=\"ds-tag\">Ki</span>",
-      "css": ".ds-tag{display:inline-block;font:13px/1.5 'Segoe UI',system-ui,sans-serif;background:#edf1f9;color:#334668;padding:3px 7px;border-radius:3px}"
+      "css": ".ds-tag{display:inline-block;font:13px/1.5 'Segoe UI',system-ui,sans-serif;background:#22212c;color:#d1c9ed;padding:3px 7px;border-radius:3px}"
     },
     {
-      "name": "Last roll",
+      "name": "Current result",
       "kind": "custom",
       "refersTo": "result",
-      "description": "Outcome feedback with an explicit chance.",
-      "html": "<div class=\"ds-result\"><small>Last roll</small><strong>Dragon Ball</strong><span>8.33% chance</span></div>",
-      "css": ".ds-result{font:16px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--ink,#18233d);background:#e6f3eb;padding:18px;margin-bottom:18px}.ds-result small{display:block;font-size:14px;color:#315b44;margin-bottom:6px}.ds-result strong{display:block;font-size:26px;line-height:1.2;letter-spacing:-.02em}.ds-result span{display:block;font-size:14px;color:#315b44;margin-top:10px;font-variant-numeric:tabular-nums}"
+      "description": "Centered result immediately below the category heading, with explicit odds.",
+      "html": "<div class=\"ds-result\"><strong>Dragon Ball</strong><span>8.33% chance</span></div>",
+      "css": ".ds-result{font:16px/1.5 'Segoe UI',system-ui,sans-serif;text-align:center;background:transparent;padding:8px 0 0;min-height:65px}.ds-result strong{display:block;font-size:27px;font-weight:650;line-height:1.2;letter-spacing:-.02em;color:var(--ink,#f4f4f5)}.ds-result span{display:block;font-size:12px;color:#a6a6b0;margin-top:5px;font-variant-numeric:tabular-nums}@media(max-width:760px){.ds-result{min-height:60px}.ds-result strong{font-size:22px}}"
     },
     {
       "name": "Saved character card",
       "kind": "card",
       "refersTo": "saved-card",
-      "description": "Flat collection surface; sample omits optional image.",
+      "description": "Flat dark collection surface; optional portrait omitted in this sample.",
       "html": "<article class=\"ds-card\"><div class=\"ds-details\"><h3>Saved character</h3><p>Character origin</p></div></article>",
-      "css": ".ds-card{font:16px/1.5 'Segoe UI',system-ui,sans-serif;background:white;color:var(--ink,#18233d)}.ds-details{padding:20px}.ds-details h3{margin:0;font-size:17px;font-weight:700;line-height:1.2}.ds-details p{margin:6px 0 0;color:var(--muted,#536077)}"
-    }
-    ,
-    {
-      "name": "Missing portrait status",
-      "kind": "custom",
-      "description": "Honest replacement when a saved generated image cannot load.",
-      "html": "<p class=\"ds-portrait-unavailable\" role=\"status\">The saved portrait could not be loaded. Your character is intact. You can copy its portrait prompt below.</p>",
-      "css": ".ds-portrait-unavailable{font:14px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--muted,#536077);background:var(--surface,#f4f6fa);padding:16px;margin:0 0 20px}"
-    },
-    {
-      "name": "Status toast",
-      "kind": "custom",
-      "description": "Bottom-right status feedback; pointer events pass through.",
-      "html": "<div class=\"ds-toast\" role=\"status\">Character complete. Saved to your collection.</div>",
-      "css": ".ds-toast{font:16px/1.5 'Segoe UI',system-ui,sans-serif;position:fixed;right:24px;bottom:24px;pointer-events:none;max-width:400px;background:var(--ink,#18233d);color:white;padding:15px 20px;border-radius:6px;z-index:20;box-shadow:0 8px 24px #18233d25;transform:translateY(0);transition:transform .2s}@media(max-width:760px){.ds-toast{left:16px;right:16px;bottom:16px;max-width:none}}@media(prefers-reduced-motion:reduce){.ds-toast{transition:none}}"
+      "css": ".ds-card{font:16px/1.5 'Segoe UI',system-ui,sans-serif;background:var(--paper,#0e0e10);color:var(--ink,#f4f4f5)}.ds-details{padding:20px}.ds-details h3{margin:0;font-size:17px;font-weight:700;line-height:1.2}.ds-details p{margin:6px 0 0;color:var(--muted,#aaaab2)}"
     }
   ],
   "narrative": {
-    "northStar": "Character-drafting workspace",
-    "overview": "A bright character-drafting workspace uses cool white surfaces, ink-blue navigation, thin dividers, and colored wheel outcomes. This is a code-led, agent-selected replacement for the dark/gold dashboard the user rejected as \"AI slop UI\"; this new look has not been approved by the user.\n\nThis record describes the active implementation in public/game.css, src/wheel.js, src/forge-view.js, src/app.js, and index.html. It is not a finish-review verdict. The old public/styles.css and public/refinements.css are unlinked legacy sources. Desktop Forge is the redesigned surface; smaller screens have basic reflow, with phone-specific refinement deferred.",
+    "northStar": "The spinning artifact",
+    "overview": "A pure-black stage gives the saturated wheel first attention. The heavy charcoal rim, small dark hub, radial white labels and quiet controls make the artifact the visual center. Rare possibilities carry their own materials and outward energy before the roll; the surrounding page stays spare.\n\nThis replaces the former bright character-drafting identity. The spinner is an Experience surface; the separate developer FX playground is an Operate surface. This record describes the implemented Phases 1–4 on desktop and phone, awaiting the user's visual approval. Refined spin choreography, final reveal design and revised reaction transitions in Phases 5–7 remain deferred.",
     "keyCharacteristics": [
-      "Flat white working areas on a cool neutral page.",
-      "Ink-blue actions and navigation, with a coral wheel pointer.",
-      "Outcome colors shared by the wheel and its textual key."
+      "Pure black around a large, centered, programmatically drawn wheel.",
+      "Saturated category palettes with local probability-based rarity effects.",
+      "Compact category heading, immediate current result and minimal controls.",
+      "Exact weighted sectors, inspectable names and explicit probabilities.",
+      "Static reduced-motion presentation and bounded rendering work."
     ],
     "rules": [
       {
-        "name": "The Shared Outcome Key Rule",
-        "body": "A wheel sector and its outcome-list swatch use the same indexed color. Text and chance remain visible independently of that color.",
+        "name": "The Local Energy Rule",
+        "body": "Rarity energy belongs to its originating sector. Keep the black stage clear of a permanent whole-wheel halo.",
         "section": "colors"
       },
       {
-        "name": "The Flat Workspace Rule",
-        "body": "Working surfaces use white fill and dividing lines. Floating feedback and the rules dialog carry the shadow treatments.",
+        "name": "The Shared Outcome Key Rule",
+        "body": "A game sector and its outcome-list swatch share the resolved category color. Names and probabilities remain available independently of color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Exact Sector Rule",
+        "body": "Every game sector occupies its eligible weight divided by total eligible weight. Display ordering may change; engine pools, outcome weights and seeded randomness do not.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do keep outcome swatches synchronized with the wheel's ordered palette.",
-      "Do retain explicit outcome names and probabilities alongside color.",
-      "Do label generated portraits distinctly from the original guide artwork.",
-      "Do respect reduced motion for wheel spins and result feedback."
+      "Do keep the stage pure black and the saturated wheel dominant.",
+      "Do preserve exact weighted sectors and a readable textual outcome list.",
+      "Do keep rarity energy local to each sector and distinguish rarity from character strength.",
+      "Do pause hidden or offscreen rendering, recycle particles and respect reduced motion.",
+      "Do retain reaction credits, Skip, Escape and opt-in sound.",
+      "Do label generated portraits distinctly from original guide artwork."
     ],
     "donts": [
-      "Don't treat the rejected dark/gold dashboard as the active design source.",
-      "Don't turn Forge's wheel-and-results composition into a rule for every surface.",
-      "Don't treat this implementation record as user approval or a completed phone design."
+      "Don't restore the obsolete light workspace palette or the former dark/gold dashboard identity.",
+      "Don't inflate tiny sectors or use the lab's equal sectors and forced results in the game.",
+      "Don't turn temporary reaction treatments into permanent page decoration.",
+      "Don't introduce generated wheel artwork or runtime dependencies for this Canvas system.",
+      "Don't treat this document as visual approval or claim that Phases 5–7 are complete."
     ]
   }
 }
