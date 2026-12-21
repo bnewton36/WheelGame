@@ -20,91 +20,11 @@
       "author": "Keith Allison",
       "url": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
-    "durability-shock": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 48
-    },
-    "repeat-shock": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/repeat-shock.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 57
-    },
-    "worst-race": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 6
-    },
-    "dog-stare": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/unhinged-memes/dog-stare.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 39
-    },
-    "confused-dog": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/unhinged-memes/confused-dog.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 66
-    },
-    "anime-scream": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/anime-agenda/anime-scream.jpg",
-      "author": "@divinewheel99",
-      "referenceVideo": "4:10",
-      "timestampSeconds": 10
-    },
-    "basketball-moon": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/anime-agenda/basketball-moon.jpg",
-      "author": "@divinewheel99",
-      "referenceVideo": "4:10",
-      "timestampSeconds": 15
-    },
-    "cat-smirk": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/cat-smirk.jpg",
-      "author": "@divinewheel99",
-      "referenceVideo": "4:10",
-      "timestampSeconds": 130
-    },
-    "celebration": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/comeback-arc/celebration.jpg",
-      "author": "@divinewheel99",
-      "referenceVideo": "4:10",
-      "timestampSeconds": 225
-    },
-    "silhouette": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/silhouette.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 6
-    },
-    "cosmic-character": {
-      "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 102
-    },
     "aura-silhouette": {
       "name": "User-provided media; third-party rights unverified",
-      "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-      "author": "@wheel.of.luck",
-      "referenceVideo": "2:05",
-      "timestampSeconds": 6,
-      "changes": "Isolated alpha matte; background and overlaid text removed. Original Canvas lightning and eye glow added during playback."
+      "source": "Alpha matte cut from a supplied video frame; background, overlaid text and platform marks removed",
+      "changes": "Isolated black silhouette. Original Canvas lightning and eye glow added during playback."
     }
   },
-  "notes": "Misnamed cat/dog/basketball ZIP files show wheels. Animals and basketball sourced separately. No generated expression pack ships. GIF/WebM files are camera edits of stills, not recovered source clips. CSS manga treatment is not a licensed manga panel."
+  "notes": "The supplied frames that carried platform watermarks were removed. The cat, dog and basketball images are from Wikimedia Commons."
 }

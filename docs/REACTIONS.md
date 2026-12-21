@@ -1,6 +1,6 @@
 # FATEBOUND reaction library
 
-Open **Reactions on > Reaction studio**. There are **63 media choices in 12 categories**, including the 11 distinct images supplied in chat and the ZIP frames. Every category has multiple assets. No generated expression pack ships. Sound starts off; Escape or **Skip reaction** ends any edit immediately. Reduced motion always uses still posters and disables camera movement, shake and Canvas effects.
+Open **Reactions on > Reaction studio**. There are **53 media choices in 12 categories**, built from the 11 distinct images supplied in chat and three credited Wikimedia photographs. Every category has multiple assets. No generated expression pack ships. Sound starts off; Escape or **Skip reaction** ends any edit immediately. Reduced motion always uses still posters and disables camera movement, shake and Canvas effects.
 
 The original images remain deliberately varied: compressed screenshots, human reactions, animals and NBA photography. The supplied crying-face duplicate is deduplicated. Six standalone images retain their original bytes; five collage panels are cropped without retouching. These contribute 27 category-specific choices. Source records and hashes are in public/reactions/user/provenance.json.
 
@@ -106,18 +106,16 @@ Missing clips fall back to their poster; missing images end the reaction; blocke
 | `memes/cat-stare.jpg` | Rosendahl, [Cat with staring eyes](https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg) | Public domain; Wikimedia 500px preview. |
 | `memes/dog-side-eye.jpg` | Lee Riley, [Poodle eating Blue Bell ice cream](https://commons.wikimedia.org/wiki/File:Poodle_eating_Blue_Bell_ice_cream.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); Wikimedia 250px preview. |
 | `memes/lebron.jpg` | Keith Allison, [LeBron James](https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/); Wikimedia 500px preview. |
-| Other `memes/*.jpg` | User-supplied `FATEBOUND-reaction-packs.zip`; attributed in frames to @wheel.of.luck / @divinewheel99 | User requested these frames be used. Third-party rights remain unverified. Original captions, UI and attribution are retained. |
 | `user/*.png` | User-uploaded reaction images and five extracted collage panels | Supplied for this project; third-party rights unverified. Six originals are byte-preserved. No identities or creator credits inferred from faces. Source hashes and crop coordinates are recorded in `user/provenance.json`. |
 | `*.gif`, `*.webm` | Camera-motion edits of the corresponding still image | Cropped by no more than the small camera movement; source attribution remains in the frame or adjacent credit. These are not recovered source-video segments. |
 | `public/reactions/*.wav` | Original synthesized FATEBOUND stings | No samples or third-party music. |
-| `memes/aura-silhouette.png` | Alpha matte isolated from the supplied `negative-aura/worst-race.jpg` frame, attributed to @wheel.of.luck | User-supplied, third-party rights unverified; background and overlaid text removed for the silhouette. |
+| `memes/aura-silhouette.png` | Alpha matte cut from a supplied video frame | User-supplied, third-party rights unverified. Only the black silhouette is kept: the background, overlaid text and platform marks are removed. |
 | Cinematic lightning, energy rings and glowing eyes | Original Canvas effects in `src/reaction-aura.js` | Code-authored animation around the supplied silhouette; no generated expression illustrations. |
 
 Dog and LeBron GIF/video edits, associated captions and visual treatments are offered under their respective source CC BY-SA licenses. This applies to those creative adaptations, not to unrelated engine code. Credits do not imply the photographers, players, creators or NBA endorse FATEBOUND. See `public/reactions/memes/provenance.json` and each manifest entry for source records.
 
-The ZIP's README describes its contents as **unverified reference frames**. The user's later explicit instruction authorized using the supplied images locally; it did not establish redistribution rights. This implementation does not publish anything. Check those frames' rights before distributing a public build, or disable/replace them with cleared assets.
 
-The ZIP has misleading names: `cat-smirk`, `dog-stare`, `confused-dog`, `basketball-moon` and `anime-scream` actually show wheels. They are preserved as supplied; real cat, dog and NBA images were sourced separately. There are no extracted animal/NBA reaction GIFs or licensed manga panels in the ZIP. The `manga` style is a monochrome visual treatment. Import your own panels or clips to extend it.
+The frames in the supplied ZIP carried TikTok marks and have been removed from the game. The ZIP and `design/reaction-packs/reference-media/` are no longer tracked by git.
 
 ## Rebuilding the bundled pack
 

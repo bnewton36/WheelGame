@@ -59,43 +59,6 @@
           "preset": "freeze-frame"
         },
         {
-          "id": "disbelief-durability-shock",
-          "family": "durability-shock",
-          "src": "/public/reactions/memes/durability-shock.jpg",
-          "poster": "/public/reactions/memes/durability-shock.jpg",
-          "sound": "/public/reactions/disbelief.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied wheel screenshot showing outerversal durability",
-          "captions": [
-            "WHO LET BRO COOK",
-            "NAH WHAT THE FUCK IS {result}",
-            "{chance}. check his hard drive."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 48,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "disbelief",
-          "tags": [
-            "rare",
-            "unexpectedStory"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "screen-shake"
-        },
-        {
           "id": "user-disbelief-headset-disbelief",
           "family": "user-headset-disbelief",
           "src": "/public/reactions/user/headset-disbelief.png",
@@ -438,43 +401,6 @@
       },
       "assets": [
         {
-          "id": "terrible-worst-race",
-          "family": "worst-race",
-          "src": "/public/reactions/memes/worst-race.jpg",
-          "poster": "/public/reactions/memes/worst-race.jpg",
-          "sound": "/public/reactions/terrible.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied frame of a man laughing at a terrible character roll",
-          "captions": [
-            "GENERATIONAL FUMBLE",
-            "{result}. bro is fucking cooked.",
-            "negative aura. no refund."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 6,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "terrible",
-          "tags": [
-            "bad",
-            "negative-aura"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "grayscale-disappointment"
-        },
-        {
           "id": "terrible-dog-side-eye",
           "family": "dog-side-eye",
           "src": "/public/reactions/memes/dog-side-eye.gif",
@@ -735,43 +661,6 @@
           "preset": "golden-shockwave"
         },
         {
-          "id": "comeback-celebration",
-          "family": "celebration",
-          "src": "/public/reactions/memes/celebration.jpg",
-          "poster": "/public/reactions/memes/celebration.jpg",
-          "sound": "/public/reactions/comeback.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "manga",
-          "alt": "User-supplied wheel screenshot showing a godly weapon",
-          "captions": [
-            "{result}. the apology form is open.",
-            "WE ARE SO FUCKING BACK",
-            "I NEVER DOUBTED HIM. delete my last posts.",
-            "Remember {callback}? Yeah. Delete the fucking slander."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/comeback-arc/celebration.jpg",
-            "author": "@divinewheel99",
-            "referenceVideo": "4:10",
-            "timestampSeconds": 225,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "comeback",
-          "tags": [
-            "recovery"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "meme-cutaway"
-        },
-        {
           "id": "user-comeback-anything-possible",
           "family": "user-anything-possible",
           "src": "/public/reactions/user/anything-possible.png",
@@ -887,42 +776,6 @@
           ],
           "raceConditions": {},
           "preset": "bass-impact"
-        },
-        {
-          "id": "overpowered-cosmic-character",
-          "family": "cosmic-character",
-          "src": "/public/reactions/memes/cosmic-character.jpg",
-          "poster": "/public/reactions/memes/cosmic-character.jpg",
-          "sound": "/public/reactions/overpowered.wav",
-          "durationMs": 8000,
-          "motion": "rise",
-          "style": "cinematic",
-          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
-          "captions": [
-            "the power scalers are typing…",
-            "WHO THE FUCK BALANCED THIS",
-            "combat {combat}. your goat is getting folded."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 102,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "overpowered",
-          "tags": [
-            "powerful"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "animated-lightning"
         },
         {
           "id": "user-overpowered-unblinking-stare",
@@ -1078,43 +931,6 @@
           "preset": "freeze-frame"
         },
         {
-          "id": "contradiction-worst-race",
-          "family": "worst-race",
-          "src": "/public/reactions/memes/worst-race.jpg",
-          "poster": "/public/reactions/memes/worst-race.jpg",
-          "sound": "/public/reactions/contradiction.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied frame of a man laughing at a terrible character roll",
-          "captions": [
-            "this build was assembled in a discord argument",
-            "{gap}-POINT GAP. ALL AURA, NO FUNDAMENTALS",
-            "built like a final boss. fights like a loading screen."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 6,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "contradiction",
-          "tags": [
-            "newContradiction",
-            "crossover"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "meme-cutaway"
-        },
-        {
           "id": "user-contradiction-unblinking-stare",
           "family": "user-unblinking-stare",
           "src": "/public/reactions/user/unblinking-stare.png",
@@ -1247,43 +1063,6 @@
         ]
       },
       "assets": [
-        {
-          "id": "embarrassing-worst-race",
-          "family": "worst-race",
-          "src": "/public/reactions/memes/worst-race.jpg",
-          "poster": "/public/reactions/memes/worst-race.jpg",
-          "sound": "/public/reactions/embarrassing.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "raw",
-          "alt": "User-supplied frame of a man laughing at a terrible character roll",
-          "captions": [
-            "DELETE THE VOD",
-            "{result}. hall of fame sell job.",
-            "bro trained for twelve episodes to do THAT"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 6,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "embarrassing",
-          "tags": [
-            "miss",
-            "negative-aura"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "grayscale-disappointment"
-        },
         {
           "id": "embarrassing-dog-side-eye",
           "family": "dog-side-eye",
@@ -1517,74 +1296,6 @@
       },
       "assets": [
         {
-          "id": "aura-cosmic-character",
-          "family": "cosmic-character",
-          "src": "/public/reactions/memes/cosmic-character.jpg",
-          "poster": "/public/reactions/memes/cosmic-character.jpg",
-          "sound": "/public/reactions/aura.wav",
-          "durationMs": 8000,
-          "motion": "rise",
-          "style": "cinematic",
-          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
-          "captions": [
-            "THE ROOM WENT QUIET",
-            "AURA IS NOT A STAT. IT IS A WARNING.",
-            "NO SPEECH. NO SECOND PHASE."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 102,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "aura",
-          "tags": [],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "animated-lightning"
-        },
-        {
-          "id": "aura-silhouette",
-          "family": "worst-race",
-          "src": "/public/reactions/memes/silhouette.jpg",
-          "poster": "/public/reactions/memes/silhouette.jpg",
-          "sound": "/public/reactions/aura.wav",
-          "durationMs": 8000,
-          "motion": "rise",
-          "style": "cinematic",
-          "alt": "User-supplied silhouette and laughing reaction frame",
-          "captions": [
-            "AURA IS NOT A STAT. IT IS A WARNING.",
-            "THE ROOM WENT QUIET",
-            "NO SPEECH. NO SECOND PHASE."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/silhouette.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 6,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "aura",
-          "tags": [],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "golden-shockwave"
-        },
-        {
           "id": "aura-lebron",
           "family": "lebron",
           "src": "/public/reactions/memes/lebron.jpg",
@@ -1671,42 +1382,6 @@
         ]
       },
       "assets": [
-        {
-          "id": "streak-repeat-shock",
-          "family": "repeat-shock",
-          "src": "/public/reactions/memes/repeat-shock.jpg",
-          "poster": "/public/reactions/memes/repeat-shock.jpg",
-          "sound": "/public/reactions/streak.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied wheel screenshot showing an outerversal endurance roll",
-          "captions": [
-            "{streak} RARES. AGAIN, MOTHERFUCKER?",
-            "THE RNG ALLEGATIONS ARE NEVER GOING AWAY",
-            "the wheel is an unpaid glazer"
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/repeat-shock.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 57,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "streak",
-          "tags": [
-            "streak"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "screen-shake"
-        },
         {
           "id": "streak-lebron",
           "family": "lebron",
@@ -1888,29 +1563,29 @@
       },
       "assets": [
         {
-          "id": "broken-cosmic-character",
-          "family": "cosmic-character",
-          "src": "/public/reactions/memes/cosmic-character.jpg",
-          "poster": "/public/reactions/memes/cosmic-character.jpg",
+          "id": "broken-lebron",
+          "family": "lebron",
+          "src": "/public/reactions/memes/lebron.webm",
+          "poster": "/public/reactions/memes/lebron.jpg",
           "sound": "/public/reactions/broken.wav",
-          "durationMs": 8000,
-          "motion": "rise",
-          "style": "cinematic",
-          "alt": "User-supplied power-scaling frame with a cosmic silhouette and absurd stats",
+          "durationMs": 6000,
+          "motion": "impact",
+          "style": "agenda",
+          "alt": "LeBron James concentrating with a basketball",
           "captions": [
             "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
             "combat {combat}. power scaling has left the chat.",
             "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM"
           ],
           "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/cinematic-aura/cosmic-character.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 102,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+            "name": "CC BY-SA 2.0",
+            "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg",
+            "author": "Keith Allison",
+            "url": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "changes": "Camera-motion webm edit; source attribution retained; separate captions",
+            "derivativeLicense": "https://creativecommons.org/licenses/by-sa/2.0/"
           },
-          "mediaType": "image",
+          "mediaType": "video",
           "category": "broken",
           "tags": [
             "powerful"
@@ -1924,27 +1599,27 @@
           "preset": "cosmic-explosion"
         },
         {
-          "id": "broken-durability-shock",
-          "family": "durability-shock",
-          "src": "/public/reactions/memes/durability-shock.jpg",
-          "poster": "/public/reactions/memes/durability-shock.jpg",
+          "id": "broken-cat-stare",
+          "family": "cat-stare",
+          "src": "/public/reactions/memes/cat-stare.jpg",
+          "poster": "/public/reactions/memes/cat-stare.jpg",
           "sound": "/public/reactions/broken.wav",
           "durationMs": 8000,
-          "motion": "impact",
-          "style": "manga",
-          "alt": "User-supplied wheel screenshot showing outerversal durability",
+          "motion": "freeze",
+          "style": "fried",
+          "alt": "A gray cat staring directly at the viewer",
           "captions": [
-            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM",
             "THIS IS NOT A BUILD. THIS IS A PATCH NOTE.",
-            "combat {combat}. power scaling has left the chat."
+            "combat {combat}. power scaling has left the chat.",
+            "DOMAIN EXPANSION: UNEMPLOYED BALANCE TEAM"
           ],
           "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/insane-rng/durability-shock.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 48,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
+            "name": "Public domain",
+            "source": "https://commons.wikimedia.org/wiki/File:Cat_with_staring_eyes.jpg",
+            "author": "Rosendahl",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "changes": "Unchanged image; separate contextual captions and CSS treatment",
+            "derivativeLicense": "https://creativecommons.org/publicdomain/mark/1.0/"
           },
           "mediaType": "image",
           "category": "broken",
@@ -1957,7 +1632,7 @@
             "*"
           ],
           "raceConditions": {},
-          "preset": "animated-lightning"
+          "preset": "cosmic-explosion"
         },
         {
           "id": "user-broken-headset-disbelief",
@@ -2228,43 +1903,6 @@
           ],
           "raceConditions": {},
           "preset": "freeze-frame"
-        },
-        {
-          "id": "overconfidence-contradiction-worst-race",
-          "family": "worst-race",
-          "src": "/public/reactions/memes/worst-race.jpg",
-          "poster": "/public/reactions/memes/worst-race.jpg",
-          "sound": "/public/reactions/overconfidence.wav",
-          "durationMs": 6000,
-          "motion": "impact",
-          "style": "fried",
-          "alt": "User-supplied frame of a man laughing at a terrible character roll",
-          "captions": [
-            "Nah, I'd win.",
-            "Final boss damage. Wet paper durability.",
-            "{race} brought an ego to a durability check."
-          ],
-          "license": {
-            "name": "User-provided media; third-party rights unverified",
-            "source": "FATEBOUND-reaction-packs.zip/reference-media/negative-aura/worst-race.jpg",
-            "author": "@wheel.of.luck",
-            "referenceVideo": "2:05",
-            "timestampSeconds": 6,
-            "changes": "Unchanged image; separate contextual captions and CSS treatment"
-          },
-          "mediaType": "image",
-          "category": "overconfidence",
-          "tags": [
-            "newContradiction",
-            "crossover"
-          ],
-          "weight": 1,
-          "cooldown": 5,
-          "wheelCategories": [
-            "*"
-          ],
-          "raceConditions": {},
-          "preset": "meme-cutaway"
         }
       ]
     }

@@ -12,3 +12,7 @@ playwright-report/
 /*.mp4
 /*.mov
 /*.mkv
+
+# Supplied source frames carry platform watermarks; kept locally, not in the repo
+/FATEBOUND-reaction-packs.zip
+/design/reaction-packs/reference-media/

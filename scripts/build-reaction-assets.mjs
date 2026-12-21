@@ -3,8 +3,9 @@ import {chromium} from '@playwright/test';
 import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {gif} from './reaction-gif.mjs';
 import {mergeUserReactions} from './merge-user-reactions.mjs';
-// Frames lifted from TikTok videos that must not ship as reactions.
-const excluded=new Set(['strength-disbelief']);
+const frames=['anime-scream','basketball-moon','cat-smirk','celebration','confused-dog','cosmic-character','dog-stare','durability-shock','repeat-shock','silhouette','worst-race'];
+// Frames lifted from TikTok videos that must not ship as reactions: every supplied frame carries the platform's marks.
+const excluded=new Set(['strength-disbelief',...frames]);
 const root='public/reactions/memes';await mkdir(root,{recursive:true});
 const supplied=JSON.parse(await readFile('design/reaction-packs/manifest.json','utf8'));
 for(const asset of supplied.assets)if(!excluded.has(asset.id))await copyFile('design/reaction-packs/'+asset.referencePath,`${root}/${asset.id}.jpg`);
@@ -15,18 +16,17 @@ const cc={
  lebron:rights('CC BY-SA 2.0','https://commons.wikimedia.org/wiki/File:LeBron_James_(15849043985).jpg','Keith Allison','https://creativecommons.org/licenses/by-sa/2.0/')
 };
 for(const asset of supplied.assets)cc[asset.id]={name:'User-provided media; third-party rights unverified',source:`FATEBOUND-reaction-packs.zip/${asset.referencePath}`,author:asset.sourceVideo==='2:05'?'@wheel.of.luck':'@divinewheel99',referenceVideo:asset.sourceVideo,timestampSeconds:asset.timestampSeconds};
-cc['aura-silhouette']={...cc['worst-race'],changes:'Isolated alpha matte; background and overlaid text removed. Original Canvas lightning and eye glow added during playback.'};
 const sets={
- disbelief:[['strength-disbelief','raw'],['cat-stare','deadpan'],['durability-shock','fried']],
- lucky:[['lebron','agenda'],['strength-disbelief','fried'],['cat-stare','deadpan']],
- terrible:[['worst-race','raw'],['dog-side-eye','deadpan'],['cat-stare','fried']],
- comeback:[['lebron','agenda'],['strength-disbelief','raw'],['celebration','manga']],
- overpowered:[['strength-disbelief','raw'],['lebron','agenda'],['cosmic-character','cinematic']],
- contradiction:[['dog-side-eye','deadpan'],['cat-stare','manga'],['worst-race','fried']],
- embarrassing:[['worst-race','raw'],['dog-side-eye','fried'],['cat-stare','deadpan']],
- aura:[['cosmic-character','cinematic'],['silhouette','cinematic'],['lebron','agenda']],
- streak:[['repeat-shock','fried'],['strength-disbelief','raw'],['lebron','agenda']],
- broken:[['cosmic-character','cinematic'],['strength-disbelief','fried'],['durability-shock','manga']]
+ disbelief:[['cat-stare','deadpan']],
+ lucky:[['lebron','agenda'],['cat-stare','deadpan']],
+ terrible:[['dog-side-eye','deadpan'],['cat-stare','fried']],
+ comeback:[['lebron','agenda']],
+ overpowered:[['lebron','agenda']],
+ contradiction:[['dog-side-eye','deadpan'],['cat-stare','manga']],
+ embarrassing:[['dog-side-eye','fried'],['cat-stare','deadpan']],
+ aura:[['lebron','agenda']],
+ streak:[['lebron','agenda']],
+ broken:[['lebron','agenda'],['cat-stare','fried']]
 };
 const captions={
  disbelief:['NAH WHAT THE FUCK IS {result}','{chance}. check his hard drive.','WHO LET BRO COOK'],
@@ -44,7 +44,7 @@ const alt={'cat-stare':'A gray cat staring directly at the viewer','dog-side-eye
 const browser=await chromium.launch({channel:'msedge',headless:true});
 const page=await browser.newPage();await page.setContent('<canvas width="270" height="360"></canvas>');
 try{
- for(const [id,format] of [['worst-race','gif'],['dog-side-eye','gif'],['lebron','webm'],['cat-stare','webm']]){
+ for(const [id,format] of [['dog-side-eye','gif'],['lebron','webm'],['cat-stare','webm']]){
   const source=await readFile(`${root}/${id}.jpg`);
   const output=await page.evaluate(async({data,format})=>{
    const img=new Image();img.src=data;await img.decode();const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
@@ -56,14 +56,14 @@ try{
  }
  const manifest=JSON.parse(await readFile('data/reaction-rules.json','utf8'));
  for(const category of manifest.categories){category.assets=(sets[category.id]??sets[category.seedCategory]).map(([id,style],i)=>{
-  const ext=i===1&&['strength-disbelief','worst-race','dog-side-eye'].includes(id)?'gif':i===0&&['lebron','cat-stare'].includes(id)?'webm':'jpg';
+  const ext=i===1&&['dog-side-eye'].includes(id)?'gif':i===0&&['lebron','cat-stare'].includes(id)?'webm':'jpg';
   const lines=captions[category.id]??category.seedCaptions;
-  return {id:`${category.id}-${id}`,family:id==='silhouette'?'worst-race':id,src:`/public/reactions/memes/${id}.${ext}`,poster:`/public/reactions/memes/${id}.jpg`,sound:`/public/reactions/${category.id}.wav`,durationMs:style==='cinematic'?8000:6000,motion:style==='deadpan'?'freeze':style==='cinematic'?'rise':'impact',style,alt:alt[id],captions:[lines[i%lines.length],...lines.filter((_,j)=>j!==i)],license:{...cc[id],changes:ext==='jpg'?'Unchanged image; separate contextual captions and CSS treatment':`Camera-motion ${ext} edit; source attribution retained; separate captions`,...(cc[id].url?{derivativeLicense:cc[id].url}:{})}};
+  return {id:`${category.id}-${id}`,family:id,src:`/public/reactions/memes/${id}.${ext}`,poster:`/public/reactions/memes/${id}.jpg`,sound:`/public/reactions/${category.id}.wav`,durationMs:style==='cinematic'?8000:6000,motion:style==='deadpan'?'freeze':style==='cinematic'?'rise':'impact',style,alt:alt[id],captions:[lines[i%lines.length],...lines.filter((_,j)=>j!==i)],license:{...cc[id],changes:ext==='jpg'?'Unchanged image; separate contextual captions and CSS treatment':`Camera-motion ${ext} edit; source attribution retained; separate captions`,...(cc[id].url?{derivativeLicense:cc[id].url}:{})}};
  }).filter(asset=>!excluded.has(asset.family));}
  await mergeUserReactions(manifest);
  await writeFile('public/reactions/manifest.json',JSON.stringify(manifest,null,2)+'\n');
  await writeFile(`${root}/provenance.json`,JSON.stringify({sourceArchive:'FATEBOUND-reaction-packs.zip',authorization:'User explicitly requested using the supplied images; unverified rights remain unverified.',sources:cc,notes:'Misnamed cat/dog/basketball ZIP files show wheels. Animals and basketball sourced separately. No generated expression pack ships. GIF/WebM files are camera edits of stills, not recovered source clips. CSS manga treatment is not a licensed manga panel.'},null,2)+'\n');
  console.log(`Curated ${manifest.categories.reduce((sum,c)=>sum+c.assets.length,0)} reaction choices from supplied media and licensed photos.`);
 }finally{await browser.close();}
-await import('./extract-reaction-silhouette.mjs');
+// The aura matte (memes/aura-silhouette.png) is committed; its source frame is no longer shipped.
 await import('./build-reaction-sounds.mjs');

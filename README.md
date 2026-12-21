@@ -8,7 +8,7 @@ A local, data-driven anime and fantasy character generator. This repository was 
 
 The spinner now uses a black stage, saturated category wheels, and animated effects attached to individual rare sectors. Origin filters and seeds live under **Origin settings**; inspect tiny sectors through **Outcomes & exact odds**. The local developer playground is at `/public/fx-lab.html`. See [spinner rendering and FX controls](docs/SPINNER.md). This Phases 1–4 overhaul is awaiting visual approval before final spin/reveal choreography.
 
-The Forge includes a skippable, history-based meme reaction engine: 63 choices across 12 categories, supplied reaction frames and memes, credited animal/NBA imagery, GIF/WebM edits, sound, and rare-outcome cinematic aura. Open **Reactions on** to preview or import your own media. See [the library guide and asset credits](docs/REACTIONS.md). Supplied media has unverified third-party rights; no publication is performed.
+The Forge includes a skippable, history-based meme reaction engine: 53 choices across 12 categories, supplied reaction images, credited animal/NBA imagery, GIF/WebM edits, sound, and rare-outcome cinematic aura. Open **Reactions on** to preview or import your own media. See [the library guide and asset credits](docs/REACTIONS.md). Supplied media has unverified third-party rights; no publication is performed.
 
 Requires Node.js 22 or newer. No runtime dependencies are needed.
 

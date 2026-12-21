@@ -54,7 +54,7 @@ test('built-in reactions skip the video edit; missing visual media releases the 
  await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);
  const videos=[];page.on('request',request=>{if(/\/public\/reactions\/memes\/.*\.(webm|gif)$/.test(request.url()))videos.push(request.url());});
  await preview(page,'lucky');await expect(page.locator('[data-media] img')).toHaveAttribute('src','/public/reactions/memes/lebron.jpg');await expect(page.locator('[data-media] video')).toHaveCount(0);expect(videos).toEqual([]);await page.click('[data-skip]');
- await page.route('**/public/reactions/memes/worst-race*',route=>route.fulfill({status:404,body:'Missing'}));await page.selectOption('[name=category]','terrible');await page.click('[data-preview]');await expect(page.locator('#reaction-settings')).toBeVisible({timeout:6000});await expect(page.locator('#reaction-dialog')).not.toBeVisible();
+ await page.route('**/public/reactions/memes/dog-side-eye*',route=>route.fulfill({status:404,body:'Missing'}));await page.selectOption('[name=category]','terrible');await page.click('[data-preview]');await expect(page.locator('#reaction-settings')).toBeVisible({timeout:6000});await expect(page.locator('#reaction-dialog')).not.toBeVisible();
 });
 test('a bad manifest does not block gameplay and off means no reaction requests',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('fatebound.depth.v1','1'));// completes a run; classic depth keeps it short
