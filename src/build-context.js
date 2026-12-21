@@ -32,14 +32,15 @@ export function reactionHistory(catalog,character){
   const weights=combatWeights(catalog,state),score=o=>Object.entries(o.bonus??{}).reduce((sum,[key,value])=>sum+value*(weights[key]??0),0);
   const scores=wheel.options.map(score),spread=Math.max(...scores)-Math.min(...scores);
   const bad=!wheel.pinned&&(miss||spread>=3&&score(option)===Math.min(...scores));
-  const rare=!wheel.pinned&&result.probability<=.08;
+  const odds=option.odds??result.probability;
+  const rare=!wheel.pinned&&odds<=.08;
   rareStreak=rare&&!bad?rareStreak+1:0;badStreak=bad?badStreak+1:0;
   rareCount+=Number(rare);badCount+=Number(bad);misses+=Number(miss);
   const gap=r=>Math.max((r.stats.power??0)-(r.stats.control??0),(r.stats.potential??0)-(r.stats.skill??0));
   const awakened=!!wheel.form&&!miss,recovery=!bad&&lastBadCombat!==null&&(awakened||rating.combat-lastBadCombat>=12),setback=lastSetback;
   if(bad){lastBadCombat=rating.combat;lastSetback=result.name;}else if(recovery)lastBadCombat=null;
   const storyTags=[...(option.storyTags??[]),...(wheel.id==='convergence'&&option.id!=='native'?['crossover']:[]),...(wheel.id==='catalyst'?(option.tags??[]):[])];
-  const context={...traits,probability:result.probability,rarity:rarityFor(result.probability),wheelId:wheel.id,wheelCategory:wheelCategory(wheel),
+  const context={...traits,probability:odds,rarity:rarityFor(odds),wheelId:wheel.id,wheelCategory:wheelCategory(wheel),
    rare:Number(rare),rareStreak,rareCount,bad:Number(bad),badStreak,badCount,priorBad,miss:Number(miss),misses,priorMisses,awakened:Number(awakened),
    combat:rating.combat,previousCombat:previous.combat,combatGain:rating.combat-previous.combat,raw:rating.raw,potential:rating.potential,
    stats:{...rating.stats},speed:rating.stats.speed??0,will:rating.stats.will??0,power:rating.stats.power??0,durability:rating.stats.durability??0,skill:rating.stats.skill??0,control:rating.stats.control??0,

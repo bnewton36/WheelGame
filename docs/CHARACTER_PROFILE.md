@@ -103,3 +103,11 @@ Rules gain two operators:
   - new metrics: `wheelGroup`, `profileSlot`, `iq`, `battleIq`, `wisdom`, `resistance`, `endurance`, `agility`, `reflexes`, `mastery`;
   - the AI prompt now includes the profile, still without the character's name.
 - **Engine helpers:** `profileSummary(catalog, state)` returns the profile in roll order; `streamsFor(catalog, selections, history)` resumes seeded streams after a reload.
+
+## Ruleset 3
+
+New characters also roll **Strength**, **Speed** and **Fighting skills**, and unarmed characters roll **Weapon** (how they fight without one). These are late wheels on their own `extra` random stream. Saved ruleset 1 and 2 characters replay unchanged, and a seed keeps its results on every wheel before the late ones.
+
+## Ruleset 4: Power and Power mastery
+
+**Abilities** are what a character can do. **Power** (Nonexistent to Boundless) is how large their effects are, and **Power mastery** is how well they control them. Both have their own wheel and `magnitude` random stream, change no stats or combat rating, and are not weighted by any other trait. Journey training can raise either one and never lowers it.

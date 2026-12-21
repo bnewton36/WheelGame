@@ -33,8 +33,8 @@ export function journeyStream(seed,done=0){
  const rng=()=>{a=a+0x9e3779b9|0;let t=a^a>>>16;t=Math.imul(t,0x21f0aaad);t^=t>>>15;t=Math.imul(t,0x735a2d97);return((t^t>>>15)>>>0)/4294967296;};
  for(let i=0;i<done;i++)rng();return rng;
 }
-const isPowerWheel=w=>!w.slot&&!NOT_POWERS.has(w.id);
-const optionScore=o=>Object.values(o.bonus??{}).reduce((a,b)=>a+b,0);
+const isPowerWheel=w=>!w.slot&&!w.gift&&!NOT_POWERS.has(w.id);
+const optionScore=o=>o.rank??Object.values(o.bonus??{}).reduce((a,b)=>a+b,0);
 // Wheel labels are capitalized ("A guild"); inside a sentence the article is lowercased ("Founder of a guild").
 const inline=(value,offset)=>offset>0?String(value).replace(/^(A|An|The) /,m=>m.toLowerCase()):String(value);
 export const fill=(text,vars,option)=>String(text).replace(/\{(\w+)\}/g,(whole,key,offset)=>{const value=key==='option'?option?.name:vars[key]?.name??vars[key];return value===undefined?whole:inline(value,offset);});
@@ -61,7 +61,7 @@ function originItems(catalog,s){
  const weapon=slot('weapon','weapon');if(weapon)items.push({kind:'weapon',id:'origin-weapon',name:weapon.name,detail:weapon.description||'',source:'origin',active:true});
  for(const a of s.abilities){
   const w=catalog.wheels.find(w=>w.id===a.wheelId),o=w?.options.find(o=>o.id===a.optionId);if(!o)continue;
-  items.push({kind:a.wheelId==='equipment'?'relic':'power',id:`origin-${a.wheelId}-${a.optionId}`,name:o.name,detail:w.name,source:'origin',active:true});
+  items.push({kind:a.wheelId==='equipment'?'relic':'power',id:`origin-${a.wheelId}-${a.optionId}`,name:o.name,detail:w.gift?'Additional ability':w.name,source:'origin',active:true});
  }
  for(const f of catalog.forms.filter(f=>s.forms.includes(f.id)))items.push({kind:'form',id:`origin-form-${f.id}`,name:f.name,detail:'Transformation',source:'origin',active:true});
  const limitWheels=catalog.wheels.filter(w=>LIMITATION_SLOTS.includes(w.slot));
@@ -78,13 +78,16 @@ function syncTags(catalog,s){
  const kinds=new Set(s.life.items.filter(i=>i.active).map(i=>i.kind));
  const partnered=s.life.items.some(i=>i.active&&i.kind==='relationship'&&i.bond);
  s.tags=s.tags.filter(t=>!t.startsWith('life:'));
- s.tags.push(...[...kinds].map(k=>`life:${k}`),...(partnered?['life:partnered']:[]),...(awakenable(catalog,s)?['life:can-awaken']:[]),...(s.life.title?['life:titled']:[]));
+ s.tags.push(...[...kinds].map(k=>`life:${k}`),...(partnered?['life:partnered']:[]),...(awakenable(catalog,s)?['life:can-awaken']:[]),...(s.life.title?['life:titled']:[]),...(s.profile?.powerLevel?['life:powered']:[]));
 }
 
 function reuseOptions(catalog,s,def){
  if(def.reuse==='@races')return catalog.races.map(r=>({id:r.id,name:r.name,weight:r.weight,description:r.appearance,tone:'neutral'}));
  if(def.reuse==='@powers'){
   const owned=new Set(s.abilities.map(a=>`${a.wheelId}~${a.optionId}`)),out=[];
+  // Ruleset 5: learning reopens the ability wheel itself.
+  if((s.selections.creation??1)>=5)return catalog.wheels.find(w=>w.id==='gift-1').options.filter(o=>!s.tags.includes(`gift:${o.id}`))
+   .map(o=>({...o,id:`gift-1~${o.id}`,source:{wheel:'gift-1',option:o.id},tone:'good'}));
   for(const w of catalog.wheels){
    if(!isPowerWheel(w)||!matches(w.requires,s))continue;
    for(const o of w.options)if(!owned.has(`${w.id}~${o.id}`)&&matches(o.requires,s))out.push({...o,id:`${w.id}~${o.id}`,weight:effectiveWeight(o,s),source:{wheel:w.id,option:o.id},description:o.description||w.name,tone:'good'});
@@ -139,7 +142,7 @@ function applyReuse(catalog,s,def,option){
   s.abilities.push({wheelId:w.id,optionId:picked.id});
   for(const [k,v] of Object.entries(picked.bonus??{}))addStat(catalog,s,k,v);
   s.tags=[...new Set([...s.tags,...(picked.tags??[])])];
-  s.life.items.push({kind:'power',id:`power-${s.life.history.length}`,name:picked.name,detail:w.name,source:'journey',active:true});
+  s.life.items.push({kind:'power',id:`power-${s.life.history.length}`,name:picked.name,detail:w.gift?'Learned ability':w.name,source:'journey',active:true});
   return;
  }
  s.profile??={};

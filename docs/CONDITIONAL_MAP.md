@@ -644,6 +644,115 @@ Trigger: Always.
 | Soul anchor | 15 | Always | stabilized | Stabilizes incompatible soul energies. |
 | Crown of the rift | 5 | Always | rift-crown | An original convergence relic. |
 
+### Strength [strength]
+
+Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls strength. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Struggles with a full bucket | 8 | Always | — | {"power":-15} |
+| Below average strength | 20 | Always | — | {"power":-7} |
+| Average strength | 37 | Always | — | {} |
+| Breaks stone | 23 | Always | — | {"power":7} |
+| Levels buildings | 9 | Always | — | {"power":15} |
+| Cracks mountains | 3 | Always | — | {"power":25} |
+
+### Speed [speed]
+
+Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls speed. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Painfully slow | 8 | Always | — | {"speed":-15} |
+| Below average speed | 20 | Always | — | {"speed":-7} |
+| Average speed | 37 | Always | — | {} |
+| Faster than the eye | 23 | Always | — | {"speed":7} |
+| Breaks the sound barrier | 9 | Always | — | {"speed":15} |
+| Outruns lightning | 3 | Always | — | {"speed":25} |
+
+### Fighting skills [fighting-skill]
+
+Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls fighting skills. It starts from the race's base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Can’t throw a punch | 8 | Always | — | {"skill":-15} |
+| Sloppy | 20 | Always | — | {"skill":-7} |
+| Capable | 37 | Always | — | {} |
+| Skilled | 23 | Always | — | {"skill":7} |
+| Elite | 9 | Always | — | {"skill":15} |
+| Legendary | 3 | Always | — | {"skill":25} |
+
+### Weapon [unarmed-weapon]
+
+Trigger: NOT (armed). Ruleset 3, rolled after transformations. Characters who carry no weapon roll how they fight without one.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Bare fists | 40 | Always | — | {} |
+| Kicks and knees | 20 | Always | — | {} |
+| Grappling holds | 18 | Always | — | {} |
+| Whatever is within reach | 16 | Always | — | {} |
+| Their whole body is the weapon | 6 | Always | — | {} |
+
+### Powers (additional)? [gift-eligibility]
+
+Trigger: Always. Ruleset 5, rolled after transformations. Whether this character receives abilities beyond those of their race and disciplines.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Yes | 50 | Always | gifted | {} |
+| No | 50 | Always | — | {} |
+
+### How many powers? [gift-count]
+
+Trigger: gifted. Ruleset 5, rolled after transformations. Rolled only by characters who receive additional abilities.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| One | 50 | Always | gifts-1 | {} |
+| Two | 27 | Always | gifts-1, gifts-2 | {} |
+| Three | 14 | Always | gifts-1, gifts-2, gifts-3 | {} |
+| Four | 6 | Always | gifts-1, gifts-2, gifts-3, gifts-4 | {} |
+| Five | 3 | Always | gifts-1, gifts-2, gifts-3, gifts-4, gifts-5 | {} |
+
+### Power [power-level]
+
+Trigger: Always. Ruleset 4, rolled after transformations. How much supernatural output your abilities have. Separate from physical strength.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Nonexistent | 5 | Always | — | No supernatural output. Abilities barely register. |
+| Faint | 11 | Always | — | Effects stay within arm’s reach. |
+| Human level | 15 | Always | — | Effects a person could match with tools. |
+| Building level | 16 | Always | — | Effects can bring down a building. |
+| City level | 13 | Always | — | Effects can cover a city. |
+| Island level | 10 | Always | — | Effects can erase an island. |
+| Country level | 8 | Always | — | Effects reach across a nation. |
+| Continent level | 6 | Always | — | Effects can reshape a continent. |
+| Planet level | 5 | Always | — | Effects can engulf a planet. |
+| Star level | 4 | Always | — | Effects rival a star. |
+| Solar system level | 2.6 | Always | — | Effects span a solar system. |
+| Galaxy level | 1.8 | Always | — | Effects span a galaxy. |
+| Universal | 1.2 | Always | — | Effects fill a universe. |
+| Multiversal | 0.8 | Always | — | Effects cross multiple universes. |
+| Outerversal | 0.4 | Always | — | Effects act from beyond space and time. |
+| Boundless | 0.2 | Always | — | Effects have no limit; whole realities fit inside them. |
+
+### Power mastery [power-mastery]
+
+Trigger: Always. Ruleset 4, rolled after transformations. How well you control your abilities. Rolled separately from Power.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| No control | 8 | Always | — | Abilities fire on their own. |
+| Unstable | 17 | Always | — | Often misfires or overshoots. |
+| Shaky | 23 | Always | — | Works when calm and focused. |
+| Competent | 26 | Always | — | Reliable in ordinary use. |
+| Precise | 15 | Always | — | Fine control, even under pressure. |
+| Masterful | 8 | Always | — | Bends abilities into new techniques. |
+| Perfect control | 3 | Always | — | Not a trace of output is wasted. |
+
 ### Ultimate ability [ultimate]
 
 Trigger: (potential ≥ 70 OR 1+ transformation). Ruleset 2, rolled after transformations. Characters with high potential or an awakened transformation roll an ultimate ability.
@@ -747,6 +856,10 @@ Trigger: 1+ transformation. Ruleset 2, rolled after transformations. Only charac
 | Needs a trigger | 15 | Always | — | {} |
 | Costs years of life | 10 | Always | short-lived | {} |
 | Fully mastered | 5 | Always | form-mastered | {"control":6} |
+
+### What’s your power? [gift-1 to gift-5]
+
+One wheel per additional ability; see [the ability catalog](ABILITIES.md).
 
 ## Transformation graph
 

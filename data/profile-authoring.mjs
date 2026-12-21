@@ -291,3 +291,56 @@ export const TAG_LABELS={'align-good':'a good alignment','align-evil':'an evil a
  armed:'an armed fighting style',unarmed:'an unarmed fighting style','iq-genius':'genius IQ','battle-genius':'battle genius','iron-mind':'an iron mind','weapon-master':'weapon mastery',
  'short-lived':'a shortened life','capital-born':'a capital homeland','frontier-born':'a frontier homeland','sanctum-born':'a sanctum homeland','port-born':'a port homeland',dim:'room-temperature IQ',
  'zero-battle-iq':'zero battle IQ','fragile-mind':'a fragile psyche'};
+
+// ── Ruleset 3 ────────────────────────────────────────────────────────────────────────────────────────────────
+// Strength, speed, fighting skill and a weapon answer for every character. They draw from their own "extra"
+// stream, so a seed keeps its ruleset 2 results, and they are late: the original stats they move can't open or
+// close a transformation. build-catalog places them before the first late ruleset 2 wheel.
+const BONUS=[-15,-7,0,7,15,25];
+const combatBand=(id,name,slot,labels)=>({id,name,since:3,stream:'extra',group:'attribute',slot,reactionCategory:'attribute',requires:{},late:true,
+ note:`Every character rolls ${name.toLowerCase()}. It starts from the race's base stats; this roll moves it up or down.`,
+ options:BAND.map(([key,weight],i)=>o(key,labels[i],weight,{bonus:BONUS[i]?{[slot]:BONUS[i]}:{}}))});
+export const combatWheels=[
+ combatBand('strength','Strength','power',['Struggles with a full bucket','Below average strength','Average strength','Breaks stone','Levels buildings','Cracks mountains']),
+ combatBand('speed','Speed','speed',['Painfully slow','Below average speed','Average speed','Faster than the eye','Breaks the sound barrier','Outruns lightning']),
+ combatBand('fighting-skill','Fighting skills','skill',['Can’t throw a punch','Sloppy','Capable','Skilled','Elite','Legendary']),
+ {id:'unarmed-weapon',name:'Weapon',since:3,stream:'extra',group:'combat',slot:'sidearm',reactionCategory:'combat',requires:not(has('armed')),late:true,
+  note:'Characters who carry no weapon roll how they fight without one.',
+  options:[o('fists','Bare fists',40),o('kicks','Kicks and knees',20),o('grapple','Grappling holds',18),o('improvised','Whatever is within reach',16),o('whole-body','Their whole body is the weapon',6)]}
+];
+
+// ── Ruleset 4 ────────────────────────────────────────────────────────────────────────────────────────────────
+// Power (supernatural output) and Power mastery (control) are their own attributes: no stat bonus, no weightIf,
+// their own "magnitude" stream. Abilities stay what they are; these say how big and how controlled they are.
+// rank orders the tiers so journey training never lowers them.
+const scale=(id,name,slot,note,rows)=>({id,name,since:4,stream:'magnitude',group:'ability',slot,reactionCategory:'ability',requires:{},late:true,note,
+ options:rows.map(([key,label,weight,description],rank)=>({...o(key,label,weight,{description}),rank}))});
+export const magnitudeWheels=[
+ scale('power-level','Power','powerLevel','How much supernatural output your abilities have. Separate from physical strength.',[
+  ['nonexistent','Nonexistent',5,'No supernatural output. Abilities barely register.'],
+  ['faint','Faint',11,'Effects stay within arm’s reach.'],
+  ['human','Human level',15,'Effects a person could match with tools.'],
+  ['building','Building level',16,'Effects can bring down a building.'],
+  ['city','City level',13,'Effects can cover a city.'],
+  ['island','Island level',10,'Effects can erase an island.'],
+  ['country','Country level',8,'Effects reach across a nation.'],
+  ['continent','Continent level',6,'Effects can reshape a continent.'],
+  ['planet','Planet level',5,'Effects can engulf a planet.'],
+  ['star','Star level',4,'Effects rival a star.'],
+  ['solar-system','Solar system level',2.6,'Effects span a solar system.'],
+  ['galaxy','Galaxy level',1.8,'Effects span a galaxy.'],
+  ['universal','Universal',1.2,'Effects fill a universe.'],
+  ['multiversal','Multiversal',.8,'Effects cross multiple universes.'],
+  ['outerversal','Outerversal',.4,'Effects act from beyond space and time.'],
+  ['boundless','Boundless',.2,'Effects have no limit; whole realities fit inside them.']
+ ]),
+ scale('power-mastery','Power mastery','powerMastery','How well you control your abilities. Rolled separately from Power.',[
+  ['none','No control',8,'Abilities fire on their own.'],
+  ['unstable','Unstable',17,'Often misfires or overshoots.'],
+  ['shaky','Shaky',23,'Works when calm and focused.'],
+  ['competent','Competent',26,'Reliable in ordinary use.'],
+  ['precise','Precise',15,'Fine control, even under pressure.'],
+  ['masterful','Masterful',8,'Bends abilities into new techniques.'],
+  ['perfect','Perfect control',3,'Not a trace of output is wasted.']
+ ])
+];

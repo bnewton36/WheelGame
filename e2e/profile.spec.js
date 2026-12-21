@@ -14,14 +14,14 @@ async function spins(page,n){for(let i=0;i<n;i++){const count=await page.locator
 
 test('a full-profile character completes with origin, identity, attributes, combat and limitations',async({page})=>{
  test.setTimeout(150000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await ready(page);await expect(page.locator('#depth-select')).toHaveValue('2');
+ await ready(page);await expect(page.locator('#depth-select')).toHaveValue('5');
  await page.fill('#seed-input','profile-e2e');await page.click('#auto');
  await expect(page.locator('#spin')).toHaveText('Forge another',{timeout:140000});
  const character=await active(page);
- expect(character.selections.creation).toBe(2);expect(character.history.length).toBeGreaterThanOrEqual(30);
+ expect(character.selections.creation).toBe(5);expect(character.history.length).toBeGreaterThanOrEqual(30);
  expect(character.history.map(h=>`${h.wheelId}:${h.optionId}`)).toEqual(generate(catalog,{seed:'profile-e2e'}).history.map(h=>`${h.wheelId}:${h.optionId}`));
  const sheet=page.locator('.profile-sheet');await expect(sheet).toBeVisible();
- await expect(sheet.locator('.attribute-list li')).toHaveCount(11);
+ await expect(sheet.locator('.attribute-list li')).toHaveCount(12);
  for(const group of ['Origin','Identity','Combat','Limitations'])await expect(sheet.locator('.profile-group h4',{hasText:group})).toBeVisible();
  await expect(sheet).toContainText(`${character.profile.ageValue} years`);await expect(sheet).toContainText(' cm');
  await expect(page.locator('#collection-count')).toHaveText('1');
@@ -63,7 +63,7 @@ test('character depth is chosen before a run, persists and classic skips the pro
  await expect(page.locator('#depth-select')).toBeDisabled();
  await expect(page.locator('.roll-phases li')).toHaveText(['Origin','Training','Powers','Awakenings']);
  page.once('dialog',d=>d.accept());await page.click('#restart-run');
- await page.selectOption('#depth-select','2');await spins(page,4);
+ await page.selectOption('#depth-select','5');await spins(page,4);
  expect((await active(page)).history.map(h=>h.wheelId)).toEqual(['universe','identity','convergence','subrace']);
  await expect(page.locator('.roll-phases li')).toHaveText(['Origin','Identity','Powers','Awakenings','Limits']);
 });

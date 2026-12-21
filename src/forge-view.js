@@ -8,7 +8,7 @@ export function currentCharacter(catalog,state){
  const race=catalog.races.find(r=>r.id===state?.raceId);if(!race)return '';
  const rating=rate(catalog,state);
  const profile=profileSummary(catalog,state).filter(p=>p.group!=='attribute');
- return `<details class="current-character"><summary>Character so far <strong>${esc(race.name)}</strong></summary><div class="live-stats"><span>Power <b>${rating.raw}</b></span><span>Combat <b>${rating.combat}</b></span><span>Potential <b>${rating.potential}</b></span></div><p>${state.abilities.length} disciplines & equipment · ${state.forms.length} transformations</p>${profile.length?`<ul class="live-profile" aria-label="Profile so far">${profile.slice(-6).map(p=>`<li><small>${esc(p.label)}</small>${esc(profileValue(p))}</li>`).join('')}</ul>`:''}</details>`;
+ return `<details class="current-character"><summary>Character so far <strong>${esc(race.name)}</strong></summary><div class="live-stats"><span>Physical <b>${rating.raw}</b></span><span>Combat <b>${rating.combat}</b></span><span>Potential <b>${rating.potential}</b></span></div><p>${state.abilities.length} disciplines & equipment · ${state.forms.length} transformations</p>${profile.length?`<ul class="live-profile" aria-label="Profile so far">${profile.slice(-6).map(p=>`<li><small>${esc(p.label)}</small>${esc(profileValue(p))}</li>`).join('')}</ul>`:''}</details>`;
 }
 
 // Explain the actual satisfied branch, rather than exposing internal tag identifiers.
@@ -33,6 +33,7 @@ export function eligibilityNote(catalog,state,wheel){
   ...(rule.not?[`No ${describe(rule.not).join(' + ')}`]:[])
  ];
  if(wheel.since>1){
+  if(wheel.gift)return wheel.note;
   const gates=describe(wheel.requires),shifts=wheel.options.flatMap(o=>(o.weightIf??[]).filter(x=>matches(x.when,state)).map(x=>`${describe(x.when).join(' + ')} makes ${o.name} ${x.times}× as likely`));
   const base=gates.length?`Available because: ${gates.join(' · ')}.`:wheel.note||'Every character rolls this.';
   return shifts.length?`${base} Your traits shift the odds: ${shifts.slice(0,3).join('; ')}${shifts.length>3?`; and ${shifts.length-3} more`:''}.`:base;
@@ -54,7 +55,7 @@ export function completedDossier(catalog,state,{portraitUrl,portraitEnabled,port
 
   <div class="character-sheet"><div class="character-introduction"><header class="character-identity"><div class="character-origin"><span>${esc(universe.name)}</span><span>${esc(race.kind)}</span>${profile.has('subrace')?`<span>${esc(profile.get('subrace').value)}</span>`:''}${profile.has('kingdom')?`<span>${esc(profile.get('kingdom').value)}</span>`:''}</div><h2 id="character-heading" tabindex="-1">${esc(race.name)}</h2><p>${esc(race.appearance)}.</p><div class="tags">${catalog.affinities.filter(a=>state.tags.includes(a.id)).map(a=>`<span class="tag">${esc(a.name)}</span>`).join('')}</div></header>
    <div class="character-naming"><label for="character-name">Name your character</label><input id="character-name" maxlength="60" value="${esc(state.name==='Unnamed wanderer'?'':state.name)}" placeholder="Unnamed wanderer" aria-describedby="name-status"><span id="name-status" role="status">${saved?'Saved in your collection in this browser.':'Browser save unavailable. Export a copy to keep this character.'}</span></div>
-   </div><div class="ratings final-ratings"><div class="metric"><small>Raw power</small><strong>${rating.raw}<em> / 100</em></strong><span>Output & durability</span></div><div class="metric"><small>Combat effectiveness</small><strong>${rating.combat}<em> / 100</em></strong><span class="grade">Grade ${rating.tier}</span></div><div class="metric"><small>Potential</small><strong>${rating.potential}<em> / 100</em></strong><span>Capacity to grow</span></div><div class="metric rarity"><small>Roll-path rarity</small><strong>${esc(formatOdds(rating.oddsLog10))}</strong><span>${rating.rarityBits.toFixed(1)} bits · exact roll sequence</span></div></div>
+   </div><div class="ratings final-ratings"><div class="metric"><small>Physical might</small><strong>${rating.raw}<em> / 100</em></strong><span>Strength & durability</span></div><div class="metric"><small>Combat effectiveness</small><strong>${rating.combat}<em> / 100</em></strong><span class="grade">Grade ${rating.tier}</span></div><div class="metric"><small>Potential</small><strong>${rating.potential}<em> / 100</em></strong><span>Capacity to grow</span></div><div class="metric rarity"><small>Roll-path rarity</small><strong>${esc(formatOdds(rating.oddsLog10))}</strong><span>${rating.rarityBits.toFixed(1)} bits · exact roll sequence</span></div></div>
    <div class="rating-context"><p>Rarity describes your roll sequence; it does not increase combat strength.</p><button type="button" class="quiet" data-rules>How ratings work</button></div>
    <div class="character-actions"><button id="export-character" class="primary">Export character</button><button id="view-collection" class="secondary">View collection</button></div>
    <div class="character-details"><section><h3>Techniques & disciplines <span>${techniques.length}</span></h3><ul class="earned-list">${abilityRows(techniques)}</ul></section>
@@ -74,8 +75,8 @@ export function completedDossier(catalog,state,{portraitUrl,portraitEnabled,port
 }
 
 const PROFILE_GROUPS=[['Origin',['subrace','kingdom','age','height','background']],['Identity',['personality','alignment','status','occupation','motivation']],
- ['Combat',['fightingStyle','weapon','mastery','experience']],['Abilities',['passive','ultimate']],['Limitations',['weakness','flaw','fear','curse','drawback','formLimit']]];
-const ATTRIBUTE_GROUPS=[['Physical',['power','speed','durability','endurance','agility','reflexes']],['Mental',['iq','battleIq','wisdom','resistance','potential']]];
+ ['Combat',['fightingStyle','weapon','sidearm','mastery','experience']],['Abilities',['powerLevel','powerMastery','giftEligibility','giftCount','passive','ultimate']],['Limitations',['weakness','flaw','fear','curse','drawback','formLimit']]];
+const ATTRIBUTE_GROUPS=[['Physical',['power','speed','durability','endurance','agility','reflexes','skill']],['Mental',['iq','battleIq','wisdom','resistance','potential']]];
 export const profileValue=p=>p.number!==undefined?`${p.value} · ${p.number.toLocaleString('en-US')} ${p.unit??''}`.trim():p.value;
 // The ruleset 2 profile: rolled traits by group, then attribute bars (final values, including transformations).
 function profileSheet(catalog,state,profile,rating){

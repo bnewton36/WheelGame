@@ -110,9 +110,13 @@ export const journey={
    o('control','Energy control',8,{then:'train-gains'}),o('skill','Technique',8,{then:'train-gains'}),o('will','Willpower',6,{then:'train-gains'}),
    ...trainable.map(([wheel,,label])=>o(wheel,label,6,{requires:has('profiled'),then:`train-${wheel}`})),
    o('weapon-drills','Weapon drills',6,{requires:all(has('profiled'),has('armed')),then:'train-mastery'}),
+   o('power-level','Push your power further',8,{requires:has('life:powered'),then:'train-power-level'}),
+   o('power-mastery','Ability control',8,{requires:has('life:powered'),then:'train-power-mastery'}),
    o('slack','Skip training, take a nap',3,{tone:'bad',effects:{stats:{will:-2}}})
   ],{capture:'focus'}),
   ...trainable.map(([wheel,,label])=>w(`train-${wheel}`,`What’s your ${label.toLowerCase()} now?`,null,{reuse:wheel,floor:true})),
+  w('train-power-level','What’s your power level now?',null,{reuse:'power-level',floor:true}),
+  w('train-power-mastery','What’s your power mastery now?',null,{reuse:'power-mastery',floor:true}),
   w('train-mastery','What’s your weapon mastery?',null,{reuse:'weapon-mastery',floor:true}),
   w('train-gains','How does the training go?',[
    o('breakthrough','Breakthrough',16,{tone:'good',effects:{stats:{'$focus':12}}}),

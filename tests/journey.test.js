@@ -144,3 +144,15 @@ test('the server portrait prompt is unchanged without a journey and grows with o
  assert.equal(prompts[0],portraitPrompt(catalog,replayCharacter(catalog,character)));
  assert.ok(prompts[1].startsWith(prompts[0])&&prompts[1].length>prompts[0].length);
 });
+
+test('journey training raises Power and Power mastery, never lowers them, and is hidden from older characters',()=>{
+ for(const [wheelId,slot] of [['train-power-level','powerLevel'],['train-power-mastery','powerMastery']]){
+  const life=beginLife(catalog,base('raise',4)),def=catalog.journey.wheels.find(w=>w.id===wheelId);
+  life.life.queue=[wheelId];
+  const rank=id=>catalog.wheels.find(w=>w.slot===slot).options.find(o=>o.id===id).rank;
+  for(const o of nextJourneyWheel(catalog,life).options)assert.ok(rank(o.source.option)>=rank(life.profile[slot]),def.id);
+ }
+ const offered=creation=>{const life=beginLife(catalog,base('raise',creation));life.life.queue=['train-focus'];return nextJourneyWheel(catalog,life).options.map(o=>o.id);};
+ assert.ok(offered(4).includes('power-level')&&offered(4).includes('power-mastery'));
+ assert.ok(!offered(3).includes('power-level')&&!offered(3).includes('power-mastery'));
+});

@@ -19,9 +19,9 @@ export function seededRandom(seed) {
   return ()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
 }
 /** Independent seeded streams: the original wheels use "main"; ruleset 2 profile wheels use their own stream. */
-export function seededStreams(seed) {return {main:seededRandom(seed),profile:seededRandom(`${seed}\u0000profile`)};}
+export function seededStreams(seed) {return {main:seededRandom(seed),profile:seededRandom(`${seed}\u0000profile`),extra:seededRandom(`${seed}\u0000extra`),magnitude:seededRandom(`${seed}\u0000magnitude`),gifts:seededRandom(`${seed}\u0000gifts`)};}
 const sourceFor=(rng,wheel)=>typeof rng==='function'?rng:(rng[wheel.stream]??rng.main);
-export const CREATION=2;
+export const CREATION=5;
 const BASE_STATS=['power','speed','durability','control','skill','will','potential'];
 const creationOf=state=>state.selections?.creation??1;
 export function random() {const n=new Uint32Array(1);globalThis.crypto.getRandomValues(n);return n[0]/4294967296;}
@@ -33,9 +33,12 @@ export function weightedPick(options,rng=random) {
   for(const option of options){cursor-=option.weight;if(cursor<0)return {option,probability:option.weight/total};}
   return {option:options.at(-1),probability:options.at(-1).weight/total};
 }
-// creation is the ruleset: 1 = original wheels only (records without one), 2 = full character profile.
+// creation is the ruleset: 1 = original wheels only (records without one), 2 = full character profile,
+// 3 = profile plus strength, speed, fighting skill and a weapon answer for everyone,
+// 4 = also Power and Power mastery, separate from abilities and physical stats,
+// 5 = also additional abilities: eligibility, count and ability type.
 export function createCharacter(catalog,{universe='',race='',seed='',creation=1}={}) {
-  if(![1,2].includes(creation))throw new Error('Unknown creation ruleset');
+  if(![1,2,3,4,5].includes(creation))throw new Error('Unknown creation ruleset');
   if(universe&&!catalog.universes.some(u=>u.id===universe))throw new Error('Unknown universe');
   const pinned=race&&catalog.races.find(r=>r.id===race);
   if(race&&!pinned)throw new Error('Unknown identity');
@@ -204,7 +207,9 @@ function profileDetails(catalog,state) {
   const by=new Map(profileSummary(catalog,state).map(p=>[p.slot,p]));if(!by.size)return '';
   const part=(slot,text)=>by.has(slot)?text(by.get(slot)):'';
   const age=by.get('age'),height=by.get('height');
+  const level=by.get('powerLevel'),control=by.get('powerMastery');
   return [' Profile:',
+    level&&control&&` Supernatural power: ${level.value} (${level.description}) Control over it: ${control.value} (${control.description}) Show ability effects at exactly this scale and level of control, never larger. Power is separate from muscle and build.`,
     age&&` Apparent age ${Math.max(18,Math.min(age.number??30,80))}${age.number>80?' (an ageless being who looks this age)':''}.`,
     height&&` Height ${height.value.toLowerCase()} (${height.number} cm).`,
     part('personality',p=>` Expression and body language: ${p.value.toLowerCase()}.`),
@@ -239,7 +244,7 @@ export function validateCatalog(c) {
   const slots=new Set();
   for(const w of c.wheels){
     unique(w.options,`option in ${w.id}`);rule(w.requires);if(!w.options.length)errors.push(`Empty wheel ${w.id}`);
-    if(w.since!==undefined&&![1,2].includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
+    if(w.since!==undefined&&![1,2,3,4,5].includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
     if(w.slot!==undefined){if(!/^[a-zA-Z]+$/.test(w.slot)||slots.has(w.slot))errors.push(`Invalid or repeated profile slot: ${w.id}`);slots.add(w.slot);if(!(w.since>1))errors.push(`Profile wheels belong to ruleset 2: ${w.id}`);}
     for(const o of w.options){
       if(!(o.weight>0))errors.push(`Invalid weight: ${o.id}`);rule(o.requires);

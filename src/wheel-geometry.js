@@ -9,9 +9,10 @@ export const phaseForWheel=wheel=>wheel.form||wheel.id==='ultimate'?'awakenings'
 /** Progress stage shown above the wheel. Ruleset 2 adds Identity and Limits. */
 export const STAGES={1:[['origin','Origin'],['training','Training'],['powers','Powers'],['awakenings','Awakenings']],
  2:[['origin','Origin'],['identity','Identity'],['powers','Powers'],['awakenings','Awakenings'],['limits','Limits']]};
+STAGES[3]=STAGES[4]=STAGES[5]=STAGES[2];
 export function stageForWheel(wheel,creation=1){
  if(creation<2)return phaseForWheel(wheel);
- if(wheel.form||wheel.id==='ultimate')return 'awakenings';
+ if(wheel.form||wheel.id==='ultimate'||wheel.since>=3)return 'awakenings';
  if(wheel.group==='limitation')return 'limits';
  if(['universe','identity','convergence'].includes(wheel.id)||wheel.group==='origin')return 'origin';
  if(['aptitude','training','catalyst'].includes(wheel.id)||['attribute','identity'].includes(wheel.group))return 'identity';
@@ -28,14 +29,16 @@ export function distributeOptions(options){
 }
 export function layoutWheel(options,{category='origin',demo=false}={}){
  const ordered=distributeOptions(options),total=ordered.reduce((n,o)=>n+o.weight,0),palette=categoryPalette(category);let start=-Math.PI/2;
- return ordered.map((option,index)=>{const probability=option.weight/total,arc=probability*TAU,rarity=demo&&RARITY_FX[option.fx]?option.fx:rarityForProbability(probability);let color=demo?RARITY_FX[rarity].color:palette[index%palette.length];if(rarity==='uncommon'&&!demo)color='#'+color.slice(1).match(/../g).map(c=>Math.min(255,Math.round(parseInt(c,16)*1.07)).toString(16).padStart(2,'0')).join('');const segment={option,index,probability,start,end:start+arc,mid:start+arc/2,arc,rarity,color};start+=arc;return segment;});
+ return ordered.map((option,index)=>{const probability=option.weight/total,arc=probability*TAU,rarity=demo&&RARITY_FX[option.fx]?option.fx:rarityForProbability(option.odds??probability);let color=demo?RARITY_FX[rarity].color:palette[index%palette.length];if(rarity==='uncommon'&&!demo)color='#'+color.slice(1).match(/../g).map(c=>Math.min(255,Math.round(parseInt(c,16)*1.07)).toString(16).padStart(2,'0')).join('');const segment={option,index,probability,start,end:start+arc,mid:start+arc/2,arc,rarity,color};start+=arc;return segment;});
 }
 export function segmentAt(segments,angle){const a=((angle+Math.PI/2)%TAU+TAU)%TAU-Math.PI/2;return segments.find(s=>a>=s.start&&a<s.end)??segments.at(-1);}
 export function landingRotation(segments,id,initial=0,turns=4){const segment=segments.find(s=>s.option.id===id);if(!segment)throw new Error('Outcome is not on this wheel');const target=-Math.PI/2-segment.mid;return initial+turns*TAU+((target-initial)%TAU+TAU)%TAU;}
 export function sectorPath(ctx,s,radius=WHEEL_RADIUS){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,s.start,s.end);ctx.closePath();}
 export function paintGeometry(ctx,segments){ctx.fillStyle='#242426';ctx.beginPath();ctx.arc(0,0,RIM_RADIUS,0,TAU);ctx.fill();for(const s of segments){sectorPath(ctx,s);ctx.fillStyle=s.color;ctx.fill();ctx.strokeStyle='#141416';ctx.lineWidth=1.4;ctx.stroke();}ctx.beginPath();ctx.arc(0,0,374,0,TAU);ctx.strokeStyle='#424245';ctx.lineWidth=2;ctx.stroke();}
 export function paintLabels(ctx,segments,rotation){
- for(const s of segments){if(s.arc<.07)continue;ctx.save();ctx.rotate(s.mid);ctx.translate(252,0);if(Math.cos(s.mid+rotation)<0)ctx.rotate(Math.PI);
+ for(const s of segments){
+  // Very large wheels, like the reference's power wheel: tiny radial names instead of blank slices.
+  if(s.arc<.07){if(segments.length>100&&s.arc>=.012){ctx.save();ctx.rotate(s.mid);ctx.translate(WHEEL_RADIUS-12,0);const size=Math.min(11,s.arc*330);ctx.font=`600 ${size}px "Segoe UI", sans-serif`;ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.fillText(s.option.name,0,0,200);ctx.restore();}continue;}ctx.save();ctx.rotate(s.mid);ctx.translate(252,0);if(Math.cos(s.mid+rotation)<0)ctx.rotate(Math.PI);
   const font=s.arc>.25?25:s.arc>.12?20:15;ctx.font=`700 ${font}px "Segoe UI", sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   const words=s.option.name.split(' '),lines=[];let line='';for(const word of words){if(line&&ctx.measureText(line+' '+word).width>190){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);
   const count=s.arc>.19?Math.min(3,lines.length):1,visible=lines.slice(0,count);if(lines.length>count)visible[count-1]=visible[count-1].slice(0,17)+'…';

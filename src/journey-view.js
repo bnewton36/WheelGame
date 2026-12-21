@@ -35,7 +35,7 @@ export function legacyCard(catalog,state,life,{portraitUrl}){
  const value=slot=>catalog.wheels.find(w=>w.slot===slot)?.options.find(o=>o.id===life.profile?.[slot])?.name;
  const stat=k=>Math.round(s.rating.stats[k]??0),startStat=k=>Math.round(s.startRating.stats[k]??0);
  const ending=s.ended==='fallen'?`Fell after ${s.deeds} deed${s.deeds===1?'':'s'}`:`Retired after ${s.deeds} deed${s.deeds===1?'':'s'}`;
- const fighting=[value('fightingStyle'),value('mastery')].filter(Boolean).join(' · ');
+ const fighting=[value('skill'),value('fightingStyle'),value('mastery')].filter(Boolean).join(' · ');
  const art=state.portrait?`<img src="${esc(portraitUrl)}" alt="AI portrait of ${esc(state.name)}"><span class="legacy-art-label">Generated portrait</span>`
   :`<img src="/public/rift-wanderer.png" alt="Original guide artwork, not this character"><span class="legacy-art-label">Guide art · not this character. Generate a portrait below.</span>`;
  const items=(title,entries,format=i=>`<strong>${esc(i.name)}</strong>${i.detail?`<span>${esc(i.detail)}</span>`:''}`)=>entries.length?`<section><h3>${title} <span>${entries.length}</span></h3><ul class="earned-list">${entries.map(i=>`<li><div>${format(i)}</div></li>`).join('')}</ul></section>`:'';
@@ -54,7 +54,8 @@ export function legacyCard(catalog,state,life,{portraitUrl}){
      ${row('Durability',String(stat('durability')),change(stat('durability'),startStat('durability')))}
      ${row('Intelligence',esc(value('iq')),value('iq')?` · ${stat('iq')}${change(stat('iq'),startStat('iq'))}`:'')}
      ${row('Fighting skills',esc(fighting))}${row('Combat',`${s.rating.combat} · Grade ${esc(s.rating.tier)}`,change(s.rating.combat,s.startRating.combat))}
-     ${row('Weapon',esc(s.weapons.at(-1)?.name??'None'))}${row('Power',esc(list(s.powers.slice(-3))||'None'))}
+     ${row('Weapon',esc(s.weapons.at(-1)?.name??value('sidearm')??'None'))}${row('Power',esc(value('powerLevel')))}${row('Power mastery',esc(value('powerMastery')))}
+     ${row('Abilities',esc(list(s.powers.slice(-3))||'None'))}
      ${row('Weakness',esc(list(s.weaknesses.slice(-2))||'None'))}${row('Title',esc(s.title??'None'))}
     </dl>
    </div>

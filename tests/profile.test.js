@@ -21,8 +21,8 @@ function ruleTags(rule={},out=new Set()){
 test('the catalog validates and every new wheel is a ruleset 2 profile wheel with its own random stream',()=>{
  assert.deepEqual(validateCatalog(catalog),[]);
  assert.ok(profileIds.size>=25);
- for(const w of catalog.wheels.filter(w=>w.since>1)){assert.equal(w.stream,'profile',w.id);assert.ok(w.slot,w.id);assert.ok(w.note,w.id);}
- assert.equal(CREATION,2);
+ for(const w of catalog.wheels.filter(w=>w.since>1)){assert.equal(w.stream,({3:'extra',4:'magnitude',5:'gifts'})[w.since]??'profile',w.id);assert.ok(w.slot||w.gift,w.id);assert.ok(w.note,w.id);}
+ assert.equal(CREATION,5);
 });
 
 test('profile wheels before transformations cannot change any original gate or stat',()=>{
@@ -42,7 +42,7 @@ test('a seed gives the same original-wheel results in both rulesets (seed parity
   const seed=`parity-${i}`,classic=generate(catalog,{seed,creation:1}),full=generate(catalog,{seed});
   assert.deepEqual(originalPath(full.history),originalPath(classic.history),seed);
   assert.deepEqual(full.forms,classic.forms,seed);
-  for(const stat of ORIGINAL_STATS.filter(s=>s!=='potential'))assert.ok(full.stats[stat]<=classic.stats[stat]+30,seed);
+  for(const stat of ORIGINAL_STATS.filter(s=>s!=='potential'))assert.ok(full.stats[stat]<=classic.stats[stat]+55,seed);
  }
 });
 
@@ -52,7 +52,7 @@ test('records without a ruleset replay on the original sequence; full profiles r
  assert.ok(classic.history.every(h=>!profileIds.has(h.wheelId)));
  assert.deepEqual(replayCharacter(catalog,classic).history,classic.history);
  const full=generate(catalog,{seed:'modern'});
- assert.equal(full.selections.creation,2);
+ assert.equal(full.selections.creation,5);
  const again=replayCharacter(catalog,JSON.parse(JSON.stringify(full)));
  assert.deepEqual(again.profile,full.profile);assert.deepEqual(again.stats,full.stats);
  // A full-profile history cannot be replayed as a classic record, and vice versa.
@@ -114,7 +114,7 @@ test('age and height values are deterministic, inside their band and use no game
 
 test('seeded runs resume on the right stream after a reload',()=>{
  const seed='resume',whole=generate(catalog,{seed});
- let state=createCharacter(catalog,{seed,creation:2});
+ let state=createCharacter(catalog,{seed,creation:CREATION});
  for(let step=0;!state.complete;step++){
   const rng=streamsFor(catalog,state.selections,state.history);// as if the page reloaded before every roll
   state=roll(catalog,state,rng).state;
@@ -134,7 +134,7 @@ test('ratings: classic records keep the original combat formula; full profiles c
 
 test('profile summary, portrait prompt and commentary see the profile',()=>{
  const s=generate(catalog,{seed:'summary'}),summary=profileSummary(catalog,s);
- assert.equal(summary.length,s.history.filter(h=>profileIds.has(h.wheelId)).length);
+ assert.equal(summary.length,s.history.filter(h=>catalog.wheels.find(w=>w.id===h.wheelId)?.slot).length);
  assert.ok(summary.find(p=>p.slot==='age').number>=18);
  assert.match(portraitPrompt(catalog,s),/Apparent age \d+/);
  assert.deepEqual(validateCommentary(library),[]);
@@ -155,4 +155,33 @@ test('matches supports max and transformation-count gates',()=>{
  assert.ok(matches({max:{durability:40}},state));assert.ok(!matches({max:{durability:20}},state));
  assert.ok(matches({forms:1},state));assert.ok(!matches({forms:2},state));
  assert.ok(validateCatalog({...catalog,wheels:[{id:'x',options:[{id:'a',weight:1,requires:{forms:0}}]}]}).some(e=>/transformation count/.test(e)));
+});
+
+test('ruleset 3 gives everyone strength, speed, fighting skill and a weapon answer without moving ruleset 2 results',()=>{
+ const added=new Set(catalog.wheels.filter(w=>w.since===3).map(w=>w.id)),late=new Set(catalog.wheels.filter(w=>w.late).map(w=>w.id));
+ for(let i=0;i<300;i++){
+  const seed=`three-${i}`,two=generate(catalog,{seed,creation:2}),three=generate(catalog,{seed,creation:3});
+  for(const slot of ['age','height','background','personality','iq','power','speed','skill'])assert.ok(slot in three.profile,`${seed} ${slot}`);
+  assert.equal(Number('weapon' in three.profile)+Number('sidearm' in three.profile),1,seed);
+  assert.ok(!two.history.some(h=>added.has(h.wheelId)));
+  const early=s=>s.history.filter(h=>!late.has(h.wheelId)).map(h=>`${h.wheelId}:${h.optionId}`);
+  assert.deepEqual(early(three),early(two),seed);
+  assert.deepEqual(replayCharacter(catalog,two).history,two.history);
+ }
+});
+
+test('ruleset 4 adds Power and Power mastery independently and keeps every ruleset 3 result',()=>{
+ const wheels=catalog.wheels.filter(w=>w.since===4);
+ assert.deepEqual(wheels.map(w=>w.slot),['powerLevel','powerMastery']);
+ for(const o of wheels.flatMap(w=>w.options)){assert.deepEqual(o.bonus,{});assert.equal(o.weightIf,undefined);}
+ const combos=new Set();
+ for(let i=0;i<600;i++){
+  const seed=`four-${i}`,three=generate(catalog,{seed,creation:3}),four=generate(catalog,{seed,creation:4});
+  const rolled=new Map(four.history.map(h=>[h.wheelId,h.optionId]));
+  for(const h of three.history)assert.equal(rolled.get(h.wheelId),h.optionId,`${seed} ${h.wheelId}`);
+  assert.deepEqual(four.stats,three.stats);
+  combos.add(`${four.profile.powerLevel}/${four.profile.powerMastery}`);
+ }
+ assert.ok(combos.size>40,`${combos.size} combinations`);
+ assert.match(portraitPrompt(catalog,generate(catalog,{seed:'scale'})),/Supernatural power: /);
 });
