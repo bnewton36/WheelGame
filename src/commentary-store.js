@@ -5,10 +5,12 @@ import {FREQUENCIES,validateCommentary} from './commentary.js';
 const KEY='fatebound.commentary.v1';
 export function loadCommentaryPrefs(storage=globalThis.localStorage){
  let saved={};try{saved=JSON.parse(storage?.getItem(KEY)??'{}')??{};}catch{}
- return {frequency:FREQUENCIES.includes(saved.frequency)?saved.frequency:'often',ai:saved.ai===true,recent:Array.isArray(saved.recent)?saved.recent.filter(id=>typeof id==='string').slice(-60):[]};
+ // Before v2 the stored default was 'often'; those saves move to the new every-roll default.
+ const frequency=saved.v===2&&FREQUENCIES.includes(saved.frequency)?saved.frequency:saved.frequency==='often'||!FREQUENCIES.includes(saved.frequency)?'always':saved.frequency;
+ return {frequency,ai:saved.ai===true,recent:Array.isArray(saved.recent)?saved.recent.filter(id=>typeof id==='string').slice(-60):[]};
 }
 export function saveCommentaryPrefs(prefs,storage=globalThis.localStorage){
- try{storage?.setItem(KEY,JSON.stringify({frequency:prefs.frequency,ai:!!prefs.ai,recent:prefs.recent.slice(-60)}));}catch{}
+ try{storage?.setItem(KEY,JSON.stringify({v:2,frequency:prefs.frequency,ai:!!prefs.ai,recent:prefs.recent.slice(-60)}));}catch{}
 }
 export async function loadCommentaryLibrary(fetchImpl=fetch){
  const response=await fetchImpl('/public/commentary/lines.json');if(!response.ok)throw new Error('Commentary library unavailable');

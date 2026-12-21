@@ -33,7 +33,7 @@ test('commentary speaks on roughly the reference share of rolls, never repeats a
  let rolls=0,spoken=0;
  for(let i=0;i<120;i++){
   const character=generate(catalog,{seed:`talk-${i}`},seededRandom(`talk-${i}`)),{said}=narrate(character);
-  const ids=said.filter(Boolean).map(l=>l.id);assert.equal(new Set(ids).size,ids.length,'repeated line');
+  const ids=said.filter(l=>l&&!l.id.startsWith('generic-')).map(l=>l.id);assert.equal(new Set(ids).size,ids.length,'repeated line');
   for(const [k,entry] of character.history.entries()){if(entry.pinned){assert.equal(said[k],null);continue;}rolls++;spoken+=Number(!!said[k]);}
  }
  const share=spoken/rolls;assert.ok(share>.5&&share<.75,`spoke on ${(share*100).toFixed(1)}% of rolls`);
@@ -83,7 +83,15 @@ test('character record keeps one clean line per real roll and builds a chronolog
 
 test('commentary preferences persist and tolerate bad storage',()=>{
  const store=new Map(),storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
- assert.deepEqual(loadCommentaryPrefs(storage),{frequency:'often',ai:false,recent:[]});
+ assert.deepEqual(loadCommentaryPrefs(storage),{frequency:'always',ai:false,recent:[]});
  saveCommentaryPrefs({frequency:'rarely',ai:true,recent:['a',3,'b']},storage);assert.deepEqual(loadCommentaryPrefs(storage),{frequency:'rarely',ai:true,recent:['a','b']});
- store.set('fatebound.commentary.v1','nope');assert.equal(loadCommentaryPrefs(storage).frequency,'often');
+ store.set('fatebound.commentary.v1','nope');assert.equal(loadCommentaryPrefs(storage).frequency,'always');
+});
+
+test('"Every roll" comments on every rolled choice, including ordinary ones',()=>{
+ for(let i=0;i<40;i++){
+  const c=generate(catalog,{seed:`e-${i}`},seededRandom(`e-${i}`)),said=narrate(c,{frequency:'always'}).said;
+  const rolled=c.history.filter(h=>!h.pinned).length;
+  assert.equal(said.filter(Boolean).length,rolled,`${c.id}: ${said.filter(Boolean).length}/${rolled}`);
+ }
 });

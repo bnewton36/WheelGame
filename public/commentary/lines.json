@@ -1,6 +1,12 @@
 {
  "version": 1,
  "frequency": {
+  "always": {
+   "label": "Every roll",
+   "base": 1,
+   "ramp": 0,
+   "maxRun": 1000000
+  },
   "often": {
    "label": "Often (reference)",
    "base": 0.55,
@@ -7185,6 +7191,306 @@
       "value": 20
      }
     ]
+   }
+  },
+  {
+   "id": "generic-01",
+   "text": "{result}. Noted.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-02",
+   "text": "{result}. The wheel has spoken. Quietly.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-03",
+   "text": "{result}, {chance}. Fine. Next.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-04",
+   "text": "So it is {result}. Sure.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-05",
+   "text": "{result}! Keep it rolling!",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-06",
+   "text": "{result} at {chance}. We take those.",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-07",
+   "text": "Okay, {result}. The build is building.",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-08",
+   "text": "{result}. Every story needs this part.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-09",
+   "text": "{result}. Honestly kind of sweet.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-10",
+   "text": "{result}. They will make it work.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-11",
+   "text": "{result}. The wheel is watching.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-12",
+   "text": "{result}. That will matter later.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-13",
+   "text": "Fate wrote down {result}. It does not forget.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-14",
+   "text": "{result}. I would have picked it too.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-15",
+   "text": "{result}. Exactly as planned. Allegedly.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-16",
+   "text": "{result}. Calculated.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-17",
+   "text": "Wait, {result}?",
+   "mood": "shock",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-18",
+   "text": "{result} at {chance}. The wheel really did that.",
+   "mood": "shock",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-19",
+   "text": "{result}. Bold choice, wheel.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-20",
+   "text": "{result}. We will pretend that is fine.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-21",
+   "text": "{result}. Could be worse. Could also be better.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-22",
+   "text": "{result}. The air shifted a little.",
+   "mood": "aura",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-23",
+   "text": "{result}. Something just clicked into place.",
+   "mood": "aura",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-24",
+   "text": "{result}. That will make for an interesting week.",
+   "mood": "contradiction",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-25",
+   "text": "{result}. Somehow this still adds up.",
+   "mood": "contradiction",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
    }
   }
  ]

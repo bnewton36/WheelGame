@@ -44,6 +44,7 @@ The record adds one field: `commentary`. It holds one entry per roll that got a 
    | The best candidate has priority 70–89 (notable rolls) | Base + 35% |
    | Otherwise | Base + ramp × rolls since the last line |
    | Chosen (pinned) origins | None |
+   | Frequency is **Every roll** (the default) | 100% on every rolled choice. 25 low-priority generic lines (marked `generic`, priority 5) fill in for ordinary rolls and may repeat within a run |
 
    In a simulation of 300 characters, "often" spoke on 63% of rolls, "sometimes" on 40% and "rarely" on 22%, with no repeats.
 4. **Which line.** Lines within 15 priority points of the best candidate compete. More specific lines weigh more. Repeating the previous line's mood weighs ×0.4, and a line used in another character recently (the last 40, kept per browser) weighs ×0.2.

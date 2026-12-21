@@ -4,7 +4,7 @@
 import {METRICS,matchesReaction,validRule} from './reactions.js';
 import {MOODS} from './character-record.js';
 
-export const FREQUENCIES=['often','sometimes','rarely','off'];
+export const FREQUENCIES=['always','often','sometimes','rarely','off'];
 // Commentary-only metrics, derived from the reaction context below.
 const EXTRA=['optionId','topStat','lowStat','topValue','lowValue','statSpread','sinceComment','commentRun','wheelName','firstRoll','speed','will'];
 const METRIC_SET=new Set([...METRICS,...EXTRA]);
@@ -69,7 +69,7 @@ export function inspectCommentary(snapshot,library,{commentary=[],recent=[],freq
  const context=commentaryContext(snapshot,commentary),used=new Set(commentary.map(c=>c.id)),lastMood=commentary.filter(c=>c.roll<context.rolls).at(-1)?.mood;
  const rows=library.lines.map(line=>{
   const matched=matchesReaction(line.when,context);
-  const blocked=!matched?'Rule did not match':used.has(line.id)?'Already said this run':/\{\w+\}/.test(fillLine(line.text,{entry:snapshot.entry,context}))?'Missing a template value':null;
+  const blocked=!matched?'Rule did not match':!line.generic&&used.has(line.id)?'Already said this run':/\{\w+\}/.test(fillLine(line.text,{entry:snapshot.entry,context}))?'Missing a template value':null;
   return {line,matched,blocked};
  });
  const pool=rows.filter(r=>!r.blocked).map(r=>r.line);
@@ -78,6 +78,7 @@ export function inspectCommentary(snapshot,library,{commentary=[],recent=[],freq
  if(frequency==='off'||!settings){reason='Commentary is off';}
  else if(context.pinned){reason='Chosen origin: nothing to react to';}
  else if(!pool.length){reason='No line fits this roll';}
+ else if(frequency==='always'){chance=1;reason='Every roll is commented';}
  else if(top>=90){chance=1;reason='Major moment: always commented';}
  else if(context.commentRun>=settings.maxRun){reason=`Breather after ${context.commentRun} lines in a row`;}
  else if(top>=70){chance=Math.min(1,settings.base+.35);reason='Notable roll';}

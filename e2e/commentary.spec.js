@@ -10,8 +10,9 @@ test('lines appear inline when reactions are off, are recorded per roll and surv
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await ready(page);
  await page.click('#auto');await expect(page.locator('#dossier .completed-dossier, .completed-dossier')).toBeVisible({timeout:60000});
  const character=await active(page);const said=character.commentary;
- expect(said.length).toBeGreaterThan(2);expect(said.length).toBeLessThan(character.history.length);
- expect(new Set(said.map(c=>c.id)).size).toBe(said.length);
+ expect(said.length).toBeGreaterThan(2);// Default is Every roll: each rolled (not chosen) result is commented on; only generic lines may repeat.
+ expect(said.length).toBe(character.history.filter(h=>!h.pinned).length);
+ const named=said.filter(c=>!c.id.startsWith('generic-'));expect(new Set(named.map(c=>c.id)).size).toBe(named.length);
  for(const c of said){expect(c.roll).toBeGreaterThan(0);expect(c.roll).toBeLessThanOrEqual(character.history.length);expect(c.cutaway).toBe(false);expect(c.text).not.toMatch(/\{\w+\}/);}
  await page.locator('.journal summary').click();await expect(page.locator('.journal-comment')).toHaveCount(said.length);
  await page.reload();await page.locator('.journal summary').click();await expect(page.locator('.journal-comment')).toHaveCount(said.length);
