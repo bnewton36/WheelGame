@@ -1,32 +1,32 @@
 [
   {
     "setting": "off",
-    "fps": 173,
-    "drawMs": 0.1,
+    "fps": 180,
+    "drawMs": 0.07,
     "peakParticles": 0
   },
   {
     "setting": "low",
-    "fps": 174,
-    "drawMs": 0.34,
+    "fps": 180,
+    "drawMs": 0.23,
     "peakParticles": 48
   },
   {
     "setting": "medium",
-    "fps": 172,
-    "drawMs": 0.34,
+    "fps": 180,
+    "drawMs": 0.23,
     "peakParticles": 73
   },
   {
     "setting": "high",
-    "fps": 173,
-    "drawMs": 0.34,
+    "fps": 180,
+    "drawMs": 0.23,
     "peakParticles": 72
   },
   {
     "setting": "ultra",
-    "fps": 173,
-    "drawMs": 0.36,
-    "peakParticles": 76
+    "fps": 180,
+    "drawMs": 0.22,
+    "peakParticles": 78
   }
 ]
