@@ -1,4 +1,6 @@
 import {createCharacter,nextWheel,roll,random,streamsFor,CREATION,rate,formatOdds,formStatus,explain,portraitPrompt,validateCatalog,activeForms,replayCharacter,applyChoice} from './engine.js';
+import {abilityBrief,ensureAbilityText,awaitingAi,applyAiText,sanitizeAbilityText,signatureOf} from './abilities.js';
+import {abilitySheet} from './ability-view.js';
 import {readCollection,writeCollection,readActive,writeActive,upsert} from './storage.js';
 import {completedDossier,currentCharacter} from './forge-view.js';
 import {activeForge} from './spinner-view.js';
@@ -33,7 +35,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)auto=false;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog,state=null,collection=[],collectionHealthy=true,tab='forge',busy=false,auto=false,rng=random,rotation=0,portraitBusy=false,portraitEnabled=false;
 reactions.getBuild=()=>({catalog,state});
-// Character depth: 2 = full profile (default), 1 = classic. Stored per character as selections.creation.
+// Character depth: 5 = full profile (default), 1 = classic. Stored per character as selections.creation.
 const DEPTH_KEY='fatebound.depth.v1',loadDepth=()=>{try{return localStorage.getItem(DEPTH_KEY)==='1'?1:CREATION;}catch{return CREATION;}};
 let selections={universe:'',race:'',seed:'',creation:loadDepth()},toastTimer,portraitError='';
 // Life journey (src/journey.js): `state.journey` holds its rolls; `life` is the state derived from them.
@@ -49,9 +51,31 @@ function beginJourney(){if(!state?.complete||state.journey)return;state.journey=
 /** Restores an untrusted stored or imported character's journey and commentary (creation already replayed). */
 function restoreLifeRecord(verified,input){
  if(input.journey&&verified.complete){const journey=sanitizeJourney(catalog,verified,input.journey);if(journey)verified.journey=journey;}
- verified.commentary=sanitizeCommentary(input.commentary,rollCount(verified));return verified;
+ verified.commentary=sanitizeCommentary(input.commentary,rollCount(verified));
+ if(input.abilityText)verified.abilityText=sanitizeAbilityText(input.abilityText);return verified;
 }
 const fullPrompt=()=>portraitPrompt(catalog,state)+lifePortraitDetails(catalog,life);
+let abilitiesEnabled=false,writingAbilities=false;const askedAbilities=new Set();
+/** Gives every additional ability a description now, then asks the AI writer (if any) to improve it. */
+function syncAbilities(){
+ if(!state?.complete)return;
+ const brief=abilityBrief(catalog,state,life);if(!brief.abilities.length)return;
+ const {text,changed}=ensureAbilityText(state.selections.seed||state.id,brief,state.abilityText);state.abilityText=text;
+ if(changed){saveActive();saveCharacter();}
+ const waiting=awaitingAi(brief,text);
+ const request=`${state.id}|${signatureOf(brief.facts)}|${waiting.map(a=>a.key).join()}`;
+ if(!abilitiesEnabled||writingAbilities||!waiting.length||askedAbilities.has(request))return;
+ askedAbilities.add(request);writingAbilities=true;
+ const character=structuredClone(state),body=JSON.stringify({selections:character.selections,history:character.history,journey:character.journey,abilityText:character.abilityText,keys:waiting.map(a=>a.key)});
+ fetch('/api/abilities',{method:'POST',headers:{'Content-Type':'application/json'},body}).then(r=>r.ok?r.json():null).then(result=>{
+  if(!result)return;
+  const target=state?.id===character.id?state:collection.find(c=>c.id===character.id);if(!target)return;
+  const merged=applyAiText(target.abilityText,result.entries,result.signature);if(!merged.changed)return;
+  target.abilityText=merged.text;
+  if(target===state){saveActive();saveCharacter();const sheet=document.querySelector('.ability-sheet');if(sheet)sheet.outerHTML=abilitySheet(catalog,state,life);}
+  else{writeCollection(collection);}
+ }).catch(error=>console.warn('AI abilities unavailable:',error.message)).finally(()=>{writingAbilities=false;syncAbilities();});
+}
 let wheelRenderer=null,commentaryLibrary=null,commentaryPrefs=loadCommentaryPrefs(),aiCommentaryAvailable=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vfx=vfxFlags();// Dimensional WebGL2 effects: off unless ?vfx=1 (remembered); ?vfxdebug=1 shows timings
@@ -78,17 +102,19 @@ function journalMarkup(){const comments=new Map((state?.commentary??[]).map(c=>[
 function renderForge({focusId=document.activeElement?.closest('#forge')?document.activeElement.id:null}={}){
  const settingsOpen=$('.origin-settings')?.open,oddsOpen=$('.odds-disclosure')?.open;
  wheelRenderer?.destroy();wheelRenderer=null;
+ syncAbilities();
  const living=journeyRunning(),wheel=state?(living?nextJourneyWheel(catalog,life):nextWheel(catalog,state)):null,complete=state?.complete&&!living;
  $('#forge').classList.toggle('forge-complete',!!complete);
  if(complete){
   const ended=!!life?.life.ended,saved=collection.some(c=>c.id===state.id)?'Saved to this browser’s collection.':'Export a copy to keep this character.';
   const intro=ended?`<h1>Their legend</h1><p>${rollCount(state)} rolls: creation and a life of ${life.stats.actions} deeds. ${saved}</p>`:`<h1>Your character</h1><p>${state.history.length} rolls complete. ${saved}</p>`;
-  $('#forge').innerHTML=`<div class="intro complete-intro"><div>${intro}</div><div class="complete-actions">${state.journey?'':'<button id="begin-journey" class="primary">Live their life</button>'}<button id="spin" class="secondary">Forge another</button></div></div>${ended?legacyCard(catalog,state,life,{portraitUrl:safePortrait(state.portrait)}):''}<article class="completed-dossier" id="dossier" aria-label="Completed character">${dossier()}</article>${journalMarkup()}`;
+  $('#forge').innerHTML=`<div class="intro complete-intro"><div>${intro}</div><div class="complete-actions">${state.journey?'':'<button id="begin-journey" class="primary">Live their life</button>'}<button id="spin" class="secondary">Forge another</button></div></div>${ended?legacyCard(catalog,state,life,{portraitUrl:safePortrait(state.portrait)}):''}${abilitySheet(catalog,state,life)}<article class="completed-dossier" id="dossier" aria-label="Completed character">${dossier()}</article>${journalMarkup()}`;
   $('#spin').onclick=startOver;if($('#begin-journey'))$('#begin-journey').onclick=()=>{if(busy)return;beginJourney();renderForge({focusId:'spin'});};
   bindDossier();restoreForgeFocus(focusId);return;
  }
  const previewWheel=wheel??nextWheel(catalog,createCharacter(catalog,selections));
  $('#forge').innerHTML=activeForge(catalog,state,{wheel,previewWheel,selections,busy,auto,life:living?life:null,journeyOn});
+ if(living&&abilityBrief(catalog,state,life).abilities.length)$('#forge').insertAdjacentHTML('beforeend',`<details class="living-abilities"><summary>Abilities so far</summary>${abilitySheet(catalog,state,life)}</details>`);
  $('#journey-select').onchange=e=>{journeyOn=e.target.value!=='off';try{localStorage.setItem(JOURNEY_KEY,journeyOn?'on':'off');}catch{}};
  $('#universe-select').onchange=e=>{selections.universe=e.target.value;selections.race='';renderForge();};
  $('#race-select').onchange=e=>{selections.race=e.target.value;if(selections.race)selections.universe=catalog.races.find(r=>r.id===selections.race).universe;renderForge();};
@@ -158,7 +184,7 @@ async function spin(){
   await reveal(event,plan);
   busy=false;renderForge({focusId});announce(`${result.option.name}. ${sheet?'Your character is complete.':`Next: ${(journeyRunning()?nextJourneyWheel(catalog,life):nextWheel(catalog,state)).name}.`}`);
   if(sheet&&tab==='forge')$('#dossier').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
-  if(result.probability<=.08&&!result.wheel.pinned)($('.result-strip')??$('#dossier'))?.classList.add('rare');
+  if((result.option.odds??result.probability)<=.08&&!result.wheel.pinned)($('.result-strip')??$('#dossier'))?.classList.add('rare');
   if(auto&&!sheet)setTimeout(()=>{if(auto)spin();},reduced?30:0);
  } catch(error){busy=false;auto=false;toast(error.message);renderForge();}
 }
@@ -282,7 +308,7 @@ async function init(){
  const response=await fetch('/data/catalog.json');if(!response.ok)throw new Error('The universe catalog could not be loaded.');catalog=await response.json();const errors=[...validateCatalog(catalog),...validateJourney(catalog)];if(errors.length)throw new Error(errors.join('; '));
  try{collection=readCollection().map(input=>{const verified=replayCharacter(catalog,input);verified.id=typeof input.id==='string'?input.id:verified.id;verified.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';verified.createdAt=input.createdAt??verified.createdAt;if(safePortrait(input.portrait)!=='/public/rift-wanderer.png')verified.portrait=input.portrait;return restoreLifeRecord(verified,input);});}catch{collection=[];collectionHealthy=false;toast('Stored collection could not be read. It has been left untouched.');}
  try{const active=readActive();if(active){let checked=createCharacter(catalog,active.selections);for(const h of active.history){const w=nextWheel(catalog,checked);if(w?.id!==h.wheelId)throw new Error('Invalid saved spin');checked=applyChoice(catalog,checked,w,h.optionId);}state=restoreLifeRecord({...checked,id:active.id,name:active.name,portrait:safePortrait(active.portrait)==='/public/rift-wanderer.png'?undefined:active.portrait},active);setLife();selections={...state.selections,creation:loadDepth()};rng=streamsFor(catalog,state.selections,state.history);}}catch{toast('Saved spin could not be restored. Your collection is still available.');}
- try{const config=await fetch('/api/config');if(config.ok){const data=await config.json();portraitEnabled=data.portraitsEnabled;aiCommentaryAvailable=!!data.commentaryEnabled;}}catch{}
+ try{const config=await fetch('/api/config');if(config.ok){const data=await config.json();portraitEnabled=data.portraitsEnabled;aiCommentaryAvailable=!!data.commentaryEnabled;abilitiesEnabled=!!data.abilitiesEnabled;}}catch{}
  try{commentaryLibrary=await loadCommentaryLibrary();}catch(error){console.warn('Commentary unavailable:',error.message);}
  mountCommentarySettings();
  await reactions.load();

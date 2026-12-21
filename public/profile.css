@@ -25,3 +25,15 @@
 .profile-group dd span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
 @media(max-width:1000px){.attribute-groups,.profile-groups{grid-template-columns:1fr}}
 @media(max-width:760px){.attribute-list li,.profile-group dl>div{grid-template-columns:110px minmax(0,1fr) auto}.profile-group dl>div{grid-template-columns:110px minmax(0,1fr)}}
+
+.ability-sheet{margin-top:24px;background:#fff;color:#17213a;padding:24px 30px;--muted:#5b6478}
+.ability-sheet h3,.ability-sheet strong,.ability-sheet dd,.ability-sheet p{color:#17213a}
+.ability-sheet h3{font-size:19px}
+.ability-rating,.racial-ability{font-size:14px;margin-top:8px}
+.racial-ability span{color:var(--muted);margin:0 6px}
+.ability-card dl{margin:8px 0 0}
+.ability-card dl>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;font-size:14px;padding:3px 0}
+.ability-card dt{color:var(--muted)}
+.ability-card dd{margin:0;overflow-wrap:anywhere}
+.living-abilities{margin-top:18px}
+.living-abilities>summary{cursor:pointer;font-weight:600}
