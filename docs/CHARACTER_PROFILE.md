@@ -15,6 +15,7 @@ Content is in [data/profile-authoring.mjs](../data/profile-authoring.mjs). `npm 
 - **No side effects before transformations.** Profile wheels that roll before transformations change only the new stats, and they grant only tags that no original wheel, option, transformation or incompatibility rule checks. A test enforces this.
 - **Late wheels.** Ultimate ability and the limitations are `late: true`. They roll after every transformation and may change any stat. Once a late wheel has rolled, no further transformation wheels open.
 - **Original weights unchanged.** No original wheel's weights were changed.
+- **Ruleset 7 evens out the character features.** Age, height, background, the seven attribute wheels, strength, speed, fighting skill, weapons, fighting style, combat experience, personality, alignment, social status, occupation, motivation, Power and Power mastery give every option that a character is eligible for the same chance. Race and build `weightIf` shifts are ignored on those wheels (eligibility rules like "not human" still apply). Abilities, limitations, transformations and the original wheels keep their odds, and characters made under rulesets 1–6 replay exactly as before.
 - **Combat rating.**
   - Ruleset 1 keeps `rating.combat`.
   - Ruleset 2 uses `rating.combatV2`, which also counts battle IQ, reflexes, agility, endurance and weapon mastery. The weights sum to 1.

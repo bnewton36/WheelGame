@@ -12,6 +12,10 @@ for(const {after,...wheel} of profileWheels){
  wheels.splice(at,0,wheel);
 }
 wheels.splice(wheels.findIndex(w=>w.late),0,...combatWheels,...giftWheels,...magnitudeWheels);
+// Ruleset 7: character features roll with equal odds among the options a character is eligible for.
+const EVEN=new Set(['age-span','height','background','endurance','agility','reflexes','iq','battle-iq','wisdom','mental-resistance','personality','alignment','social-status','occupation','motivation','fighting-style','weapon','weapon-mastery','combat-experience','strength','speed','fighting-skill','unarmed-weapon','power-level','power-mastery']);
+for(const w of wheels)if(EVEN.has(w.id)&&!w.until)w.even=true;
+for(const id of EVEN)if(!wheels.some(w=>w.id===id))throw new Error('Unknown even wheel '+id);
 for(const r of races){if(!racialAbilities[r.id])throw new Error(`No racial ability for ${r.id}`);r.racial=racialAbilities[r.id];}
 const rules={...baseRules,creation:5,derivedStats,statLabels:STAT_LABELS,tagLabels:TAG_LABELS,rating:{...baseRules.rating,combatV2}};
 // The life journey (data/journey-authoring.mjs) is read only after creation; creation ignores it.

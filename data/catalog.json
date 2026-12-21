@@ -4872,6 +4872,7 @@
       "id": "age",
       "name": "Age",
       "since": 2,
+      "until": 5,
       "stream": "profile",
       "group": "origin",
       "slot": "age",
@@ -4883,7 +4884,7 @@
         {
           "id": "young",
           "name": "Young adult",
-          "weight": 30,
+          "weight": 1,
           "tags": [
             "young-adult"
           ],
@@ -5063,6 +5064,299 @@
           "appearance": ""
         }
       ]
+    },
+    {
+      "id": "age-span",
+      "name": "Age",
+      "since": 6,
+      "stream": "profile",
+      "group": "origin",
+      "slot": "age",
+      "reactionCategory": "origin",
+      "requires": {},
+      "unit": "years",
+      "note": "Every character rolls an age from young adult to older than the galaxy. Every band is equally likely; humans stop at elder, so they choose among four bands and other races among all twelve.",
+      "options": [
+        {
+          "id": "young",
+          "name": "Young adult",
+          "weight": 1,
+          "tags": [
+            "young-adult"
+          ],
+          "bonus": {
+            "agility": 5,
+            "wisdom": -5
+          },
+          "requires": {},
+          "range": [
+            18,
+            24
+          ],
+          "description": "Just starting out.",
+          "appearance": ""
+        },
+        {
+          "id": "prime",
+          "name": "In their prime",
+          "weight": 1,
+          "tags": [
+            "prime-age"
+          ],
+          "bonus": {
+            "endurance": 5
+          },
+          "requires": {},
+          "range": [
+            25,
+            39
+          ],
+          "description": "At the height of their strength.",
+          "appearance": ""
+        },
+        {
+          "id": "seasoned",
+          "name": "Seasoned",
+          "weight": 1,
+          "tags": [
+            "seasoned"
+          ],
+          "bonus": {
+            "wisdom": 8,
+            "battleIq": 5,
+            "agility": -5
+          },
+          "requires": {},
+          "range": [
+            40,
+            59
+          ],
+          "description": "Experienced, and slowing a little.",
+          "appearance": ""
+        },
+        {
+          "id": "elder",
+          "name": "Elder",
+          "weight": 1,
+          "tags": [
+            "elder"
+          ],
+          "bonus": {
+            "wisdom": 15,
+            "battleIq": 8,
+            "agility": -10,
+            "endurance": -8
+          },
+          "requires": {},
+          "range": [
+            60,
+            119
+          ],
+          "description": "A long life behind them.",
+          "appearance": ""
+        },
+        {
+          "id": "venerable",
+          "name": "Venerable",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 20,
+            "iq": 5
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            120,
+            499
+          ],
+          "description": "Has outlived many generations.",
+          "appearance": ""
+        },
+        {
+          "id": "centuries",
+          "name": "Centuries old",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 20,
+            "iq": 5
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            500,
+            2999
+          ],
+          "description": "Remembers kingdoms that no longer exist.",
+          "appearance": ""
+        },
+        {
+          "id": "ancient",
+          "name": "Ancient",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 20,
+            "iq": 5
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            3000,
+            49999
+          ],
+          "description": "Older than most written history.",
+          "appearance": ""
+        },
+        {
+          "id": "primeval",
+          "name": "Primeval",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 20,
+            "iq": 5
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            50000,
+            9999999
+          ],
+          "description": "Predates civilization itself.",
+          "appearance": ""
+        },
+        {
+          "id": "mountains",
+          "name": "Older than the mountains",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 25,
+            "iq": 8
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            10000000,
+            999999999
+          ],
+          "description": "Was here before the mountains rose.",
+          "appearance": ""
+        },
+        {
+          "id": "world",
+          "name": "Older than the world",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 25,
+            "iq": 8
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            1000000000,
+            4400000000
+          ],
+          "description": "Was here before the planet formed.",
+          "appearance": ""
+        },
+        {
+          "id": "sun",
+          "name": "Older than the sun",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 25,
+            "iq": 8
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            4600000000,
+            13500000000
+          ],
+          "description": "Was here before the stars lit.",
+          "appearance": ""
+        },
+        {
+          "id": "galaxy",
+          "name": "Older than the galaxy",
+          "weight": 1,
+          "tags": [
+            "ancient-age"
+          ],
+          "bonus": {
+            "wisdom": 25,
+            "iq": 8
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            13600000000,
+            40000000000
+          ],
+          "description": "Was here before the galaxy took shape.",
+          "appearance": ""
+        }
+      ],
+      "even": true
     },
     {
       "id": "height",
@@ -5252,7 +5546,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "background",
@@ -5482,7 +5777,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "aptitude",
@@ -5666,7 +5962,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "agility",
@@ -5795,7 +6092,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "reflexes",
@@ -5898,7 +6196,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "iq",
@@ -6017,7 +6316,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "battle-iq",
@@ -6164,7 +6464,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "wisdom",
@@ -6295,7 +6596,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "mental-resistance",
@@ -6422,7 +6724,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "personality",
@@ -6644,7 +6947,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "alignment",
@@ -6941,7 +7245,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "social-status",
@@ -7129,7 +7434,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "occupation",
@@ -7449,7 +7755,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "motivation",
@@ -7726,7 +8033,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "training",
@@ -9974,7 +10282,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "weapon",
@@ -10186,7 +10495,8 @@
           "description": "A weapon from before recorded history. It chose them.",
           "appearance": "a radiant weapon etched with ancient script"
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "weapon-mastery",
@@ -10330,7 +10640,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "combat-experience",
@@ -10519,7 +10830,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "passive",
@@ -10862,7 +11174,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "speed",
@@ -10946,7 +11259,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "fighting-skill",
@@ -11030,7 +11344,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "unarmed-weapon",
@@ -11100,7 +11415,8 @@
           "description": "",
           "appearance": ""
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "gift-eligibility",
@@ -46704,7 +47020,8 @@
           "appearance": "",
           "rank": 15
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "power-mastery",
@@ -46795,7 +47112,8 @@
           "appearance": "",
           "rank": 6
         }
-      ]
+      ],
+      "even": true
     },
     {
       "id": "ultimate",

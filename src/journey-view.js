@@ -17,11 +17,12 @@ export function currentLife(catalog,life){
  const recent=life.life.items.filter(i=>i.source==='journey').slice(-4).reverse();
  return `<details class="current-character current-life" open><summary>${esc(s.title??'Untitled')} <strong>${esc(race?.name)}</strong></summary>
   <div class="live-stats"><span>Combat <b>${s.rating.combat}</b></span><span>Wealth <b>${esc(s.wealth.tier)}</b></span><span>Renown <b>${esc(s.renown.tier)}</b></span></div>
-  <p>${s.deeds} deed${s.deeds===1?'':'s'}${s.age?` · age ${s.age.now}`:''} · ${s.powers.length} powers · ${s.weapons.length} weapon${s.weapons.length===1?'':'s'}</p>
+  <p>${s.deeds} deed${s.deeds===1?'':'s'}${s.age?` · age ${years(s.age.now)}`:''} · ${s.powers.length} powers · ${s.weapons.length} weapon${s.weapons.length===1?'':'s'}</p>
   ${recent.length?`<ul class="live-profile" aria-label="Recent changes">${recent.map(i=>`<li><small>${esc(i.active?`Gained ${i.kind}`:`Lost ${i.kind}`)}</small>${esc(i.name)}</li>`).join('')}</ul>`:''}</details>`;
 }
 
 const row=(label,value,extra='')=>value?`<div><dt>${esc(label)}</dt><dd>${value}${extra}</dd></div>`:'';
+const years=n=>Number(n).toLocaleString('en-US');
 const list=items=>items.map(i=>esc(i.name)).join(', ');
 const change=(now,start)=>now!==start?` <span class="legacy-change ${now>start?'up':'down'}">${signed(now-start)}</span>`:'';
 
@@ -43,11 +44,11 @@ export function legacyCard(catalog,state,life,{portraitUrl}){
   <div class="legacy-card ${s.ended==='fallen'?'fallen':''}">
    <div class="legacy-art">${art}</div>
    <div class="legacy-panel">
-    <p class="legacy-kicker">${esc(ending)}${s.age?` · age ${s.age.now}`:''}</p>
+    <p class="legacy-kicker">${esc(ending)}${s.age?` · age ${years(s.age.now)}`:''}</p>
     <h2 id="legacy-heading" tabindex="-1">${esc(state.name==='Unnamed wanderer'?race?.name:state.name)}</h2>
     <p class="legacy-title">${esc(s.title??'No title')}</p>
     <dl class="legacy-stats">
-     ${row('Race',esc(race?.name))}${row('Kingdom',esc(value('kingdom')))}${row('Age',s.age?`${s.age.now}`:'',s.age&&s.age.now!==s.age.start?` <span class="legacy-change">was ${s.age.start}</span>`:'')}
+     ${row('Race',esc(race?.name))}${row('Kingdom',esc(value('kingdom')))}${row('Age',s.age?years(s.age.now):'',s.age&&s.age.now!==s.age.start?` <span class="legacy-change">was ${years(s.age.start)}</span>`:'')}
      ${row('Height',esc(value('height')?`${value('height')}${life.profile.heightValue?` · ${life.profile.heightValue} cm`:''}`:''))}
      ${row('Wealth',esc(s.wealth.tier),change(s.wealth.value,s.wealth.start))}${row('Renown',esc(s.renown.tier),change(s.renown.value,s.renown.start))}
      ${row('Strength',String(stat('power')),change(stat('power'),startStat('power')))}${row('Speed',String(stat('speed')),change(stat('speed'),startStat('speed')))}

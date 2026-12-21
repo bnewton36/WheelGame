@@ -19,7 +19,7 @@ const when=(rule,times)=>({when:rule,times});
 const o=(id,name,weight,extra={})=>({id,name,weight,tags:extra.tags??[],bonus:extra.bonus??{},requires:extra.requires??{},
  ...(extra.weightIf?{weightIf:extra.weightIf}:{}),...(extra.range?{range:extra.range}:{}),description:extra.description??'',appearance:extra.appearance??''});
 /** w(id, name, group, slot, options, {after, requires, late, note, unit}) */
-const w=(id,name,group,slot,options,extra={})=>({id,name,since:2,stream:'profile',group,slot,reactionCategory:group,
+const w=(id,name,group,slot,options,extra={})=>({id,name,since:extra.since??2,...(extra.until?{until:extra.until}:{}),stream:'profile',group,slot,reactionCategory:group,
  requires:extra.requires??{},...(extra.late?{late:true}:{}),...(extra.unit?{unit:extra.unit}:{}),note:extra.note??'',after:extra.after,options});
 
 // Attribute bands: six results from disastrous to off the charts. Deltas apply to the stat's starting value,
@@ -59,19 +59,31 @@ export const profileWheels=[
   o('hidden-realm','Hidden realm',1,{tags:['hidden-realm'],bonus:{wisdom:6},description:'A place not on any map, which outsiders were never meant to find.'})
  ],{after:'subrace',note:'Homelands come from your power system. Every character can also be a nomad or an exile.'}),
  w('age','Age','origin','age',[
-  o('young','Young adult',30,{tags:['young-adult'],range:[18,24],bonus:{agility:5,wisdom:-5}}),
+  o('young','Young adult',1,{tags:['young-adult'],range:[18,24],bonus:{agility:5,wisdom:-5}}),
   o('prime','In their prime',38,{tags:['prime-age'],range:[25,39],bonus:{endurance:5}}),
   o('seasoned','Seasoned',20,{tags:['seasoned'],range:[40,59],bonus:{wisdom:8,battleIq:5,agility:-5}}),
   o('elder','Elder',8,{tags:['elder'],range:[60,119],bonus:{wisdom:15,battleIq:8,agility:-10,endurance:-8}}),
   o('ancient','Ancient',4,{tags:['ancient-age'],range:[120,2400],requires:not(has('human')),bonus:{wisdom:20,iq:5},weightIf:[when(anyTag('elf','wood-elf','dark-elf','vampire','dragon','dragonborn','angel','shinjin','lich','demon','devil','celestial','fae','namekian'),4)]})
- ],{after:'kingdom',unit:'years',note:'Every character rolls an age band. Long-lived races are far more likely to be ancient.'}),
+ ],{until:5,after:'kingdom',unit:'years',note:'Every character rolls an age band. Long-lived races are far more likely to be ancient.'}),
+ w('age-span','Age','origin','age',[
+  o('young','Young adult',1,{tags:['young-adult'],range:[18,24],bonus:{agility:5,wisdom:-5},description:'Just starting out.'}),
+  o('prime','In their prime',1,{tags:['prime-age'],range:[25,39],bonus:{endurance:5},description:'At the height of their strength.'}),
+  o('seasoned','Seasoned',1,{tags:['seasoned'],range:[40,59],bonus:{wisdom:8,battleIq:5,agility:-5},description:'Experienced, and slowing a little.'}),
+  o('elder','Elder',1,{tags:['elder'],range:[60,119],bonus:{wisdom:15,battleIq:8,agility:-10,endurance:-8},description:'A long life behind them.'}),
+  ...[['venerable','Venerable',1,[120,499],'Has outlived many generations.'],['centuries','Centuries old',1,[500,2999],'Remembers kingdoms that no longer exist.'],
+   ['ancient','Ancient',1,[3000,49999],'Older than most written history.'],['primeval','Primeval',1,[50000,9999999],'Predates civilization itself.']]
+   .map(([id,name,weight,range,description])=>o(id,name,weight,{tags:['ancient-age'],range,requires:not(has('human')),bonus:{wisdom:20,iq:5},description})),
+  ...[['mountains','Older than the mountains',1,[10000000,999999999],'Was here before the mountains rose.'],['world','Older than the world',1,[1000000000,4400000000],'Was here before the planet formed.'],
+   ['sun','Older than the sun',1,[4600000000,13500000000],'Was here before the stars lit.'],['galaxy','Older than the galaxy',1,[13600000000,40000000000],'Was here before the galaxy took shape.']]
+   .map(([id,name,weight,range,description])=>o(id,name,weight,{tags:['ancient-age'],range,requires:not(has('human')),bonus:{wisdom:25,iq:8},description}))
+ ],{since:6,after:'age',unit:'years',note:'Every character rolls an age from young adult to older than the galaxy. Every band is equally likely; humans stop at elder, so they choose among four bands and other races among all twelve.'}),
  w('height','Height','origin','height',[
   o('short','Short',18,{tags:['short-stature'],range:[145,162],bonus:{agility:5},weightIf:[when(anyTag('halfling','goblin','tontatta','dwarf'),4)]}),
   o('average','Average height',44,{range:[163,180]}),
   o('tall','Tall',26,{tags:['tall-stature'],range:[181,196],bonus:{endurance:3}}),
   o('towering','Towering',9,{tags:['towering'],range:[197,240],bonus:{endurance:6,agility:-4},weightIf:[when(anyTag('orc','golem','oni','longarm','longleg'),3)]}),
   o('colossal','Colossal',3,{tags:['colossal'],range:[250,1200],requires:not(has('human')),bonus:{endurance:12,agility:-10},weightIf:[when(anyTag('giant','ancient-giant'),25)]})
- ],{after:'age',unit:'cm',note:'Every character rolls a height band; some races run small or large.'}),
+ ],{after:'age-span',unit:'cm',note:'Every character rolls a height band; some races run small or large.'}),
  w('background','Background','origin','background',[
   o('village','Village upbringing',20,{tags:['humble-roots'],bonus:{endurance:6},weightIf:[when(has('frontier-born'),1.4)]}),
   o('street','Street survivor',15,{tags:['street-born'],bonus:{reflexes:8,resistance:4},weightIf:[when(has('frontier-born'),1.6),when(has('capital-born'),1.3)]}),

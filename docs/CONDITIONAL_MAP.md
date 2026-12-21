@@ -78,11 +78,30 @@ Trigger: Always. Ruleset 2. Every character rolls an age band. Long-lived races 
 
 | Outcome | Weight | Additional gate | Grants | Effect / limitation |
 |---|---:|---|---|---|
-| Young adult (18–24 years) | 30 | Always | young-adult | {"agility":5,"wisdom":-5} |
+| Young adult (18–24 years) | 1 | Always | young-adult | {"agility":5,"wisdom":-5} |
 | In their prime (25–39 years) | 38 | Always | prime-age | {"endurance":5} |
 | Seasoned (40–59 years) | 20 | Always | seasoned | {"wisdom":8,"battleIq":5,"agility":-5} |
 | Elder (60–119 years) | 8 | Always | elder | {"wisdom":15,"battleIq":8,"agility":-10,"endurance":-8} |
 | Ancient (120–2400 years) | 4<br>×4 if (elf OR wood-elf OR dark-elf OR vampire OR dragon OR dragonborn OR angel OR shinjin OR lich OR demon OR devil OR celestial OR fae OR namekian) | NOT (human) | ancient-age | {"wisdom":20,"iq":5} |
+
+### Age [age-span]
+
+Trigger: Always. Ruleset 6. Every character rolls an age from young adult to older than the galaxy. Every band is equally likely; humans stop at elder, so they choose among four bands and other races among all twelve.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Young adult (18–24 years) | 1 | Always | young-adult | Just starting out. |
+| In their prime (25–39 years) | 1 | Always | prime-age | At the height of their strength. |
+| Seasoned (40–59 years) | 1 | Always | seasoned | Experienced, and slowing a little. |
+| Elder (60–119 years) | 1 | Always | elder | A long life behind them. |
+| Venerable (120–499 years) | 1 | NOT (human) | ancient-age | Has outlived many generations. |
+| Centuries old (500–2999 years) | 1 | NOT (human) | ancient-age | Remembers kingdoms that no longer exist. |
+| Ancient (3000–49999 years) | 1 | NOT (human) | ancient-age | Older than most written history. |
+| Primeval (50000–9999999 years) | 1 | NOT (human) | ancient-age | Predates civilization itself. |
+| Older than the mountains (10000000–999999999 years) | 1 | NOT (human) | ancient-age | Was here before the mountains rose. |
+| Older than the world (1000000000–4400000000 years) | 1 | NOT (human) | ancient-age | Was here before the planet formed. |
+| Older than the sun (4600000000–13500000000 years) | 1 | NOT (human) | ancient-age | Was here before the stars lit. |
+| Older than the galaxy (13600000000–40000000000 years) | 1 | NOT (human) | ancient-age | Was here before the galaxy took shape. |
 
 ### Height [height]
 

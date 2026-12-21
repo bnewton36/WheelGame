@@ -22,7 +22,7 @@ test('the catalog validates and every new wheel is a ruleset 2 profile wheel wit
  assert.deepEqual(validateCatalog(catalog),[]);
  assert.ok(profileIds.size>=25);
  for(const w of catalog.wheels.filter(w=>w.since>1)){assert.equal(w.stream,({3:'extra',4:'magnitude',5:'gifts'})[w.since]??'profile',w.id);assert.ok(w.slot||w.gift,w.id);assert.ok(w.note,w.id);}
- assert.equal(CREATION,5);
+ assert.equal(CREATION,7);
 });
 
 test('profile wheels before transformations cannot change any original gate or stat',()=>{
@@ -39,7 +39,7 @@ test('profile wheels before transformations cannot change any original gate or s
 
 test('a seed gives the same original-wheel results in both rulesets (seed parity)',()=>{
  for(let i=0;i<600;i++){
-  const seed=`parity-${i}`,classic=generate(catalog,{seed,creation:1}),full=generate(catalog,{seed});
+  const seed=`parity-${i}`,classic=generate(catalog,{seed,creation:1}),full=generate(catalog,{seed,creation:5});
   assert.deepEqual(originalPath(full.history),originalPath(classic.history),seed);
   assert.deepEqual(full.forms,classic.forms,seed);
   for(const stat of ORIGINAL_STATS.filter(s=>s!=='potential'))assert.ok(full.stats[stat]<=classic.stats[stat]+55,seed);
@@ -52,7 +52,7 @@ test('records without a ruleset replay on the original sequence; full profiles r
  assert.ok(classic.history.every(h=>!profileIds.has(h.wheelId)));
  assert.deepEqual(replayCharacter(catalog,classic).history,classic.history);
  const full=generate(catalog,{seed:'modern'});
- assert.equal(full.selections.creation,5);
+ assert.equal(full.selections.creation,7);
  const again=replayCharacter(catalog,JSON.parse(JSON.stringify(full)));
  assert.deepEqual(again.profile,full.profile);assert.deepEqual(again.stats,full.stats);
  // A full-profile history cannot be replayed as a classic record, and vice versa.
@@ -85,7 +85,7 @@ test('conditional wheels and options follow the established character',()=>{
   if(s.profile.occupation==='ruler')assert.ok(s.tags.includes('royal-blood'));
   if(s.profile.occupation==='knight')assert.ok(['gentry','royal-blood','highborn','military-family'].some(t=>s.tags.includes(t)));
   if(s.profile.weapon==='katana')assert.ok(s.tags.includes('blade-style'));
-  if(s.profile.age==='ancient')assert.ok(!s.tags.includes('human'));
+  if(['venerable','centuries','ancient','primeval','mountains','world','sun','galaxy'].includes(s.profile.age))assert.ok(!s.tags.includes('human'));
   // Late wheels come after every transformation wheel.
   const lastForm=s.history.findLastIndex(h=>h.wheelId.startsWith('form:')),firstLate=s.history.findIndex(h=>catalog.wheels.find(w=>w.id===h.wheelId)?.late);
   if(lastForm>=0&&firstLate>=0)assert.ok(lastForm<firstLate);
@@ -105,7 +105,7 @@ test('age and height values are deterministic, inside their band and use no game
  for(let i=0;i<200;i++){
   const s=generate(catalog,{seed:`range-${i}`});
   for(const slot of ['age','height']){
-   const option=catalog.wheels.find(w=>w.slot===slot).options.find(o=>o.id===s.profile[slot]);
+   const option=catalog.wheels.filter(w=>w.slot===slot&&!w.until).flatMap(w=>w.options).find(o=>o.id===s.profile[slot]);
    const value=s.profile[`${slot}Value`];assert.ok(value>=option.range[0]&&value<=option.range[1],`${slot} ${value}`);
   }
  }
@@ -184,4 +184,40 @@ test('ruleset 4 adds Power and Power mastery independently and keeps every rules
  }
  assert.ok(combos.size>40,`${combos.size} combinations`);
  assert.match(portraitPrompt(catalog,generate(catalog,{seed:'scale'})),/Supernatural power: /);
+});
+
+test('ruleset 6 age spans young adult to older than the galaxy and leaves the other wheels in place',()=>{
+ const age=catalog.wheels.find(w=>w.id==='age-span');
+ assert.equal(age.options.length,12);assert.equal(age.options.at(-1).name,'Older than the galaxy');
+ for(let i=1;i<age.options.length;i++)assert.equal(age.options[i].range[0]>age.options[i-1].range[1],true);
+ const seen=new Set();
+ for(let i=0;i<1500;i++){
+  const seed='six-'+i,five=generate(catalog,{seed,creation:5}),six=generate(catalog,{seed});
+  seen.add(six.profile.age);
+  assert.ok(six.profile.ageValue>=18);
+  assert.equal(six.history.some(h=>h.wheelId==='age'),false);assert.equal(five.history.some(h=>h.wheelId==='age-span'),false);
+  assert.deepEqual(six.history.slice(0,5).map(h=>h.optionId),five.history.slice(0,5).map(h=>h.optionId),seed);// up to Homeland nothing moves
+  assert.deepEqual(replayCharacter(catalog,five).history,five.history);
+ }
+ assert.ok(seen.size>=9,[...seen].join());
+ let galaxy=0;for(let i=0;i<4000;i++){const s=generate(catalog,{seed:'dragon-'+i,race:'ft-dragon'});if(s.profile.age==='galaxy'){galaxy++;assert.ok(s.profile.ageValue>=13.6e9);}}
+ assert.ok(galaxy>0);
+});
+
+test('ruleset 7 gives every eligible option of a feature wheel the same chance; ruleset 6 keeps its odds',()=>{
+ const features=catalog.wheels.filter(w=>w.even);
+ assert.ok(features.length>=24);
+ for(const seed of ['e7-a','e7-b','e7-c']){
+  let state=createCharacter(catalog,{seed,creation:7});
+  for(let i=0;i<80&&!state.complete;i++){
+   const wheel=nextWheel(catalog,state);if(!wheel)break;
+   const source=catalog.wheels.find(w=>w.id===wheel.id);
+   if(source?.even)assert.ok(wheel.options.every(o=>o.weight===1),`${wheel.id} is not even`);
+   state=applyChoice(catalog,state,wheel,wheel.options[0].id);
+  }
+ }
+ // The same wheel at ruleset 6 still carries its original, uneven weights.
+ let s6=createCharacter(catalog,{seed:'e6',creation:6}),seen=false;
+ for(let i=0;i<80&&!s6.complete;i++){const wheel=nextWheel(catalog,s6);if(!wheel)break;if(wheel.id==='iq'){seen=true;assert.ok(new Set(wheel.options.map(o=>o.weight)).size>1);}s6=applyChoice(catalog,s6,wheel,wheel.options[0].id);}
+ assert.ok(seen);
 });

@@ -21,7 +21,7 @@ export function seededRandom(seed) {
 /** Independent seeded streams: the original wheels use "main"; ruleset 2 profile wheels use their own stream. */
 export function seededStreams(seed) {return {main:seededRandom(seed),profile:seededRandom(`${seed}\u0000profile`),extra:seededRandom(`${seed}\u0000extra`),magnitude:seededRandom(`${seed}\u0000magnitude`),gifts:seededRandom(`${seed}\u0000gifts`)};}
 const sourceFor=(rng,wheel)=>typeof rng==='function'?rng:(rng[wheel.stream]??rng.main);
-export const CREATION=5;
+export const CREATION=7;
 const BASE_STATS=['power','speed','durability','control','skill','will','potential'];
 const creationOf=state=>state.selections?.creation??1;
 export function random() {const n=new Uint32Array(1);globalThis.crypto.getRandomValues(n);return n[0]/4294967296;}
@@ -36,9 +36,10 @@ export function weightedPick(options,rng=random) {
 // creation is the ruleset: 1 = original wheels only (records without one), 2 = full character profile,
 // 3 = profile plus strength, speed, fighting skill and a weapon answer for everyone,
 // 4 = also Power and Power mastery, separate from abilities and physical stats,
-// 5 = also additional abilities: eligibility, count and ability type.
+// 5 = also additional abilities: eligibility, count and ability type,
+// 6 = Age runs from young adult to older than the galaxy.
 export function createCharacter(catalog,{universe='',race='',seed='',creation=1}={}) {
-  if(![1,2,3,4,5].includes(creation))throw new Error('Unknown creation ruleset');
+  if(![1,2,3,4,5,6,7].includes(creation))throw new Error('Unknown creation ruleset');
   if(universe&&!catalog.universes.some(u=>u.id===universe))throw new Error('Unknown universe');
   const pinned=race&&catalog.races.find(r=>r.id===race);
   if(race&&!pinned)throw new Error('Unknown identity');
@@ -77,8 +78,9 @@ export function nextWheel(catalog,state) {
   }
   const safe=safeState(catalog,state),creation=creationOf(state);
   const open=w=>{
-    if(done.has(w.id)||(w.since??1)>creation||!matches(w.requires,safe))return null;
-    const options=w.options.filter(o=>matches(o.requires,safe)).map(o=>o.weightIf?{...o,weight:effectiveWeight(o,safe)}:o);
+    if(done.has(w.id)||(w.since??1)>creation||(w.until??Infinity)<creation||!matches(w.requires,safe))return null;
+    // Ruleset 7 even wheels give every eligible option the same chance (no race or build weighting).
+    const even=w.even&&creation>=7,options=w.options.filter(o=>matches(o.requires,safe)).map(even?o=>({...o,weight:1}):o=>o.weightIf?{...o,weight:effectiveWeight(o,safe)}:o);
     return options.length?{...w,options}:null;
   };
   for(const w of catalog.wheels){if(w.late)continue;const wheel=open(w);if(wheel)return wheel;}
@@ -241,11 +243,11 @@ export function validateCatalog(c) {
   }
   for(const [stat,mix] of Object.entries(c.rules.derivedStats??{}))for(const k of Object.keys(mix))if(!statNames.has(k)||stat===k)errors.push(`Invalid derived stat ${stat}`);
   for(const r of c.races){if(!universes.has(r.universe))errors.push(`Unknown universe: ${r.id}`);if(!(r.weight>0))errors.push(`Invalid identity weight: ${r.id}`);for(const s of BASE_STATS)if(!Number.isFinite(r.base[s]))errors.push(`Missing base stat ${r.id}:${s}`);}
-  const slots=new Set();
+  const slots=new Map();
   for(const w of c.wheels){
     unique(w.options,`option in ${w.id}`);rule(w.requires);if(!w.options.length)errors.push(`Empty wheel ${w.id}`);
-    if(w.since!==undefined&&![1,2,3,4,5].includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
-    if(w.slot!==undefined){if(!/^[a-zA-Z]+$/.test(w.slot)||slots.has(w.slot))errors.push(`Invalid or repeated profile slot: ${w.id}`);slots.add(w.slot);if(!(w.since>1))errors.push(`Profile wheels belong to ruleset 2: ${w.id}`);}
+    if(w.since!==undefined&&![1,2,3,4,5,6,7].includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
+    if(w.slot!==undefined){const earlier=slots.get(w.slot);if(!/^[a-zA-Z]+$/.test(w.slot)||(earlier&&!(earlier.until<w.since)))errors.push(`Invalid or repeated profile slot: ${w.id}`);slots.set(w.slot,w);if(!(w.since>1))errors.push(`Profile wheels belong to ruleset 2: ${w.id}`);}
     for(const o of w.options){
       if(!(o.weight>0))errors.push(`Invalid weight: ${o.id}`);rule(o.requires);
       for(const shift of o.weightIf??[]){rule(shift.when);if(!(Number.isFinite(shift.times)&&shift.times>0))errors.push(`Invalid weight shift: ${w.id}/${o.id}`);}

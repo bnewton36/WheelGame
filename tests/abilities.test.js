@@ -38,7 +38,7 @@ test('eligibility decides, the count wheel sets how many, and abilities never re
 
 test('ruleset 5 keeps every ruleset 4 result',()=>{
  for(let i=0;i<300;i++){
-  const seed='five-'+i,four=generate(catalog,{seed,creation:4}),five=generate(catalog,{seed});
+  const seed='five-'+i,four=generate(catalog,{seed,creation:4}),five=generate(catalog,{seed,creation:5});
   const rolled=new Map(five.history.map(h=>[h.wheelId,h.optionId]));
   for(const h of four.history)assert.equal(rolled.get(h.wheelId),h.optionId,seed+' '+h.wheelId);
   assert.deepEqual(five.stats,four.stats);
