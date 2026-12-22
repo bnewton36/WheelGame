@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FATEBOUND · Environment inspection lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/public/styles/game.css"><link rel="stylesheet" href="/public/labs/environment-lab.css"><script type="module" src="/src/labs/environment-lab.js"></script></head>
+<body>
+<header class="lab-header"><a href="/">FATEBOUND</a><h1>Environment inspection lab</h1><span>Developer tool · the game's real environment engine · nothing here touches game state</span></header>
+<main class="env-lab">
+ <section class="env-stage" id="stage" aria-label="Environment preview">
+  <div class="env-frame" id="frame"><canvas id="env-canvas" aria-label="Environment preview"></canvas><div class="env-wheel" id="wheel-guide" aria-hidden="true"></div></div>
+  <div class="env-grid" id="grid" hidden></div>
+  <pre class="env-stats" id="stats" aria-live="off"></pre>
+ </section>
+ <form class="env-controls" id="controls">
+  <h2>Environment</h2>
+  <div class="env-seg env-scenes" id="scenes" role="group" aria-label="Environment"></div>
+  <h2>Graphics quality</h2>
+  <div class="env-seg" id="quality" role="group" aria-label="Quality"></div>
+  <label class="env-check"><input type="checkbox" name="auto" checked> Dynamic resolution (lowers render scale under load)</label>
+  <h2>Animation layers</h2>
+  <div id="layers" class="env-checks"></div>
+  <h2>Time</h2>
+  <div class="env-row"><button type="button" id="play" class="secondary">Pause</button><button type="button" id="skip" class="secondary">+5 s</button><label class="env-check"><input type="checkbox" name="reduced"> Reduced motion</label></div>
+  <label>Speed <output id="speed-out">1×</output><input type="range" name="speed" min="0" max="4" step=".25" value="1"></label>
+  <h2>Preview size</h2>
+  <div class="env-seg" id="size" role="group" aria-label="Preview size"></div>
+  <label class="env-check"><input type="checkbox" name="native"> Show at native pixels (scroll to inspect)</label>
+  <label class="env-check"><input type="checkbox" name="wheel" checked> Wheel guide (game wheel size and dark disc)</label>
+  <h2>Compare</h2>
+  <div class="env-row"><button type="button" id="compare-scenes" class="secondary">All environments</button><button type="button" id="compare-quality" class="secondary">All qualities</button></div>
+  <div class="env-row"><button type="button" id="cycle" class="secondary">Cycle transitions</button><button type="button" id="single" class="secondary" hidden>Back to single view</button></div>
+  <h2>Measure</h2>
+  <div class="env-row"><button type="button" id="bench" class="primary">Benchmark</button><button type="button" id="png" class="secondary">Save PNG</button></div>
+  <label class="env-check"><input type="checkbox" name="bench-all"> Benchmark every environment</label>
+  <pre class="env-bench" id="bench-out"></pre>
+  <p class="env-note">URL options: <code>?env=storm&amp;q=ultra&amp;size=4k&amp;layers=255&amp;t=20&amp;ui=0</code></p>
+ </form>
+</main>
+</body></html>

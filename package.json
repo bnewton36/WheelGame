@@ -6,9 +6,9 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",
-    "catalog": "node scripts/build-catalog.mjs",
+    "catalog": "node scripts/build/build-catalog.mjs",
     "test": "node --test",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build/build.mjs"
   },
   "engines": {
     "node": ">=22"

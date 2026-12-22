@@ -1,0 +1,30 @@
+/* Life journey: the completion actions and the final legacy card (src/journey/journey-view.js). Uses the spinner theme tokens. */
+.complete-actions{display:flex;gap:12px;flex-shrink:0}
+.legacy{margin-bottom:28px}
+.legacy-card{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;background:var(--paper);border:1px solid var(--line);padding:24px}
+.legacy-card.fallen{border-color:#5a2a2a}
+.legacy-art{position:relative;align-self:start}
+.legacy-art img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.legacy-art-label{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.legacy-panel{min-width:0}
+.legacy-kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.legacy-panel h2{font-size:34px;margin-top:6px}
+.legacy-panel h2:focus{outline:none}
+.legacy-title{font-size:19px;color:var(--ink);font-style:italic;margin-top:4px}
+.legacy-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:22px 0 0}
+.legacy-stats>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.legacy-stats dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.legacy-stats dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.legacy-change{font-size:13px;color:var(--muted);margin-left:4px}
+.legacy-change.up{color:#7fd19b}.legacy-change.down{color:#f08a7a}
+.legacy-record{background:var(--paper);border:1px solid var(--line);border-top:0;padding:24px}
+.legacy-accomplishments{margin-bottom:26px}
+.legacy-accomplishments h3 span{color:var(--muted);font-weight:400;margin-left:7px}
+.legacy-accomplishments ol{margin:12px 0 0;padding-left:22px;columns:2;column-gap:48px;font-size:15px}
+.legacy-accomplishments li{break-inside:avoid;padding:3px 0}
+.legacy-record .character-details{row-gap:26px;align-items:start}
+.legacy-record .character-details section+section{margin-top:0}
+.journal li.journal-deed strong{color:var(--ink)}
+.journal li.journal-deed{border-bottom-color:#55555c}
+@media(max-width:1000px){.legacy-card{grid-template-columns:240px minmax(0,1fr);gap:22px}.legacy-stats{grid-template-columns:1fr}}
+@media(max-width:760px){.legacy-card{grid-template-columns:1fr;padding:16px}.legacy-art{max-width:260px}.legacy-panel h2{font-size:28px}.legacy-record{padding:16px}.legacy-accomplishments ol{columns:1}.complete-actions{flex-direction:column}.legacy-stats>div{grid-template-columns:104px minmax(0,1fr)}}

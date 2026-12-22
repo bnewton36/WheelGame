@@ -1,0 +1,85 @@
+{
+ "generated": "scripts/assets/encode-environments.mjs",
+ "images": {
+  "city": {
+   "master": [
+    2848,
+    1600
+   ],
+   "variants": [
+    {
+     "src": "/public/environments/city-1280.webp",
+     "width": 1280,
+     "height": 719,
+     "format": "webp",
+     "bytes": 380142
+    },
+    {
+     "src": "/public/environments/city-1920.webp",
+     "width": 1920,
+     "height": 1079,
+     "format": "webp",
+     "bytes": 829682
+    },
+    {
+     "src": "/public/environments/city-2560.webp",
+     "width": 2560,
+     "height": 1438,
+     "format": "webp",
+     "bytes": 1286686
+    },
+    {
+     "src": "/public/environments/city-2848.webp",
+     "width": 2848,
+     "height": 1600,
+     "format": "webp",
+     "bytes": 1610806
+    }
+   ]
+  },
+  "blackhole": {
+   "master": [
+    1600,
+    900
+   ],
+   "variants": [
+    {
+     "src": "/public/environments/blackhole-1280.webp",
+     "width": 1280,
+     "height": 720,
+     "format": "webp",
+     "bytes": 300134
+    },
+    {
+     "src": "/public/environments/blackhole-1600.webp",
+     "width": 1600,
+     "height": 900,
+     "format": "webp",
+     "bytes": 421406
+    }
+   ]
+  },
+  "lava": {
+   "master": [
+    1920,
+    1080
+   ],
+   "variants": [
+    {
+     "src": "/public/environments/lava-1280.webp",
+     "width": 1280,
+     "height": 720,
+     "format": "webp",
+     "bytes": 191942
+    },
+    {
+     "src": "/public/environments/lava-1920.webp",
+     "width": 1920,
+     "height": 1080,
+     "format": "webp",
+     "bytes": 343102
+    }
+   ]
+  }
+ }
+}

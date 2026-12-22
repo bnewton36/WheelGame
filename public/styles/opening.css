@@ -1,0 +1,10 @@
+/* Opening for a new character's first spin (src/ui/opening.js, which owns all motion and timing). */
+dialog.opening{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;overflow:hidden;cursor:pointer}
+dialog.opening::backdrop{background:none}
+.opening-wheel{position:absolute;border-radius:50%;background:radial-gradient(circle closest-side,#161619 0 13.5%,#28282d 13.5% 15.5%,transparent 15.6% 95.4%,#242426 95.6%),var(--slices);opacity:0}
+.opening-scrim{position:absolute;inset:0;background:radial-gradient(ellipse at center,#000000d9 0,#000000a6 45%,#000000f2 100%)}
+.opening h2{position:absolute;inset:0;margin:0;padding:0 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.06em;text-align:center;text-transform:uppercase;color:#fff;font-size:clamp(54px,14vw,210px);line-height:.95}
+.opening h2 span{font-size:.24em;font-weight:600;letter-spacing:.3em;margin-right:-.3em;color:#d6d6dd}
+.opening h2 strong{font-weight:900;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 4px 30px #000}
+.opening-skip{position:absolute;right:24px;bottom:20px;min-height:44px;padding:8px 14px;font-size:13px}
+.opening[data-motion=reduced] :is(.opening-wheel,.opening-scrim){display:none}

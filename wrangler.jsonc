@@ -1,0 +1,10 @@
+// Cloudflare Workers deployment: the built game plus /api/abilities. See docs/systems/ABILITIES.md.
+{
+ "name": "fatebound",
+ "main": "worker/index.js",
+ "compatibility_date": "2026-01-01",
+ "assets": { "directory": "dist", "binding": "ASSETS" },
+ "ai": { "binding": "AI" },
+ // At most 20 ability requests a minute per visitor, to protect the free allowance.
+ "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }]
+}

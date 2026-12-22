@@ -69,13 +69,13 @@ The current interface has an established visual implementation, but this product
 ## Evidence on Hand
 
 - `README.md`: local operation, portrait configuration, backup behavior, and release scope.
-- `data/authoring.mjs` and `data/catalog.json`: authored content and the runtime catalog. At initialization, the catalog contains 152 identities across 12 universes, 24 discipline wheels, and 58 transformations. These are current inventory counts, not expansion limits.
-- `docs/UNIVERSE_CATALOG.md`: all supported identities, weights, tags, and visual traits.
-- `docs/CONDITIONAL_MAP.md`: wheel triggers, outcome gates, transformation parents, probabilities, and limitations.
+- `data/authoring/base-authoring.mjs` and `data/catalog.json`: authored content and the runtime catalog. At initialization, the catalog contains 152 identities across 12 universes, 24 discipline wheels, and 58 transformations. These are current inventory counts, not expansion limits.
+- `docs/reference/UNIVERSE_CATALOG.md`: all supported identities, weights, tags, and visual traits.
+- `docs/reference/CONDITIONAL_MAP.md`: wheel triggers, outcome gates, transformation parents, probabilities, and limitations.
 - `docs/ARCHITECTURE.md`: engine contracts, probability semantics, rating formulas, persistence, and portrait handling.
-- `docs/REFERENCES.md`: consulted reference pages. These do not establish the game's numerical balancing or crossover rules as canon.
-- `public/rift-wanderer.png` and `docs/ARTWORK.md`: the original generated guide illustration and its prompt/provenance.
-- `tests/` and `e2e/forge.spec.js`: engine, server, storage, and browser verification. The prior implementation pass reported 19 engine/storage/server tests and 7 browser tests passing; this is a historical result, not a substitute for rerunning relevant checks after changes.
+- `docs/reference/REFERENCES.md`: consulted reference pages. These do not establish the game's numerical balancing or crossover rules as canon.
+- `public/images/rift-wanderer.png` and `docs/reference/ARTWORK.md`: the original generated guide illustration and its prompt/provenance.
+- `tests/` and `tests/e2e/forge.spec.js`: engine, server, storage, and browser verification. The prior implementation pass reported 19 engine/storage/server tests and 7 browser tests passing; this is a historical result, not a substitute for rerunning relevant checks after changes.
 
 Live portrait generation was not verified with a configured provider key during the implementation pass. There is no established user research, public deployment, official franchise endorsement, or measured product-outcome evidence to present as proof.
 

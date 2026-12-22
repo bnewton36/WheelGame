@@ -18,12 +18,12 @@ Audio only listens to the game. It never imports the game's RNG and never change
 | `src/audio/buffers.js` | Decoded-buffer cache: preloads common files, lazy-loads the rest, evicts least-recently-used. |
 | `src/audio/synth.js` | Procedural recipes for the layers your clips don't cover yet. |
 | `src/audio/settings-ui.js` | The volume sliders in the game's settings dialog and the header mute button. |
-| `scripts/audio-loudness.mjs` | Measures every sound's loudness and writes it into the registry. |
-| `public/audio-lab.html` + `src/audio-lab.js` | Developer playground. It returns 404 in production and is left out of builds. |
+| `scripts/measure/audio-loudness.mjs` | Measures every sound's loudness and writes it into the registry. |
+| `public/labs/audio-lab.html` + `src/labs/audio-lab.js` | Developer playground. It returns 404 in production and is left out of builds. |
 
 ## How a spin sounds
 
-The game decides the outcome before the wheel animates. The director reads that result and plans everything against the landing time on the audio clock:
+The game decides the outcome before the wheel animates. The director reads that result; the first animation frame starts anticipation, and completion of the final wheel paint triggers the landing cues:
 
 1. **Spin start.**
    - The wheel whir loops, its speed following the spin's easing.
@@ -32,12 +32,16 @@ The game decides the outcome before the wheel animates. The director reads that 
 2. **Every segment boundary.** The pointer plays a tick, at most once every 28 ms.
 3. **Profile steps.** The director picks the first profile whose rule matches, in priority order, and schedules its steps relative to landing:
    - Negative times happen before the stop. These are used for ducking the music ahead of very rare results.
-   - A `sync: "hit"` step lines a sound's `hit` point up with the stop. Build-ups like the supplied clips are timed so their boom lands as the wheel stops. If there isn't enough lead time, they start part-way through so the hit is still on time.
-4. **The visual burst** fires on the same frame. In testing, the wheel stopped 0–11 ms after the scheduled audio landing (less than one frame).
+   - A `sync: "hit"` step uses the estimated stop for its build-up only. Playback is cut at that estimate so an embedded impact cannot arrive early. A clip's remaining hit/tail resumes when the wheel actually stops; synth build-ups hand off to the profile's separate impact.
+   - Steps at zero and later are scheduled from the **actual rendered stop**, not a timer prediction. The whir also stops at this point. Reduced-motion spins use the same completion signal without a spinning countdown.
+4. **The visual burst and impact** are dispatched together after the final wheel paint. Planned cues preload during the spin. A cold landing selects an available sound/synth instead of waiting for a file; cues arriving more than 150 ms late are dropped. Browser/device output latency remains outside this scheduling guarantee.
+5. **Cancellation** aborts pending file loads as playback requests, clears delayed cues, stops the previous plan's voices, and releases ducking before another spin or on tab hide. The decoded files may remain cached.
+
+`audio.stats.last` exposes `estimatedLandingAt` and `landedAt` on the AudioContext clock. The browser regression deliberately blocks the main thread across the estimated stop and verifies that impact dispatch waits for the rendered landing. These timestamps measure scheduling, not microphone-measured speaker latency.
 
 ## Context, not just rarity
 
-Profile rules use the same metrics as the reaction engine (`src/build-context.js`), such as `bad`, `rare`, `badStreak`, `combatGain`, `recovery`, `newContradiction`, `unexpectedStory` and `pinned`. The director adds three more:
+Profile rules use the same metrics as the reaction engine (`src/core/build-context.js`), such as `bad`, `rare`, `badStreak`, `combatGain`, `recovery`, `newContradiction`, `unexpectedStory` and `pinned`. The director adds three more:
 
 - `rarityIndex`: the landed segment's tier, 0 (common) to 9 (boundless).
 - `wheelRarityIndex`: the tier of the rarest segment on the wheel.
@@ -100,7 +104,7 @@ A step can set a `mood`, and steps on bad rolls default to a negative mood, so a
   "priority": 70,                  // 0–100, used for voice stealing
   "duration": 0.352,               // seconds
   "hit": 0,                        // optional: seconds into the sound where the impact is
-  "loudness": -2.4,                // written by scripts/audio-loudness.mjs
+  "loudness": -2.4,                // written by scripts/measure/audio-loudness.mjs
   "license": {},                   // per asset, or inherited from its source
   // optional: "rate", "reverse", "repeat", "loop", "preload", "notes",
   //           "when": {rule}, "easterEgg": {"chance": 0.01}
@@ -113,8 +117,8 @@ Each source file carries `preload` and `license` once for all the sounds cut fro
 
 1. Put the file in `public/audio/source/` and add it to `sources`, with `preload` and `license`.
 2. Add one asset per usable region. Give it events, a rarity range, sentiment, weight, cooldown and priority.
-3. Run `node scripts/audio-loudness.mjs`. Every sound is then played at the −20 LUFS target, adjusted by at most ±18 dB.
-4. Check it in the playground and run `node --test tests/audio.test.js`.
+3. Run `node scripts/measure/audio-loudness.mjs`. Every sound is then played at the −20 LUFS target, adjusted by at most ±18 dB.
+4. Check it in the playground and run `node --test tests/unit/audio.test.js`.
 
 The engine and director need no code changes. A new event only needs a profile step in `director.json` that asks for it. Validation fails if a step asks for an event that no sound answers.
 

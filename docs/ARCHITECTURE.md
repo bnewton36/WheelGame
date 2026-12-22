@@ -2,7 +2,7 @@
 
 ## Content boundary
 
-`data/authoring.mjs` is a content-authoring source. `scripts/build-catalog.mjs` emits `data/catalog.json`, the complete universe catalog, and the conditional/prerequisite map. The browser and server both consume the same JSON. `src/engine.js` implements generic predicates, pool selection, sequencing, effect application, ratings, record replay, and portrait prompt composition.
+`data/authoring/base-authoring.mjs` is a content-authoring source. `scripts/build/build-catalog.mjs` emits `data/catalog.json`, the complete universe catalog, and the conditional/prerequisite map. The browser and server both consume the same JSON. `src/core/engine.js` implements generic predicates, pool selection, sequencing, effect application, ratings, record replay, and portrait prompt composition.
 
 Records:
 

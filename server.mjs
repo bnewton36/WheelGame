@@ -3,9 +3,10 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {portraitPrompt,replayCharacter,validateCatalog,createCharacter,nextWheel,applyChoice,profileSummary} from './src/engine.js';
-import {reactionHistory} from './src/build-context.js';
-import {replayLife,lifePortraitDetails,validateJourney} from './src/journey.js';
+import {portraitPrompt,replayCharacter,validateCatalog,createCharacter,nextWheel,applyChoice,profileSummary} from './src/core/engine.js';
+import {reactionHistory} from './src/core/build-context.js';
+import {providersFromEnv,writeAbilities} from './src/abilities/ability-service.js';
+import {replayLife,lifePortraitDetails,validateJourney} from './src/journey/journey.js';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const catalog=JSON.parse(await readFile(path.join(root,'data/catalog.json'),'utf8'));
 const errors=[...validateCatalog(catalog),...validateJourney(catalog)];if(errors.length)throw new Error(errors.join('\n'));
@@ -30,8 +31,12 @@ export function cleanAiLine(text){
  if(!line||line.length>140||/https?:|www\.|[<>]/i.test(line))return null;
  return line;
 }
-export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.env.OPENAI_IMAGE_MODEL||'gpt-image-2',textModel=process.env.OPENAI_TEXT_MODEL||'gpt-5-mini',fetchImpl=fetch,portraitDir=path.join(root,'.runtime/portraits'),developerTools=process.env.NODE_ENV!=='production'}={}) {
- let busy=false,lastGeneration=0,lastCommentary=0;
+export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.env.OPENAI_IMAGE_MODEL||'gpt-image-2',textModel=process.env.OPENAI_TEXT_MODEL||'gpt-5-mini',fetchImpl=fetch,portraitDir=path.join(root,'.runtime/portraits'),developerTools=process.env.NODE_ENV!=='production',abilityProviders=providersFromEnv(process.env,{fetchImpl}),abilityDir=path.join(root,'.runtime/abilities')}={}) {
+ let busy=false,lastGeneration=0,lastCommentary=0,writing=false;
+ const abilityCache={
+  async get(key){try{return JSON.parse(await readFile(path.join(abilityDir,key+'.json'),'utf8'));}catch{return null;}},
+  async set(key,value){await mkdir(abilityDir,{recursive:true});await writeFile(path.join(abilityDir,key+'.json'),JSON.stringify(value));}
+ };
  return http.createServer(async(req,res)=>{
   const json=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(data));};
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -39,7 +44,19 @@ export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.en
   res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
   try {
    const url=new URL(req.url,'http://localhost');
-   if(url.pathname==='/api/config'&&req.method==='GET')return json(200,{portraitsEnabled:!!apiKey,commentaryEnabled:!!apiKey});
+   if(url.pathname==='/api/config'&&req.method==='GET')return json(200,{portraitsEnabled:!!apiKey,commentaryEnabled:!!apiKey,abilitiesEnabled:abilityProviders.length>0});
+   if(url.pathname==='/api/abilities'&&req.method==='POST'){
+    const host=req.headers.host;
+    if(!host||!/^((localhost|127\.0\.0\.1)(:\d+)?)$/.test(host))return json(403,{error:'AI abilities are available on the local server only.'});
+    if(req.headers.origin&&req.headers.origin!==`http://${host}`)return json(403,{error:'Origin is not allowed.'});
+    if(!String(req.headers['content-type']).startsWith('application/json'))return json(415,{error:'JSON body required.'});
+    let body='';for await(const chunk of req){body+=chunk;if(Buffer.byteLength(body)>65536)return json(413,{error:'Character record is too large.'});}
+    if(writing)return json(429,{error:'Abilities are already being written.'});
+    writing=true;
+    try{return json(200,await writeAbilities(catalog,JSON.parse(body),{providers:abilityProviders,cache:abilityCache,digest:text=>createHash('sha256').update(text).digest('hex')}));}
+    catch{return json(400,{error:'Invalid character record.'});}
+    finally{writing=false;}
+   }
    if(url.pathname==='/api/commentary'&&req.method==='POST'){
     const host=req.headers.host;
     if(!host||!/^((localhost|127\.0\.0\.1)(:\d+)?)$/.test(host))return json(403,{error:'AI commentary is available on the local server only.'});
@@ -89,7 +106,7 @@ export function createServer({apiKey=process.env.OPENAI_API_KEY,model=process.en
    else {
     if(!/^\/(public|src|data|docs)\/[a-zA-Z0-9_./-]+$/.test(relative)||relative.split('/').includes('..'))return json(404,{error:'Not found'});
     if(relative.startsWith('/data/')&&relative!=='/data/catalog.json')return json(404,{error:'Not found'});
-    if(!developerTools&&['/public/fx-lab.html','/public/fx-lab.css','/src/fx-lab.js','/src/wheel-reveal.js','/public/vfx-lab.html','/public/vfx-lab.css','/src/vfx-lab.js','/public/audio-lab.html','/public/audio-lab.css','/src/audio-lab.js','/docs/vfx/fatebound-vfx-lab.html'].includes(relative))return json(404,{error:'Not found'});
+    if(!developerTools&&['/public/labs/fx-lab.html','/public/labs/fx-lab.css','/src/labs/fx-lab.js','/src/wheel/wheel-reveal.js','/public/labs/vfx-lab.html','/public/labs/vfx-lab.css','/src/labs/vfx-lab.js','/public/labs/audio-lab.html','/public/labs/audio-lab.css','/src/labs/audio-lab.js','/docs/vfx/fatebound-vfx-lab.html'].includes(relative))return json(404,{error:'Not found'});
     file=path.resolve(root,'.'+relative);if(!file.startsWith(root+path.sep))return json(404,{error:'Not found'});
    }
    const data=await readFile(file),headers={'Content-Type':types[path.extname(file).toLowerCase()]||'application/octet-stream','Cache-Control':'no-cache','Accept-Ranges':'bytes'};

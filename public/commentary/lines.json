@@ -1,6 +1,12 @@
 {
  "version": 1,
  "frequency": {
+  "always": {
+   "label": "Every roll",
+   "base": 1,
+   "ramp": 0,
+   "maxRun": 1000000
+  },
   "often": {
    "label": "Often (reference)",
    "base": 0.55,
@@ -22,6 +28,7 @@
  },
  "moods": {
   "hype": [
+   "solid",
    "lucky",
    "overpowered"
   ],
@@ -50,15 +57,17 @@
    "overconfidence"
   ],
   "deadpan": [
+   "mid",
    "overconfidence",
    "embarrassing"
   ],
   "ominous": [
+   "flaw",
    "broken",
    "aura"
   ],
   "wholesome": [
-   "lucky",
+   "solid",
    "comeback"
   ]
  },
@@ -944,9 +953,9 @@
       "value": 1
      },
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      }
     ]
    }
@@ -1360,8 +1369,12 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "height"
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
      },
      {
       "metric": "optionId",
@@ -1382,8 +1395,12 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "height"
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
      },
      {
       "metric": "optionId",
@@ -1404,8 +1421,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "background"
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
      },
      {
       "metric": "optionId",
@@ -1426,8 +1446,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "background"
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
      },
      {
       "metric": "optionId",
@@ -1448,8 +1471,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "background"
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
      },
      {
       "metric": "optionId",
@@ -1470,8 +1496,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "background"
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
      },
      {
       "metric": "optionId",
@@ -1492,8 +1521,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "background"
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
      },
      {
       "metric": "optionId",
@@ -1589,7 +1621,7 @@
    "id": "zero-battle-iq-power",
    "text": "All that power just to have zero battle IQ.",
    "mood": "contradiction",
-   "priority": 90,
+   "priority": 94,
    "when": {
     "all": [
      {
@@ -1614,7 +1646,8 @@
       "value": 50
      }
     ]
-   }
+   },
+   "weight": 40
   },
   {
    "id": "zero-battle-iq",
@@ -1671,8 +1704,11 @@
       "all": [
        {
         "metric": "wheelId",
-        "op": "eq",
-        "value": "iq"
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
        },
        {
         "metric": "optionId",
@@ -1702,8 +1738,11 @@
       "all": [
        {
         "metric": "wheelId",
-        "op": "eq",
-        "value": "iq"
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
        },
        {
         "metric": "optionId",
@@ -1731,8 +1770,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "iq"
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
      },
      {
       "metric": "optionId",
@@ -1753,8 +1795,11 @@
     "all": [
      {
       "metric": "wheelId",
-      "op": "eq",
-      "value": "iq"
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
      },
      {
       "metric": "optionId",
@@ -1828,6 +1873,998 @@
       "op": "in",
       "value": [
        "beyond"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-tiny",
+   "text": "{result}. Fun-sized. The ankles of the enemy are in danger.",
+   "mood": "smug",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-3-11",
+       "ft-4-0",
+       "ft-4-1",
+       "ft-4-2",
+       "ft-4-3",
+       "ft-4-4",
+       "ft-4-5",
+       "ft-4-6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-short-exact",
+   "text": "{result}. Underestimated, which is the whole point.",
+   "mood": "smug",
+   "priority": 30,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-4-7",
+       "ft-4-8",
+       "ft-4-9",
+       "ft-4-10",
+       "ft-4-11",
+       "ft-5-0",
+       "ft-5-1",
+       "ft-5-2",
+       "ft-5-3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-511",
+   "text": "5′11″. The wheel could not give them one more inch.",
+   "mood": "roast",
+   "priority": 60,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-5-11"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-hoop",
+   "text": "{result}. Somebody get this one a basketball.",
+   "mood": "hype",
+   "priority": 45,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-6-9",
+       "ft-6-10",
+       "ft-6-11",
+       "ft-7-0",
+       "ft-7-1",
+       "ft-7-2",
+       "ft-7-3",
+       "ft-7-4",
+       "ft-7-5",
+       "ft-7-6",
+       "ft-7-7",
+       "ft-7-8",
+       "ft-7-9",
+       "ft-7-10",
+       "ft-7-11",
+       "ft-8-0",
+       "ft-8-1",
+       "ft-8-2",
+       "ft-8-3",
+       "ft-8-4",
+       "ft-8-5",
+       "ft-8-6",
+       "ft-8-7",
+       "ft-8-8",
+       "ft-8-9",
+       "ft-8-10",
+       "ft-8-11",
+       "ft-9-0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-giant",
+   "text": "{result}?! Doorways were never an option.",
+   "mood": "shock",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-9-1",
+       "ft-9-2",
+       "ft-9-3",
+       "ft-9-4",
+       "ft-9-5",
+       "ft-9-6",
+       "ft-9-7",
+       "ft-9-8",
+       "ft-9-9",
+       "ft-9-10",
+       "ft-9-11",
+       "ft-10-0",
+       "ft-10-1",
+       "ft-10-2",
+       "ft-10-3",
+       "ft-10-4",
+       "ft-10-5",
+       "ft-10-6",
+       "ft-10-7",
+       "ft-10-8",
+       "ft-10-9",
+       "ft-10-10",
+       "ft-10-11",
+       "ft-11-0",
+       "ft-11-1",
+       "ft-11-2",
+       "ft-11-3",
+       "ft-11-4",
+       "ft-11-5",
+       "ft-11-6",
+       "ft-11-7",
+       "ft-11-8",
+       "ft-11-9",
+       "ft-11-10",
+       "ft-11-11",
+       "ft-12-0",
+       "ft-12-1",
+       "ft-12-2",
+       "ft-12-3",
+       "ft-12-4",
+       "ft-12-5",
+       "ft-12-6",
+       "ft-12-7",
+       "ft-12-8",
+       "ft-12-9",
+       "ft-12-10",
+       "ft-12-11",
+       "ft-13-0",
+       "ft-13-1",
+       "ft-13-2",
+       "ft-13-3",
+       "ft-13-4",
+       "ft-13-5",
+       "ft-13-6",
+       "ft-13-7",
+       "ft-13-8",
+       "ft-13-9",
+       "ft-13-10",
+       "ft-13-11",
+       "ft-14-0",
+       "ft-14-1",
+       "ft-14-2",
+       "ft-14-3",
+       "ft-14-4",
+       "ft-14-5",
+       "ft-14-6",
+       "ft-14-7",
+       "ft-14-8",
+       "ft-14-9",
+       "ft-14-10",
+       "ft-14-11",
+       "ft-15-0",
+       "ft-15-1",
+       "ft-15-2",
+       "ft-15-3",
+       "ft-15-4",
+       "ft-15-5",
+       "ft-15-6",
+       "ft-15-7",
+       "ft-15-8",
+       "ft-15-9",
+       "ft-15-10",
+       "ft-15-11",
+       "ft-16-0",
+       "ft-16-1",
+       "ft-16-2",
+       "ft-16-3",
+       "ft-16-4",
+       "ft-16-5",
+       "ft-16-6",
+       "ft-16-7",
+       "ft-16-8",
+       "ft-16-9",
+       "ft-16-10",
+       "ft-16-11",
+       "ft-17-0",
+       "ft-17-1",
+       "ft-17-2",
+       "ft-17-3",
+       "ft-17-4",
+       "ft-17-5",
+       "ft-17-6",
+       "ft-17-7",
+       "ft-17-8",
+       "ft-17-9",
+       "ft-17-10",
+       "ft-17-11",
+       "ft-18-0",
+       "ft-18-1",
+       "ft-18-2",
+       "ft-18-3",
+       "ft-18-4",
+       "ft-18-5",
+       "ft-18-6",
+       "ft-18-7",
+       "ft-18-8",
+       "ft-18-9",
+       "ft-18-10",
+       "ft-18-11",
+       "ft-19-0",
+       "ft-19-1",
+       "ft-19-2",
+       "ft-19-3",
+       "ft-19-4",
+       "ft-19-5",
+       "ft-19-6",
+       "ft-19-7",
+       "ft-19-8",
+       "ft-19-9",
+       "ft-19-10",
+       "ft-19-11"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "height-20ft",
+   "text": "TWENTY FEET TALL?! That is not a character, that is a building.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "height",
+       "stature",
+       "every-height"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "ft-20-0"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-reincarnated",
+   "text": "Reincarnated. Truck-kun strikes again.",
+   "mood": "smug",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "reincarnated"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-failed-hero",
+   "text": "A failed chosen one. The prophecy issued a correction.",
+   "mood": "roast",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "failed-hero"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-beasts",
+   "text": "Raised by beasts. Zero manners, elite instincts.",
+   "mood": "deadpan",
+   "priority": 52,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "beasts"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-amnesia",
+   "text": "No memory at all. The plot twist is already loading.",
+   "mood": "ominous",
+   "priority": 56,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "amnesia"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-forgotten-god",
+   "text": "Raised by a forgotten god. Parent-teacher night was wild.",
+   "mood": "shock",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "forgotten-god"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bg-villain",
+   "text": "Child of a villain. Redemption arc or sequel, pick one.",
+   "mood": "ominous",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "background",
+       "backstory"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "villain-child"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-rock",
+   "text": "Dumb as a rock. The rock has asked not to be compared.",
+   "mood": "roast",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "rock"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-planetary",
+   "text": "{result}. Chess against the whole planet, and winning.",
+   "mood": "hype",
+   "priority": 70,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "superhuman",
+       "planetary",
+       "universal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-outerversal",
+   "text": "OUTERVERSAL IQ?! Bro is reading the script we are in.",
+   "mood": "shock",
+   "priority": 88,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "outerversal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "iq-omniscient",
+   "text": "OMNISCIENT. They already know what the next wheel lands on.",
+   "mood": "shock",
+   "priority": 94,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "iq",
+       "intellect"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "omniscient"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-human",
+   "text": "{result} strength. Can open most jars.",
+   "mood": "deadpan",
+   "priority": 34,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "above-average"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-street",
+   "text": "{result}. The whole block just got quiet.",
+   "mood": "hype",
+   "priority": 44,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "street",
+       "wall"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-building",
+   "text": "{result}. The insurance company has left the chat.",
+   "mood": "hype",
+   "priority": 52,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "building",
+       "city"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-land",
+   "text": "{result}. Somebody has to redraw the map now.",
+   "mood": "hype",
+   "priority": 62,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "mountain",
+       "island",
+       "country",
+       "continent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-moon",
+   "text": "{result}. The tides are about to get weird.",
+   "mood": "hype",
+   "priority": 74,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "moon"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-planet",
+   "text": "{result}?! Please do not sneeze near the planet.",
+   "mood": "shock",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "planetary",
+       "star"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-cosmic",
+   "text": "{result}. Astronomers are filing complaints.",
+   "mood": "shock",
+   "priority": 84,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "solar-system",
+       "galaxy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-versal",
+   "text": "{result}. One punch, every timeline felt it.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "multiversal",
+       "hyperversal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "might-boundless",
+   "text": "BOUNDLESS STRENGTH. There is nothing left to lift.",
+   "mood": "shock",
+   "priority": 94,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "strength",
+       "might"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "boundless"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-slow",
+   "text": "Slow. The final boss will be waiting a while.",
+   "mood": "roast",
+   "priority": 64,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "slow"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-normal",
+   "text": "Normal speed. Running late like the rest of us.",
+   "mood": "deadpan",
+   "priority": 34,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "normal"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-sonic",
+   "text": "{result}. You hear them after they leave.",
+   "mood": "hype",
+   "priority": 48,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "transonic",
+       "supersonic"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-light",
+   "text": "{result}?! Physics would like a word.",
+   "mood": "hype",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "relativistic",
+       "light",
+       "ftl"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-infinite",
+   "text": "{result}. The race ended before it started.",
+   "mood": "shock",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "infinite",
+       "immeasurable"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-omnipresent",
+   "text": "Omnipresent. They are behind you. And in front of you.",
+   "mood": "shock",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "omnipresent"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed-boundless",
+   "text": "BOUNDLESS SPEED. Distance has been cancelled.",
+   "mood": "shock",
+   "priority": 94,
+   "when": {
+    "all": [
+     {
+      "metric": "wheelId",
+      "op": "in",
+      "value": [
+       "speed",
+       "velocity"
+      ]
+     },
+     {
+      "metric": "optionId",
+      "op": "in",
+      "value": [
+       "boundless"
       ]
      }
     ]
@@ -2953,9 +3990,9 @@
       "value": "legendary"
      },
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      }
     ]
    }
@@ -2973,9 +4010,9 @@
       "value": "mythic"
      },
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      }
     ]
    }
@@ -3055,9 +4092,9 @@
       "value": 1
      },
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      }
     ]
    }
@@ -3090,9 +4127,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -3130,7 +4167,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3170,7 +4207,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3190,7 +4227,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3210,9 +4247,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -3230,7 +4267,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3250,9 +4287,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -3290,9 +4327,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -3310,7 +4347,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3330,9 +4367,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -3350,7 +4387,7 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
+      "metric": "verdict",
       "op": "eq",
       "value": 0
      },
@@ -3390,9 +4427,9 @@
    "when": {
     "all": [
      {
-      "metric": "bad",
-      "op": "eq",
-      "value": 0
+      "metric": "verdict",
+      "op": "gte",
+      "value": 1
      },
      {
       "metric": "pinned",
@@ -7185,6 +8222,8839 @@
       "value": 20
      }
     ]
+   }
+  },
+  {
+   "id": "roast-tiny-1",
+   "text": "Damn bro, really… you're {result}? You're cooked.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-2",
+   "text": "{result}?! The final boss is going to step on you by accident.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-3",
+   "text": "{result}. Bro needs a booster seat for the boss fight.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-4",
+   "text": "You're {result}? The sword is taller than you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-5",
+   "text": "{result}. Not even allowed on the rides, let alone the battlefield.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-6",
+   "text": "{result}. Enemies will lose you in the grass.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-7",
+   "text": "Nah, {result} is crazy. Do they make armor in toddler sizes?",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-8",
+   "text": "{result}. Your villain origin story is a top shelf.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-9",
+   "text": "{result}?? I've seen taller loot chests.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-tiny-10",
+   "text": "{result}. Bro fights exclusively ankles.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "eq",
+        "value": -2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-1",
+   "text": "{result}. Damn. The wheel really did you like that?",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-2",
+   "text": "{result}. Stand up. Oh. You are standing.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-3",
+   "text": "{result}. Tell people it's the armor.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-4",
+   "text": "{result}. Bro is going to need a step stool and a miracle.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-5",
+   "text": "{result}. Bring heels to the final battle.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-short-6",
+   "text": "{result}. Every photo of this team will be cropped wrong.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "all": [
+         {
+          "metric": "wheelId",
+          "op": "in",
+          "value": [
+           "height",
+           "stature",
+           "every-height"
+          ]
+         },
+         {
+          "metric": "optionId",
+          "op": "in",
+          "value": [
+           "ft-3-11",
+           "ft-4-0",
+           "ft-4-1",
+           "ft-4-2",
+           "ft-4-3",
+           "ft-4-4",
+           "ft-4-5",
+           "ft-4-6",
+           "ft-4-7",
+           "ft-4-8",
+           "ft-4-9",
+           "ft-4-10",
+           "ft-4-11",
+           "ft-5-0",
+           "ft-5-1",
+           "ft-5-2",
+           "ft-5-3",
+           "short"
+          ]
+         }
+        ]
+       },
+       {
+        "metric": "verdict",
+        "op": "lt",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-1",
+   "text": "{result}. Damn bro, you can't even spell cooked.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-2",
+   "text": "{result}. Bro lost a staring contest with a wall.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-3",
+   "text": "{result}? The wheel has more thoughts than you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-4",
+   "text": "{result}. Loading screen behind the eyes.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-5",
+   "text": "{result}. You'd fail a personality quiz.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-6",
+   "text": "{result}. Bro reads the instructions and gets worse.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-7",
+   "text": "{result}. One brain cell, and it's on break.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dumb-8",
+   "text": "{result}. Somebody hide the sharp weapons from this one.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rock",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-mind-1",
+   "text": "{result}. We'll use small words from here.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-mind-2",
+   "text": "{result}. The plan is going to need pictures.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-mind-3",
+   "text": "{result}. Bro will get the joke tomorrow.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-mind-4",
+   "text": "{result}. Strategy is off the menu, then.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "iq",
+         "intellect"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-1",
+   "text": "{result}. Damn, the credits will roll before you arrive.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-2",
+   "text": "{result}?! Bro is getting lapped by the scenery.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-3",
+   "text": "{result}. You'll dodge that attack next Tuesday.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-4",
+   "text": "{result}. Even your shadow left without you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-5",
+   "text": "{result}. The snail wants a rematch, it felt bad.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-slow-6",
+   "text": "{result}. Every battle starts without you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "slow",
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-speed-1",
+   "text": "{result}. Everyone else is breaking physics. You're jogging.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "normal",
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-speed-2",
+   "text": "{result}. There are gods on this wheel and you got a bus pass.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "normal",
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-speed-3",
+   "text": "{result}. Catching the villain? You can't catch the bus.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "normal",
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-speed-4",
+   "text": "{result}. Light speed was RIGHT there.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "speed",
+         "velocity"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "normal",
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-1",
+   "text": "{result}. Damn bro, the jar won.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal",
+         "weak"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-2",
+   "text": "{result}. The sword is going to carry YOU.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal",
+         "weak"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-3",
+   "text": "{result}. Bro gets winded opening the menu.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal",
+         "weak"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-4",
+   "text": "{result}. You lost an arm wrestle to a noodle.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal",
+         "weak"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-5",
+   "text": "{result}. Gravity is your first boss.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal",
+         "weak"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-strength-1",
+   "text": "{result} strength. People on this wheel break galaxies. You break a sweat.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "ordinary"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-strength-2",
+   "text": "{result}. Boundless was on this wheel and you got gym-class numbers.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "ordinary"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-strength-3",
+   "text": "{result}. The villain lifts planets. You lift groceries, in two trips.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "ordinary"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-regular-strength-4",
+   "text": "{result} strength. Hope the final boss is a pickle jar.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "ordinary"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-ish-1",
+   "text": "{result}. The gym misses you. It never met you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-ish-2",
+   "text": "{result}. Doors marked \"push\" are going to be a problem.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-ish-3",
+   "text": "{result}. Bring a friend to lift that weapon.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "strength",
+         "might"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-hands-1",
+   "text": "{result}. Damn, you're about to get folded.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-hands-2",
+   "text": "{result}. The training dummy is undefeated against you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-hands-3",
+   "text": "{result}. Bro swings like they're waving goodbye.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-hands-4",
+   "text": "{result}. You'll miss a parked car.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-hands-5",
+   "text": "{result}. Your best move is the apology.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-sloppy-1",
+   "text": "{result}. All windup, no hit.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-sloppy-2",
+   "text": "{result}. Fighting style: falling down on purpose.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-sloppy-3",
+   "text": "{result}. The crowd is laughing with… no, at you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fighting-skill"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-1",
+   "text": "{result} power. Damn bro. You are the \"before\" picture.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-2",
+   "text": "{result}. Outerversal was on this wheel and you got THIS?",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-3",
+   "text": "Power: {result}. The background characters are scarier.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-4",
+   "text": "{result}. You're not in the story, you're in the crowd shot.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-5",
+   "text": "{result}. A strong breeze is your natural predator.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-powerless-6",
+   "text": "{result}. All that screaming and nothing came out.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "nonexistent",
+         "faint"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-just-human-1",
+   "text": "{result}. Planets are exploding and you brought fists.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "human"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-just-human-2",
+   "text": "{result}. You're the civilian they evacuate.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "human"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-just-human-3",
+   "text": "{result}. So basically an extra.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-level"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "human"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-control-1",
+   "text": "{result}. You are the natural disaster now.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-control-2",
+   "text": "{result}. Bro is a danger to exactly one person: bro.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-control-3",
+   "text": "{result}. Your own team is taking cover.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-control-4",
+   "text": "{result}. Handing you powers was a mistake.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-shaky-control-1",
+   "text": "{result}. It goes off when you sneeze, doesn't it?",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unstable",
+         "shaky"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-shaky-control-2",
+   "text": "{result}. Stand behind you? Not a chance.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unstable",
+         "shaky"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-shaky-control-3",
+   "text": "{result}. Aim is more of a suggestion.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unstable",
+         "shaky"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-gassed-1",
+   "text": "{result}. Damn, tired from the loading screen.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-gassed-2",
+   "text": "{result}. Bro needs a water break mid-sentence.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-gassed-3",
+   "text": "{result}. The stairs to the boss room will finish you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-gassed-4",
+   "text": "{result}. Round two? You won't see minute two.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-clumsy-1",
+   "text": "{result}. Bro trips in cutscenes.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "agility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-clumsy-2",
+   "text": "{result}. The floor has a winning record against you.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "agility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-clumsy-3",
+   "text": "{result}. Stealth mission? You'd fall into the alarm.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "agility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-clumsy-4",
+   "text": "{result}. You dodge INTO attacks.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "agility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-late-1",
+   "text": "{result}. You'll block that punch in a week.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "reflexes"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-late-2",
+   "text": "{result}. By the time you flinch, it's your funeral.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "reflexes"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-late-3",
+   "text": "{result}. Bro has 900 ping in real life.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "reflexes"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-late-4",
+   "text": "{result}. The attack landed. Bro is still reading this.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "reflexes"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-tactics-1",
+   "text": "{result}. The plan is to run at it. The plan is always to run at it.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "battle-iq"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-tactics-2",
+   "text": "{result}. You'd lose a fight to a tutorial.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "battle-iq"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-tactics-3",
+   "text": "{result}. Bro would surrender to a reflection.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "battle-iq"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-tactics-4",
+   "text": "{result}. Your battle strategy is hope.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "battle-iq"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-wisdom-1",
+   "text": "{result}. You'd click the pop-up.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "wisdom"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-wisdom-2",
+   "text": "{result}. Bro is one sales pitch from joining a cult.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "wisdom"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-wisdom-3",
+   "text": "{result}. You'd trust the guy named Betrayus.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "wisdom"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fragile-1",
+   "text": "{result}. One mean comment ends this whole run.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fragile-2",
+   "text": "{result}. The villain monologue alone will do it.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fragile-3",
+   "text": "{result}. Please nobody raise their voice.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "abysmal"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-below-average-1",
+   "text": "{result}. Below average. That's the nice way to say it.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance",
+         "agility",
+         "reflexes",
+         "battle-iq",
+         "wisdom",
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-below-average-2",
+   "text": "{result}. The wheel looked at you and lowered the bar.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance",
+         "agility",
+         "reflexes",
+         "battle-iq",
+         "wisdom",
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-below-average-3",
+   "text": "{result}. Not the worst. Close enough to smell it.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance",
+         "agility",
+         "reflexes",
+         "battle-iq",
+         "wisdom",
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-below-average-4",
+   "text": "{result}. Your rivals just relaxed.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance",
+         "agility",
+         "reflexes",
+         "battle-iq",
+         "wisdom",
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-below-average-5",
+   "text": "{result}. This is why nobody picks you first.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "endurance",
+         "agility",
+         "reflexes",
+         "battle-iq",
+         "wisdom",
+         "mental-resistance"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "low"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-nobody-1",
+   "text": "{result}. Damn, even the village dog moved away.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "social-status"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "outcast"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-nobody-2",
+   "text": "{result}. Your own shadow asked for space.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "social-status"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "outcast"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-nobody-3",
+   "text": "{result}. Bro got left on read by a whole kingdom.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "social-status"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "outcast"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-jobless-1",
+   "text": "{result}. The world is ending and you're updating a résumé.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "occupation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unemployed"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-jobless-2",
+   "text": "{result}. Bro's special move is moving back home.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "occupation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unemployed"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-jobless-3",
+   "text": "{result}. Knight was available. Ruler was available. You got couch.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "occupation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unemployed"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-jobless-4",
+   "text": "{result}. Fate had an opening. You didn't get it.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "occupation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unemployed"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-aimless-1",
+   "text": "{result}. Main character? Of what?",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "motivation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no-idea"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-aimless-2",
+   "text": "{result}. Bro walked into the room and forgot why.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "motivation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no-idea"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-aimless-3",
+   "text": "{result}. The hero's journey, minus the journey.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "motivation"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no-idea"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-weapon-1",
+   "text": "{result}. The enemy will die of laughter. Maybe that's the plan.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rusty"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-weapon-2",
+   "text": "{result}. A godly weapon was on this wheel. You got tetanus.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rusty"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-weapon-3",
+   "text": "{result}. One swing and it's a handle.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rusty"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-weapon-4",
+   "text": "{result}. Your weapon needs a hospital more than your enemies do.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "rusty"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rookie-1",
+   "text": "{result}. You're holding it backwards.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "novice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rookie-2",
+   "text": "{result}. Biggest threat to your own toes.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "novice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rookie-3",
+   "text": "{result}. Point the sharp end AWAY from you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weapon-mastery"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "novice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-never-fought-1",
+   "text": "{result}. And you signed up for THIS?",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "combat-experience"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-never-fought-2",
+   "text": "{result}. Your toughest opponent so far was a door.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "combat-experience"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-never-fought-3",
+   "text": "{result}. The tutorial boss just got confident.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "combat-experience"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-never-fought-4",
+   "text": "{result}. Bro's kill count is zero, mosquitoes included.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "combat-experience"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "none"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-gifts-1",
+   "text": "No extra powers. The wheel looked right at you and said no.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "gift-eligibility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-gifts-2",
+   "text": "No bonus powers. Everyone else is flying, you're walking.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "gift-eligibility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-gifts-3",
+   "text": "Denied. Not even a little fire? Nothing? Damn.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "gift-eligibility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-gifts-4",
+   "text": "Zero extra powers. You're the control group.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "gift-eligibility"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "no"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fizzled-1",
+   "text": "{result}. Damn bro. Your ULTIMATE is a wet sneeze.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "ultimate"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fizzle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fizzled-2",
+   "text": "{result}. You charged up for ten episodes for THAT?",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "ultimate"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fizzle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fizzled-3",
+   "text": "{result}. The enemy stopped to ask if you're okay.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "ultimate"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fizzle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-fizzled-4",
+   "text": "{result}. Special move: public humiliation.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "ultimate"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fizzle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weakness-1",
+   "text": "{result}. Well, that's how you die.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weakness-2",
+   "text": "{result}. The villain just needs to know one thing about you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weakness-3",
+   "text": "Weakness: {result}. Damn, don't tell anyone.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weakness-4",
+   "text": "{result}. Bro came with the off switch on the outside.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weakness-5",
+   "text": "{result}. That one is going straight in the enemy's notes.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-glass-1",
+   "text": "{result}. One tap and it's a flashback episode.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "glass-jaw",
+         "brittle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-glass-2",
+   "text": "{result}. You'd lose a pillow fight in critical condition.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "glass-jaw",
+         "brittle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-glass-3",
+   "text": "{result}. Bro is made of breadsticks.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "glass-jaw",
+         "brittle"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-lazy-1",
+   "text": "{result}. Destiny called. You let it ring.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "effort"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-lazy-2",
+   "text": "{result}. Saving the world sounds like a lot of steps.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "weakness"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "effort"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-flaw-1",
+   "text": "{result}. It's called a fatal flaw because it WILL be fatal.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-flaw-2",
+   "text": "{result}. You're going to be your own final boss.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-flaw-3",
+   "text": "{result}. I can already see the episode where this ruins everything.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-flaw-4",
+   "text": "Fatal flaw: {result}. Damn, the wheel read you for filth.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-coward-1",
+   "text": "{result}. The only thing you're chasing is the exit.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "cowardice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-coward-2",
+   "text": "{result}. Bro's sword is still wrapped in plastic.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "cowardice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-coward-3",
+   "text": "{result}. First one out of every battle. Alive, at least.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fatal-flaw"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "cowardice"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-curse-1",
+   "text": "{result}. Fate was not satisfied with just hurting you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-curse-2",
+   "text": "{result}. Born cooked.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-curse-3",
+   "text": "Cursed: {result}. And you wonder why nobody sits next to you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-curse-4",
+   "text": "{result}. Somebody upset a witch.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-unlucky-1",
+   "text": "{result}. Yeah. We noticed.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unlucky"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-unlucky-2",
+   "text": "{result}. The wheel is telling on itself.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "curse"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "unlucky"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-drawback-1",
+   "text": "{result}. Your powers have a refund policy, and it's your body.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-drawback"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-drawback-2",
+   "text": "{result}. Every win is going to cost you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-drawback"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-drawback-3",
+   "text": "{result}. So the power hurts them AND you. Great.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "power-drawback"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-form-limit-1",
+   "text": "{result}. The cool form comes with fine print.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "transformation-limit"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-form-limit-2",
+   "text": "{result}. Make that transformation count, it won't last.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "transformation-limit"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-backstory-1",
+   "text": "{result}. Damn, you started the game in debt.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-backstory-2",
+   "text": "{result}. The tragic backstory budget was fully spent.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-backstory-3",
+   "text": "{result}. Life took one look at you and chose violence.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "bad",
+        "op": "eq",
+        "value": 1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-failed-hero-1",
+   "text": "{result}. The prophecy asked to see the manager.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "failed-hero"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-failed-hero-2",
+   "text": "{result}. You had ONE destiny.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "failed-hero"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-failed-hero-3",
+   "text": "{result}. Chosen, tested, returned.",
+   "mood": "roast",
+   "priority": 90,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "background",
+         "backstory"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "failed-hero"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-fruit-1",
+   "text": "{result}. All that ocean and you found nothing.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fruit"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fruitless"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-no-fruit-2",
+   "text": "{result}. Everybody ate but you.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "fruit"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "fruitless"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-start-1",
+   "text": "{result}. That's teacher language for \"no talent\".",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "aptitude"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "steady"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-start-2",
+   "text": "{result}. The gift was a participation ribbon.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "aptitude"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "steady"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-training-1",
+   "text": "{result}. So nobody trained you. It shows.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "training"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "wanderer"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-weak-training-2",
+   "text": "{result}. Your mentor was a road.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "all": [
+       {
+        "metric": "wheelId",
+        "op": "in",
+        "value": [
+         "training"
+        ]
+       },
+       {
+        "metric": "optionId",
+        "op": "in",
+        "value": [
+         "wanderer"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-1",
+   "text": "Dormant. All that screaming and you're still regular.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-2",
+   "text": "Transformation failed. Hair didn't even move.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-3",
+   "text": "You powered up and NOTHING happened. Damn.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-4",
+   "text": "Dormant. The aura was a sneeze.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-5",
+   "text": "No awakening. Go sit back down.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-6",
+   "text": "You had a whole speech ready for that transformation too.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-dormant-7",
+   "text": "Dormant. The camera zoomed in for nothing.",
+   "mood": "roast",
+   "priority": 72,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "miss",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-1",
+   "text": "{result}. Damn bro, really? You're cooked.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-2",
+   "text": "{result}?! Nah. Run it back. You can't live like this.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-3",
+   "text": "{result}. That's the bottom. You found it.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-4",
+   "text": "{result}. I'm not even going to joke. That's bad.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-5",
+   "text": "Not {result}. Oh, this is a tragedy.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-6",
+   "text": "{result}. The wheel needs to apologize.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-7",
+   "text": "{result}. You're the side quest now.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-8",
+   "text": "{result}. Call your family.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-9",
+   "text": "{result}. This character has a two-episode contract.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-10",
+   "text": "{result}. I've seen better rolls in a bathroom.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-11",
+   "text": "{result}. The enemies are arguing over who gets you.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-awful-12",
+   "text": "{result}. Somebody turn the stream off.",
+   "mood": "roast",
+   "priority": 80,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -2
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-1",
+   "text": "{result}. Damn. The wheel does not like you.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-2",
+   "text": "{result}. Oof. That one's on you.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-3",
+   "text": "{result}. Bro is allergic to a good roll.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-4",
+   "text": "{result}. We're just going to walk past that one.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-5",
+   "text": "{result}. You felt that, right? I felt that.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-6",
+   "text": "{result}. Cooked. Lightly, but cooked.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-7",
+   "text": "{result}. That's an L with your name on it.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-8",
+   "text": "{result}. The haters were right.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-9",
+   "text": "{result}. Your enemies sent a thank-you card.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-10",
+   "text": "{result}. I had hopes. Brief ones.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-11",
+   "text": "{result}. Put that in the \"explain later\" pile.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-12",
+   "text": "{result}. This is what you waited for?",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-13",
+   "text": "{result}. The build just coughed.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-14",
+   "text": "{result}. Bro spun with confidence too.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-15",
+   "text": "{result}. Tough. Real tough.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-16",
+   "text": "{result}. Even the pointer hesitated.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-17",
+   "text": "{result}. The wheel saw you coming.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-bad-18",
+   "text": "{result}. Somewhere, your rival is smiling.",
+   "mood": "roast",
+   "priority": 58,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": -1
+     },
+     {
+      "not": {
+       "metric": "wheelId",
+       "op": "eq",
+       "value": "gift-eligibility"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-1",
+   "text": "{badStreak} bad rolls in a row. At this point it's personal.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-2",
+   "text": "{badStreak} straight Ls. The wheel has your home address.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-3",
+   "text": "That's {badStreak} in a row. Blow on it or something.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-4",
+   "text": "{badStreak} flops back to back. Bro is being hunted.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-5",
+   "text": "{badStreak} in a row. I'd start praying.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-6",
+   "text": "{badStreak} bad ones straight. Are you okay? Be honest.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-streak-7",
+   "text": "{badStreak} Ls deep and still spinning. Respect, I guess.",
+   "mood": "roast",
+   "priority": 86,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "badStreak",
+      "op": "gte",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rare-bad-1",
+   "text": "{chance} odds and you hit THAT? Impressive. Awful, but impressive.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rare-bad-2",
+   "text": "Rare and terrible. {result}. A collector's item of failure.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rare-bad-3",
+   "text": "You beat {chance} odds to make your life worse.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rare-bad-4",
+   "text": "{chance}. All that luck, spent on {result}.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "roast-rare-bad-5",
+   "text": "Rare doesn't mean good, bro. {result}.",
+   "mood": "contradiction",
+   "priority": 78,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "bad",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-mid-1",
+   "text": "{chance} for {result}. Rare. Useless, but rare.",
+   "mood": "deadpan",
+   "priority": 42,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "wheelGroup",
+      "op": "in",
+      "value": [
+       "origin",
+       "identity",
+       "attribute",
+       "combat",
+       "limitation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-mid-2",
+   "text": "{result} at {chance}. All that luck for a shrug.",
+   "mood": "deadpan",
+   "priority": 42,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "wheelGroup",
+      "op": "in",
+      "value": [
+       "origin",
+       "identity",
+       "attribute",
+       "combat",
+       "limitation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-mid-3",
+   "text": "Rare roll! It does nothing. {result}.",
+   "mood": "deadpan",
+   "priority": 42,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "wheelGroup",
+      "op": "in",
+      "value": [
+       "origin",
+       "identity",
+       "attribute",
+       "combat",
+       "limitation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rare-mid-4",
+   "text": "{result}. Only {chance} of people get to be this unaffected.",
+   "mood": "deadpan",
+   "priority": 42,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "rare",
+      "op": "eq",
+      "value": 1
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     },
+     {
+      "metric": "wheelGroup",
+      "op": "in",
+      "value": [
+       "origin",
+       "identity",
+       "attribute",
+       "combat",
+       "limitation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-1",
+   "text": "{result}. A result of all time.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-2",
+   "text": "{result}. That happened.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-3",
+   "text": "{result}. The wheel shrugged.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-4",
+   "text": "{result}. No thoughts, just {result}.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-5",
+   "text": "{result}. Somebody has to be.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-6",
+   "text": "{result}. Moving on with our lives.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-7",
+   "text": "{result}. Okay, lore.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-8",
+   "text": "{result}. I have no notes. I also have no praise.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-9",
+   "text": "{result}. Neither cooked nor cooking.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-10",
+   "text": "{result}. The jury is still at lunch.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-11",
+   "text": "{result}. Perfectly average drama.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-12",
+   "text": "{result}. We'll see how that ages.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-13",
+   "text": "{result}. Adds flavor. Which flavor? Unclear.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-14",
+   "text": "{result}. That's a detail for the wiki.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-15",
+   "text": "{result}. The fans will argue about this one.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-16",
+   "text": "{result}. Fine by me.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-17",
+   "text": "{result}. The plot allows it.",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "plain-18",
+   "text": "{result}. File it under \"sure\".",
+   "mood": "deadpan",
+   "priority": 14,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-1",
+   "text": "{result}. Okay, that's actually good.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-2",
+   "text": "{result}. Bro cooked a little.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-3",
+   "text": "{result}. That helps. That really helps.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-4",
+   "text": "{result}. The build just stood up straight.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-5",
+   "text": "{result}. We take those every day.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-6",
+   "text": "{result}. Solid. No notes.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-7",
+   "text": "{result}. The wheel likes you today.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "nice-8",
+   "text": "{result}. That's going to win a fight.",
+   "mood": "hype",
+   "priority": 20,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-1",
+   "text": "{result}?! LET BRO COOK.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-2",
+   "text": "{result}. Oh, this is getting unfair.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-3",
+   "text": "{result}!! Somebody warn the villains.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-4",
+   "text": "{result}. The wheel has a favorite and it's you.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-5",
+   "text": "{result}. That is a cheat code.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-6",
+   "text": "{result}. I need a minute. That's insane.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-7",
+   "text": "{result}. The final boss just checked the exits.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "great-8",
+   "text": "{result}. Save some for the other characters.",
+   "mood": "hype",
+   "priority": 50,
+   "when": {
+    "all": [
+     {
+      "not": {
+       "metric": "phase",
+       "op": "eq",
+       "value": "journey"
+      }
+     },
+     {
+      "metric": "verdict",
+      "op": "gte",
+      "value": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "generic-01",
+   "text": "{result}. Noted.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-02",
+   "text": "{result}. The wheel has spoken. Quietly.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-03",
+   "text": "{result}, {chance}. Fine. Next.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-04",
+   "text": "So it is {result}. Sure.",
+   "mood": "deadpan",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-05",
+   "text": "{result}! Keep it rolling!",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "verdict",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-06",
+   "text": "{result} at {chance}. We take those.",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "verdict",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-07",
+   "text": "Okay, {result}. The build is building.",
+   "mood": "hype",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-08",
+   "text": "{result}. Every story needs this part.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-09",
+   "text": "{result}. Honestly kind of sweet.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "verdict",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-10",
+   "text": "{result}. They will make it work.",
+   "mood": "wholesome",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-11",
+   "text": "{result}. The wheel is watching.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-12",
+   "text": "{result}. That will matter later.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-13",
+   "text": "Fate wrote down {result}. It does not forget.",
+   "mood": "ominous",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-14",
+   "text": "{result}. I would have picked it too.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-15",
+   "text": "{result}. Exactly as planned. Allegedly.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-16",
+   "text": "{result}. Calculated.",
+   "mood": "smug",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-17",
+   "text": "Wait, {result}?",
+   "mood": "shock",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-18",
+   "text": "{result} at {chance}. The wheel really did that.",
+   "mood": "shock",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-19",
+   "text": "{result}. Bold choice, wheel.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-20",
+   "text": "{result}. We will pretend that is fine.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-21",
+   "text": "{result}. Could be worse. Could also be better.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "rolls",
+    "op": "gte",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-22",
+   "text": "{result}. The air shifted a little.",
+   "mood": "aura",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-23",
+   "text": "{result}. Something just clicked into place.",
+   "mood": "aura",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-24",
+   "text": "{result}. That will make for an interesting week.",
+   "mood": "contradiction",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-25",
+   "text": "{result}. Somehow this still adds up.",
+   "mood": "contradiction",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 0
+   }
+  },
+  {
+   "id": "generic-bad-1",
+   "text": "{result}. Another L.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-bad-2",
+   "text": "{result}. Of course.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-bad-3",
+   "text": "{result}. Damn.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 1
+   }
+  },
+  {
+   "id": "generic-bad-4",
+   "text": "{result}. It keeps getting worse.",
+   "mood": "roast",
+   "priority": 5,
+   "generic": true,
+   "when": {
+    "metric": "bad",
+    "op": "eq",
+    "value": 1
    }
   }
  ]

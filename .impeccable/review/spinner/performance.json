@@ -8,25 +8,25 @@
   {
     "setting": "low",
     "fps": 180,
-    "drawMs": 0.34,
+    "drawMs": 0.28,
     "peakParticles": 48
   },
   {
     "setting": "medium",
     "fps": 180,
-    "drawMs": 0.34,
-    "peakParticles": 73
+    "drawMs": 0.28,
+    "peakParticles": 74
   },
   {
     "setting": "high",
     "fps": 180,
-    "drawMs": 0.33,
+    "drawMs": 0.28,
     "peakParticles": 72
   },
   {
     "setting": "ultra",
     "fps": 180,
-    "drawMs": 0.34,
+    "drawMs": 0.29,
     "peakParticles": 76
   }
 ]

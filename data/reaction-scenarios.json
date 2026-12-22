@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "description": "Context-specific reactions using the existing supplied images. Family cooldowns are shared with the original variants.",
+  "rules": [
+    {"id":"no-additional-powers","category":"terrible","priority":73,"when":{"all":[{"metric":"wheelId","op":"eq","value":"gift-eligibility"},{"not":{"metric":"tags","op":"includes","value":"gifted"}}]}},
+    {"id":"awakening-payoff","category":"lucky","priority":81,"when":{"metric":"awakened","op":"eq","value":1}},
+    {"id":"earned-upgrade","category":"lucky","priority":83,"when":{"all":[{"metric":"combatGain","op":"gte","value":8},{"metric":"verdict","op":"gte","value":1}]}},
+    {"id":"journey-payday","category":"lucky","priority":83,"when":{"all":[{"metric":"phase","op":"eq","value":"journey"},{"metric":"wealthGain","op":"gte","value":15},{"metric":"bad","op":"eq","value":0}]}},
+    {"id":"journey-retirement","category":"comeback","priority":99,"when":{"metric":"ended","op":"eq","value":"retired"}},
+    {"id":"journey-fallen","category":"terrible","priority":99,"when":{"metric":"ended","op":"eq","value":"fallen"}}
+  ],
+  "reactions": [
+    {"id":"rare-fumble","priority":0,"image":"headset-baffled","category":"terrible","when":{"all":[{"metric":"rare","op":"eq","value":1},{"metric":"bad","op":"eq","value":1}]},"captions":["{chance}. ALL THAT LUCK JUST TO GET COOKED.","{result}. RARE DOES NOT MEAN GOOD."]},
+    {"id":"three-strikes","priority":0,"image":"exhausted-sponge","category":"terrible","when":{"metric":"badStreak","op":"gte","value":3},"captions":["{badStreak} BAD ROLLS. THE WHEEL KNOWS YOUR ADDRESS.","{result}. CAN WE GET ONE NORMAL EPISODE?"]},
+    {"id":"budget-violin","priority":0,"image":"tiny-violin","category":"terrible","when":{"metric":"badStreak","op":"gte","value":2},"captions":["{badStreak} FLOPS. THE VIOLIN IS ON OVERTIME.","{result}. WE'RE RUNNING OUT OF SAD MUSIC."]},
+    {"id":"wasted-bloodline","image":"rainy-regret","category":"terrible","when":{"all":[{"metric":"powerfulOrigin","op":"eq","value":1},{"metric":"bad","op":"eq","value":1}]},"captions":["{race}. GENERATIONAL GENETICS. GENERATIONAL FUMBLE.","THE BLOODLINE DID NOT SIGN UP FOR {result}."]},
+    {"id":"missed-awakening","image":"hollow-tears","category":"embarrassing","when":{"metric":"miss","op":"eq","value":1},"captions":["ALL THAT SCREAMING. STILL NO TRANSFORMATION.","{result}. THE POWER-UP EPISODE WAS CANCELLED."]},
+    {"id":"no-powers","image":"tiny-violin","category":"terrible","when":{"all":[{"metric":"wheelId","op":"eq","value":"gift-eligibility"},{"not":{"metric":"tags","op":"includes","value":"gifted"}}]},"captions":["NO EXTRA POWERS. THE DLC DID NOT INSTALL.","THE ABILITY SLOT IS JUST A VERY SMALL VIOLIN."]},
+    {"id":"second-chance","image":"anything-possible","category":"comeback","when":{"metric":"recovery","op":"eq","value":1},"captions":["FROM {callback} TO {result}. KEEP THE RECEIPTS.","{result}. THE COMEBACK WRITERS CLOCKED IN."]},
+    {"id":"redemption-posts","image":"comeback-cheer","category":"comeback","when":{"metric":"recovery","op":"eq","value":1},"captions":["I NEVER DOUBTED HIM. IGNORE THE RECEIPTS.","{callback}? THAT WAS CHARACTER DEVELOPMENT."]},
+    {"id":"first-awakening","image":"cap-disbelief","category":"lucky","when":{"metric":"awakened","op":"eq","value":1},"captions":["{result}. THE TRAINING ARC FINALLY PAID RENT.","THE TRANSFORMATION IS REAL. RUN THAT BACK."]},
+    {"id":"power-lottery","image":"headset-disbelief","category":"lucky","when":{"all":[{"metric":"wheelId","op":"in","value":["gift-1","gift-2","gift-3","gift-4","gift-5"]},{"metric":"rare","op":"eq","value":1}]},"captions":["{result}. WHO LEFT THAT IN THE LOOT TABLE?","{chance}. THAT'S AN ABILITY OR A PATCH NOTE?"]},
+    {"id":"hot-hand","image":"court-shot","category":"streak","when":{"metric":"rareStreak","op":"gte","value":2},"captions":["{streak} RARES. THE WHEEL IS FEEDING THE HOT HAND.","{result}. SOMEBODY CONTEST THIS MAN."]},
+    {"id":"streak-investigation","image":"headset-baffled","category":"streak","when":{"metric":"rareStreak","op":"gte","value":3},"priority":25,"captions":["{streak} IN A ROW. OPEN AN INVESTIGATION.","{result}. THIS RNG HAS A FAVORITE CHILD."]},
+    {"id":"glass-cannon","image":"unblinking-stare","category":"overconfidence","when":{"metric":"glassCannon","op":"eq","value":1},"captions":["FINAL BOSS DAMAGE. TUTORIAL ENEMY HEALTH.","{result}. WHO'S TANKING THE FIRST HIT?"]},
+    {"id":"control-missing","image":"exhausted-sponge","category":"contradiction","when":{"metric":"powerControlGap","op":"gte","value":25},"captions":["{gap}-POINT GAP. ALL ENGINE. NO STEERING WHEEL.","{result}. THE USER MANUAL WAS NOT INCLUDED."]},
+    {"id":"synergy-plan","image":"unblinking-stare","category":"mastermind","when":{"metric":"newSynergy","op":"eq","value":1},"captions":["{synergy}. HE ACTUALLY READ THE ABILITY DESCRIPTIONS.","{result}. THE BUILD HAS A PLAN NOW."]},
+    {"id":"brain-over-brawn","image":"cap-disbelief","category":"mastermind","when":{"metric":"strategic","op":"eq","value":1},"captions":["{result}. BRO IS PLAYING THREE PATCHES AHEAD.","THE AGENDA NOW HAS A SPREADSHEET."]},
+    {"id":"power-ceiling","image":"headset-disbelief","category":"broken","when":{"metric":"combat","op":"gte","value":90},"captions":["COMBAT {combat}. THE BALANCE TEAM LEFT THE CALL.","{result}. PLEASE ATTACH THIS BUILD TO THE BUG REPORT."]},
+    {"id":"aura-room","image":"court-shot","category":"aura","when":{"metric":"auraDelta","op":"gte","value":4000},"captions":["+{auraDelta} AURA. THE ROOM HAS A NEW OWNER.","{result}. THE ENTRANCE MUSIC STARTED ITSELF."]},
+    {"id":"cosmic-disbelief","image":"hollow-tears","category":"disbelief","when":{"all":[{"metric":"probability","op":"lte","value":0.001},{"metric":"bad","op":"eq","value":0}]},"captions":["{chance}. I DO NOT HAVE AN IMAGE FOR THIS.","{result}. THE ODDS NEED A MOMENT TO RECOVER."]},
+    {"id":"training-payoff","image":"anything-possible","category":"lucky","when":{"all":[{"metric":"combatGain","op":"gte","value":8},{"metric":"verdict","op":"gte","value":1}]},"captions":["{result}. THE MONTAGE WAS NOT FILLER.","COMBAT {combat}. THAT'S WHAT WE TRAINED FOR."]},
+    {"id":"journey-loss","image":"rainy-regret","category":"terrible","when":{"all":[{"metric":"phase","op":"eq","value":"journey"},{"metric":"bad","op":"eq","value":1}]},"captions":["{result}. SHOULD HAVE STAYED AT THE CHARACTER SHEET.","THE SIDE QUEST BECAME A PERSONAL ATTACK."]},
+    {"id":"journey-payday","image":"comeback-cheer","category":"lucky","when":{"all":[{"metric":"phase","op":"eq","value":"journey"},{"metric":"wealthGain","op":"gte","value":15},{"metric":"bad","op":"eq","value":0}]},"captions":["{result}. THE SIDE QUEST PAID THE BILLS.","+{wealthGain} WEALTH. WE'RE CALLING THAT A BUSINESS STRATEGY."]},
+    {"id":"retirement","image":"anything-possible","category":"comeback","priority":40,"when":{"metric":"ended","op":"eq","value":"retired"},"captions":["{years} YEARS LATER. HE ACTUALLY MADE IT OUT.","RETIRED. THE BEST DROP WAS SURVIVING THE WHOLE RUN."]},
+    {"id":"fallen","image":"hollow-tears","category":"terrible","priority":40,"when":{"metric":"ended","op":"eq","value":"fallen"},"captions":["{result}. SAVE THE LEGEND. CLOSE THE AGENDA.","{years} YEARS OF LORE. ONE LAST BAD ROLL."]}
+  ]
+}
