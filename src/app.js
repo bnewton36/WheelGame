@@ -1,26 +1,30 @@
-import {createCharacter,nextWheel,roll,random,streamsFor,CREATION,rate,formatOdds,formStatus,explain,portraitPrompt,validateCatalog,activeForms,replayCharacter,applyChoice} from './engine.js';
-import {abilityBrief,ensureAbilityText,awaitingAi,applyAiText,sanitizeAbilityText,signatureOf} from './abilities.js';
-import {abilitySheet} from './ability-view.js';
-import {readCollection,writeCollection,readActive,writeActive,upsert} from './storage.js';
-import {completedDossier,currentCharacter} from './forge-view.js';
-import {activeForge} from './spinner-view.js';
-import {WheelRenderer} from './wheel-renderer.js';
-import {phaseForWheel} from './wheel-geometry.js';
-import {readFXSettings,RARITY_FX} from './wheel-fx-registry.js';
-import {spinTo} from './wheel-spin.js';
-import {loadPacing,savePacing,pacingTimeline,PACING_PRESETS} from './spin-pacing.js';
+import {createCharacter,nextWheel,roll,random,streamsFor,CREATION,rate,formatOdds,formStatus,explain,portraitPrompt,validateCatalog,activeForms,replayCharacter,applyChoice} from './core/engine.js';
+import {abilityBrief,ensureAbilityText,awaitingAi,applyAiText,sanitizeAbilityText,signatureOf} from './abilities/abilities.js';
+import {abilitySheet} from './abilities/ability-view.js';
+import {readCollection,writeCollection,readActive,writeActive,upsert} from './core/storage.js';
+import {completedDossier,currentCharacter} from './ui/forge-view.js';
+import {activeForge} from './ui/spinner-view.js';
+import {playOpening,loadOpening,saveOpening} from './ui/opening.js';
+import {WheelRenderer} from './wheel/wheel-renderer.js';
+import {phaseForWheel} from './wheel/wheel-geometry.js';
+import {readFXSettings,RARITY_FX} from './wheel/wheel-fx-registry.js';
+import {Environment,readScene,saveScene} from './ui/environment/index.js';
+import {spinTo} from './wheel/wheel-spin.js';
+import {loadPacing,savePacing,pacingTimeline,PACING_PRESETS} from './wheel/spin-pacing.js';
 import {createAudioSystem} from './audio/index.js';
 import {mountAudioSettings} from './audio/settings-ui.js';
-import {reactionHistory} from './build-context.js';
+import {reactionHistory} from './core/build-context.js';
 import {vfxFlags} from './vfx/index.js';
-import {ReactionPlayer} from './reaction-player.js';
-import {chooseCommentary,FREQUENCIES} from './commentary.js';
-import {loadCommentaryPrefs,saveCommentaryPrefs,loadCommentaryLibrary,requestAiLine} from './commentary-store.js';
-import {recordCommentary,sanitizeCommentary,rollCount} from './character-record.js';
-import {JOURNEY_VERSION,nextJourneyWheel,rollJourney,replayLife,journeyRecord,journeyStream,sanitizeJourney,validateJourney,lifePortraitDetails} from './journey.js';
-import {creationTraits,lifeSnapshot} from './life-context.js';
-import {legacyCard,journeyJournal} from './journey-view.js';
+import {ReactionPlayer} from './reactions/reaction-player.js';
+import {chooseCommentary,FREQUENCIES} from './commentary/commentary.js';
+import {loadCommentaryPrefs,saveCommentaryPrefs,loadCommentaryLibrary,requestAiLine} from './commentary/commentary-store.js';
+import {recordCommentary,sanitizeCommentary,rollCount} from './core/character-record.js';
+import {JOURNEY_VERSION,nextJourneyWheel,rollJourney,replayLife,journeyRecord,journeyStream,sanitizeJourney,validateJourney,lifePortraitDetails} from './journey/journey.js';
+import {creationTraits,lifeSnapshot} from './core/life-context.js';
+import {legacyCard,journeyJournal} from './journey/journey-view.js';
 const reactions=new ReactionPlayer();
+const backdrop=new Environment(document.querySelector('#backdrop'),{reduced:()=>reactions.reduced,quality:readFXSettings().quality});backdrop.setScene(readScene());
+reactions.mediaQuery.addEventListener?.('change',()=>backdrop.refresh());reactions.settings?.querySelector('[name=motion]')?.addEventListener('change',()=>backdrop.refresh());
 // Audio listens to the game only. It never sees or touches the RNG and cannot change outcomes.
 let audio=null;
 createAudioSystem().then(system=>{
@@ -38,7 +42,7 @@ reactions.getBuild=()=>({catalog,state});
 // Character depth: 5 = full profile (default), 1 = classic. Stored per character as selections.creation.
 const DEPTH_KEY='fatebound.depth.v1',loadDepth=()=>{try{return localStorage.getItem(DEPTH_KEY)==='1'?1:CREATION;}catch{return CREATION;}};
 let selections={universe:'',race:'',seed:'',creation:loadDepth()},toastTimer,portraitError='';
-// Life journey (src/journey.js): `state.journey` holds its rolls; `life` is the state derived from them.
+// Life journey (src/journey/journey.js): `state.journey` holds its rolls; `life` is the state derived from them.
 const JOURNEY_KEY='fatebound.journey.v1',loadJourneyPref=()=>{try{return localStorage.getItem(JOURNEY_KEY)!=='off';}catch{return true;}};
 let journeyOn=loadJourneyPref(),life=null,lifeRng=random,lifeTraits=null;
 function setLife(){
@@ -80,7 +84,7 @@ let wheelRenderer=null,commentaryLibrary=null,commentaryPrefs=loadCommentaryPref
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vfx=vfxFlags();// Dimensional WebGL2 effects: off unless ?vfx=1 (remembered); ?vfxdebug=1 shows timings
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),6500);}
-function safePortrait(url){return typeof url==='string'&&/^\/portraits\/[a-f0-9]{64}\.png$/.test(url)?url:'/public/rift-wanderer.png';}
+function safePortrait(url){return typeof url==='string'&&/^\/portraits\/[a-f0-9]{64}\.png$/.test(url)?url:'/public/images/rift-wanderer.png';}
 function saveActive(){try{writeActive(state);}catch{toast('This browser cannot save progress. Export your character to keep a copy.');}}
 function saveCharacter(){
  if(!state?.complete)return false;
@@ -99,6 +103,14 @@ function startOver(){
  state=null;life=null;auto=false;portraitError='';saveActive();renderForge({focusId:'universe-select'});
 }
 function journalMarkup(){const comments=new Map((state?.commentary??[]).map(c=>[c.roll,c]));return `<section class="panel journal"><details ${state?.history.length&&!state.complete?'open':''}><summary><span class="journal-header"><span>Roll history</span><span>${rollCount(state)} rolls recorded</span></span></summary><ol>${state?.history.map((h,i)=>{const said=comments.get(i+1);return `<li><small>${esc(h.wheelName)}</small>${esc(h.name)}<span>${h.pinned?'Pinned choice · probability 1':`${(h.probability*100).toFixed(3)}% of this eligible pool`}</span>${said?`<q class="journal-comment">${esc(said.text)}</q>`:''}</li>`;}).join('')??''}${life?journeyJournal(life,comments,state.history.length):''}</ol></details></section>`;}
+// A new wheel announces itself (public/styles/spinner.css, .wheel-changed). It overlaps the pre-spin and the blur of the
+// first turns, so the measured pacing does not change.
+const WHEEL_CHANGE_MS=1000;let shownWheel=null,wheelChangedAt=-Infinity;
+function wheelChange(wheel){
+ const key=wheel?`${state.id}:${rollCount(state)}`:null;
+ if(key!==shownWheel){wheelChangedAt=key&&shownWheel?performance.now():-Infinity;shownWheel=key;}
+ const elapsed=performance.now()-wheelChangedAt;return elapsed<WHEEL_CHANGE_MS?elapsed:null;
+}
 function renderForge({focusId=document.activeElement?.closest('#forge')?document.activeElement.id:null}={}){
  const settingsOpen=$('.origin-settings')?.open,oddsOpen=$('.odds-disclosure')?.open;
  wheelRenderer?.destroy();wheelRenderer=null;
@@ -113,7 +125,7 @@ function renderForge({focusId=document.activeElement?.closest('#forge')?document
   bindDossier();restoreForgeFocus(focusId);return;
  }
  const previewWheel=wheel??nextWheel(catalog,createCharacter(catalog,selections));
- $('#forge').innerHTML=activeForge(catalog,state,{wheel,previewWheel,selections,busy,auto,life:living?life:null,journeyOn});
+ $('#forge').innerHTML=activeForge(catalog,state,{wheel,previewWheel,selections,busy,auto,life:living?life:null,journeyOn,changeElapsed:wheelChange(wheel)});
  if(living&&abilityBrief(catalog,state,life).abilities.length)$('#forge').insertAdjacentHTML('beforeend',`<details class="living-abilities"><summary>Abilities so far</summary>${abilitySheet(catalog,state,life)}</details>`);
  $('#journey-select').onchange=e=>{journeyOn=e.target.value!=='off';try{localStorage.setItem(JOURNEY_KEY,journeyOn?'on':'off');}catch{}};
  $('#universe-select').onchange=e=>{selections.universe=e.target.value;selections.race='';renderForge();};
@@ -127,7 +139,8 @@ function renderForge({focusId=document.activeElement?.closest('#forge')?document
  if(oddsOpen)$('.odds-disclosure').open=true;
  const fxSettings=readFXSettings();$('#wheel-quality').value=fxSettings.quality;
  wheelRenderer=new WheelRenderer($('#wheel-canvas'),$('#wheel-aura'),previewWheel.options,{category:phaseForWheel(previewWheel),rotation,settings:fxSettings,vfx:vfx.enabled,vfxDebug:vfx.debug,onInspect:segment=>{const output=$('#wheel-inspection');if(!output)return;output.hidden=!segment;if(segment)output.textContent=`${segment.option.name} · ${Number((segment.probability*100).toPrecision(5))}% · ${RARITY_FX[segment.rarity].label}`;}});
- $('#wheel-quality').onchange=e=>{wheelRenderer.configure({quality:e.target.value});try{localStorage.setItem('fatebound.wheel-fx.v1',JSON.stringify({quality:e.target.value}));}catch{}};
+ $('#scene-select').value=backdrop.id;$('#scene-select').onchange=e=>{backdrop.setScene(e.target.value);saveScene(backdrop.id);};
+ $('#wheel-quality').onchange=e=>{wheelRenderer.configure({quality:e.target.value});backdrop.setQuality(e.target.value);try{localStorage.setItem('fatebound.wheel-fx.v1',JSON.stringify({quality:e.target.value}));}catch{}};
  for(const button of document.querySelectorAll('[data-outcome]'))button.onclick=()=>{wheelRenderer.inspect(button.dataset.outcome);$('[data-inspection-note]').textContent=$('#wheel-inspection').textContent;};
  bindDossier();restoreForgeFocus(focusId);
 }
@@ -148,27 +161,37 @@ let pacing=loadPacing();
 {const select=$('#pacing-select');if(select){select.innerHTML=Object.entries(PACING_PRESETS).map(([id,p])=>`<option value="${id}">${p.label}${id==='reference'?' (2.9 s)':` (${(2.87*p.scale).toFixed(1)} s)`}</option>`).join('');select.value=pacing.preset;select.onchange=()=>{savePacing(select.value);pacing=loadPacing();};}}
 if(['localhost','127.0.0.1'].includes(location.hostname))window.fateboundPacing={get:()=>({...pacing,timeline:pacingTimeline({scale:pacing.scale,reduced})}),set:scale=>{pacing={...pacing,scale:Number(scale)};},wheel:()=>wheelRenderer&&{rotation:wheelRenderer.rotation,spotlight:wheelRenderer.spotlight??0,winner:wheelRenderer.winner??null,segments:wheelRenderer.segments.map(s=>({id:s.option.id,start:s.start,end:s.end}))}};
 const wait=ms=>ms>0?new Promise(resolve=>setTimeout(resolve,ms)):Promise.resolve();
-// Reference choreography (docs/PACING.md): "???" → spin with live readout → standstill → spotlight.
+// Reference choreography (docs/systems/PACING.md): "???" → spin with live readout → standstill → spotlight.
 // `entry` is the decided result; `getContext` gives its reaction context, so sound can react to it.
 async function animate(wheel,option,entry,getContext,plan){
  const duration=plan.spinMs,strip=$('.result-strip'),readout=strip?.querySelector('strong'),odds=strip?.querySelector('.result-odds');
  if(strip){strip.setAttribute('aria-live','off');strip.classList.remove('has-result','rare');strip.classList.add('rolling');readout.textContent='???';odds.textContent='Spinning…';}
  await wait(plan.preSpinMs);
- if(audio){
+ const startAudio=()=>{if(audio){
   audio.unlock();
   let context={};try{context=getContext()??{};}catch{}
   audio.spinStart({segments:wheelRenderer.segments,optionId:option.id,duration,context});
- }
+ }};
  const ticking=audio&&reactions.preferences.spinSound;
- rotation=await spinTo(wheelRenderer,option.id,{duration,turns:plan.turns,onBoundary:ticking?speed=>audio.boundary(speed):undefined,onSegment:duration&&readout?segment=>{readout.textContent=segment.option.name;}:undefined});audio?.landed();wheelRenderer.burst(option.id);
+ rotation=await spinTo(wheelRenderer,option.id,{duration,turns:plan.turns,onStart:startAudio,onBoundary:ticking?speed=>audio.boundary(speed):undefined,onSegment:duration&&readout?segment=>{readout.textContent=segment.option.name;}:undefined});audio?.landed();wheelRenderer.burst(option.id);
  if(strip){readout.textContent=option.name;odds.textContent=entry?.pinned?'Chosen origin':`${((entry?.probability??0)*100).toFixed(2)}% chance`;strip.classList.remove('rolling');strip.classList.add('has-result');strip.setAttribute('aria-live','polite');}
  await wait(plan.spotlightDelayMs);wheelRenderer.setSpotlight(option.id,1);}
+{const toggle=$('#opening-toggle');toggle.checked=loadOpening();toggle.onchange=()=>saveOpening(toggle.checked);}
+/** "Let's see your life": before the first roll of a new character, so its timing never touches the spin's pacing. */
+async function opening(){
+ const canvas=$('#wheel-canvas');if(!loadOpening()||!canvas||tab!=='forge')return;
+ let cues=[];const cue=(ms,event,options)=>cues.push(setTimeout(()=>audio?.engine.trigger(event,{anyRarity:true,...options}),ms));
+ await playOpening({wheel:{box:canvas.getBoundingClientRect(),segments:wheelRenderer.segments,rotation},scale:pacing.scale,reduced:reduced||reactions.reduced,
+  onStart:t=>{audio?.unlock();if(!t.hit)return;const lead=t.hit*.8;cue(t.hit-lead,'energy.riser',{forceId:'syn-riser',params:{length:lead/1000}});cue(t.hit,'impact.big',{forceId:'syn-subdrop'});},
+  onSkip:()=>{cues.forEach(clearTimeout);audio?.engine.stopAll();}});
+}
 async function spin(){
  if(busy)return;
  if(state?.complete){if(journeyRunning())spinJourney();return;}
- if(!state){state=createCharacter(catalog,selections);rng=streamsFor(catalog,selections);}
+ const fresh=!state;if(fresh){state=createCharacter(catalog,selections);rng=streamsFor(catalog,selections);}
  busy=true;renderForge();announce('Spinning. '+nextWheel(catalog,state).name);
  try {
+  if(fresh)await opening();
   const result=roll(catalog,state,rng);if(!result.wheel)return;
   const plan=pacingTimeline({scale:pacing.scale,reduced});
   // The result is already decided, so commentary (and an optional AI rewrite) can be prepared during the spin.
@@ -222,11 +245,11 @@ async function reveal(event,plan){
 async function commentate(snapshot,line,aiLine,{roll=state.history.length,journey=false}={}){
  let event=tab==='forge'?(journey?reactions.chooseFor(snapshot,state.id,state.selections.seed||state.id):reactions.choose(catalog,state)):null,text=line?.text??null,source='curated';
  if(aiLine){const written=await Promise.race([aiLine,wait(600).then(()=>null)]);if(written){text=written;source='ai';}}
- if(line){if(event&&(line.priority>=40||source==='ai'))event={...event,caption:text};else if(!event&&tab==='forge')event=reactions.commentaryEvent(snapshot,{...line,text});}
+ if(line){if(event&&(source==='ai'||(line.priority>=80||line.priority>=40&&!event.asset.conditions)))event={...event,caption:text};else if(!event&&tab==='forge')event=reactions.commentaryEvent(snapshot,{...line,text});}
  const said=event?.caption??text;
  if(said&&snapshot){
   state=recordCommentary(state,{roll,id:line&&said===text?line.id:`reaction-${event.category}`,text:said,mood:line?.mood??moodFor(event.category),source:line&&said===text?source:'reaction',cutaway:!!event});
-  if(line){commentaryPrefs.recent=[...commentaryPrefs.recent.filter(id=>id!==line.id),line.id].slice(-60);saveCommentaryPrefs(commentaryPrefs);}
+  if(line){commentaryPrefs.recent=[...commentaryPrefs.recent.filter(id=>id!==line.id),line.id].slice(-120);saveCommentaryPrefs(commentaryPrefs);}
  }
  return event;
 }
@@ -241,8 +264,9 @@ function mountCommentarySettings(){
  const select=$('#commentary-select'),ai=$('#commentary-ai'),note=$('#commentary-ai-note');if(!select)return;
  select.innerHTML=FREQUENCIES.map(id=>`<option value="${id}">${id==='off'?'Off':esc(commentaryLibrary?.frequency?.[id]?.label??id)}</option>`).join('');select.value=commentaryPrefs.frequency;select.disabled=!commentaryLibrary;
  select.onchange=()=>{commentaryPrefs.frequency=select.value;saveCommentaryPrefs(commentaryPrefs);};
+ $('#commentary-ai-option').hidden=note.hidden=!aiCommentaryAvailable;
  ai.checked=commentaryPrefs.ai&&aiCommentaryAvailable;ai.disabled=!aiCommentaryAvailable||!commentaryLibrary;
- note.textContent=aiCommentaryAvailable?'Sends this character’s rolls (no personal data) to OpenAI through your local server. Curated lines are used if it is slow.':'Needs OPENAI_API_KEY on the local server. Curated lines are always available.';
+ note.textContent=aiCommentaryAvailable?'Sends this character’s rolls (no personal data) through your local server. Curated lines are used if it is slow.':'';
  ai.onchange=()=>{commentaryPrefs.ai=ai.checked;saveCommentaryPrefs(commentaryPrefs);};
 }
 async function generatePortrait(){
@@ -250,7 +274,7 @@ async function generatePortrait(){
  const character=structuredClone(state);portraitBusy=true;portraitError='';$('#dossier').innerHTML=dossier();bindDossier();
  try{
   const response=await fetch('/api/portrait',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(character)});
-  let result;try{result=await response.json();}catch{throw new Error('AI portraits require the local Node server. Start it with npm start.');}
+  let result;try{result=await response.json();}catch{throw new Error('Portraits require the local Node server. Start it with npm start.');}
   if(!response.ok)throw new Error(result.error||'Portrait generation failed.');
   character.portrait=result.url;
   if(state?.id===character.id){state.portrait=result.url;saveActive();saveCharacter();}
@@ -266,18 +290,18 @@ function renderCollection(){
   const term=$('#collection-search').value.toLowerCase(),sort=$('#collection-sort').value;
   const list=collection.filter(c=>(c.name+' '+catalog.races.find(r=>r.id===c.raceId)?.name).toLowerCase().includes(term));
   if(sort==='combat')list.sort((a,b)=>rate(catalog,b).combat-rate(catalog,a).combat);if(sort==='rarity')list.sort((a,b)=>rate(catalog,b).rarityBits-rate(catalog,a).rarityBits);
-  $('#saved-grid').innerHTML=list.length?list.map(c=>{const r=rate(catalog,c),race=catalog.races.find(race=>race.id===c.raceId);return `<article class="panel saved-card"><div class="saved-image"><img src="${safePortrait(c.portrait)}" alt="${c.portrait?'Generated character portrait':'Original guide artwork; portrait not generated'}" loading="lazy"><span class="badge">${c.portrait?'AI PORTRAIT':'GUIDE ART'} · ${r.tier}</span></div><div class="saved-details"><h2>${esc(c.name)}</h2><p>${esc(race?.name)}</p><div class="saved-rating"><span>Combat <b>${r.combat}</b></span><span>${r.rarityBits.toFixed(1)} rarity bits</span></div><div class="saved-actions"><button class="secondary" data-open="${esc(c.id)}" ${busy?'disabled':''}>View legend</button><button class="quiet" data-delete="${esc(c.id)}">Remove</button></div></div></article>`;}).join(''):`<div class="empty-state"><div class="mini-sigil">✧</div><h2>${collection.length?'No matching legends.':'Your chronicle is unwritten.'}</h2><p>${collection.length?'Try a different name or lineage.':'Complete your first character in the forge. Every finished destiny finds a home here.'}</p><button id="empty-forge" class="primary">Visit the forge</button></div>`;
+  $('#saved-grid').innerHTML=list.length?list.map(c=>{const r=rate(catalog,c),race=catalog.races.find(race=>race.id===c.raceId);return `<article class="panel saved-card"><div class="saved-image"><img src="${safePortrait(c.portrait)}" alt="${c.portrait?'Character portrait':'Original guide artwork; no portrait yet'}" loading="lazy"><span class="badge">${c.portrait?'PORTRAIT':'GUIDE ART'} · ${r.tier}</span></div><div class="saved-details"><h2>${esc(c.name)}</h2><p>${esc(race?.name)}</p><div class="saved-rating"><span>Combat <b>${r.combat}</b></span><span>${r.rarityBits.toFixed(1)} rarity bits</span></div><div class="saved-actions"><button class="secondary" data-open="${esc(c.id)}" ${busy?'disabled':''}>View legend</button><button class="quiet" data-delete="${esc(c.id)}">Remove</button></div></div></article>`;}).join(''):`<div class="empty-state"><div class="mini-sigil">✧</div><h2>${collection.length?'No matching legends.':'Your chronicle is unwritten.'}</h2><p>${collection.length?'Try a different name or lineage.':'Complete your first character in the forge. Every finished destiny finds a home here.'}</p><button id="empty-forge" class="primary">Visit the forge</button></div>`;
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCharacter(b.dataset.open));
   document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const removed=collection.find(c=>c.id===b.dataset.delete);if(!confirm(`Remove ${removed?.name??'this character'} from your collection? Export a backup first if you want to keep it.`))return;try{const next=collection.filter(c=>c.id!==b.dataset.delete);writeCollection(next);collection=next;updateCount();update();}catch{toast('Unable to update collection.');}});
   if($('#empty-forge'))$('#empty-forge').onclick=()=>setTab('forge');
-  document.querySelectorAll('.saved-image img').forEach(img=>img.onerror=()=>{img.onerror=null;img.src='/public/rift-wanderer.png';img.closest('.saved-image').querySelector('.badge').textContent='PORTRAIT UNAVAILABLE · GUIDE ART';});
+  document.querySelectorAll('.saved-image img').forEach(img=>img.onerror=()=>{img.onerror=null;img.src='/public/images/rift-wanderer.png';img.closest('.saved-image').querySelector('.badge').textContent='PORTRAIT UNAVAILABLE · GUIDE ART';});
  };
  $('#collection-search').oninput=update;$('#collection-sort').onchange=update;$('#export-all').onclick=()=>download('fatebound-collection.json',{version:1,characters:collection});
  $('#import-button').onclick=()=>$('#import-file').click();
  $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{
   if(!collectionHealthy)throw new Error('Existing storage needs recovery before importing.');if(file.size>5_000_000)throw new Error('Backup is too large (5 MB maximum).');
   const data=JSON.parse(await file.text());if(data.version!==1||!Array.isArray(data.characters)||data.characters.length>500)throw new Error('Unsupported backup format.');
-  let merged=[...collection];const existing=new Set(collection.map(c=>c.id));let updated=0;for(const input of data.characters){const checked=replayCharacter(catalog,input);checked.id=typeof input.id==='string'&&/^[a-z0-9-]{1,60}$/i.test(input.id)?input.id:checked.id;checked.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';if(safePortrait(input.portrait)!=='/public/rift-wanderer.png')checked.portrait=input.portrait;restoreLifeRecord(checked,input);if(existing.has(checked.id))updated++;existing.add(checked.id);merged=upsert(merged,checked);}
+  let merged=[...collection];const existing=new Set(collection.map(c=>c.id));let updated=0;for(const input of data.characters){const checked=replayCharacter(catalog,input);checked.id=typeof input.id==='string'&&/^[a-z0-9-]{1,60}$/i.test(input.id)?input.id:checked.id;checked.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';if(safePortrait(input.portrait)!=='/public/images/rift-wanderer.png')checked.portrait=input.portrait;restoreLifeRecord(checked,input);if(existing.has(checked.id))updated++;existing.add(checked.id);merged=upsert(merged,checked);}
   const total=data.characters.length;writeCollection(merged);collection=merged;updateCount();update();toast(`Imported ${total} validated character${total===1?'':'s'}${updated?` (${updated} already saved, updated)`:''}.`);
  }catch(error){toast(`Import failed: ${error.message}`);}};update();
 }
@@ -306,8 +330,8 @@ function relatedForm(f){
 }
 async function init(){
  const response=await fetch('/data/catalog.json');if(!response.ok)throw new Error('The universe catalog could not be loaded.');catalog=await response.json();const errors=[...validateCatalog(catalog),...validateJourney(catalog)];if(errors.length)throw new Error(errors.join('; '));
- try{collection=readCollection().map(input=>{const verified=replayCharacter(catalog,input);verified.id=typeof input.id==='string'?input.id:verified.id;verified.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';verified.createdAt=input.createdAt??verified.createdAt;if(safePortrait(input.portrait)!=='/public/rift-wanderer.png')verified.portrait=input.portrait;return restoreLifeRecord(verified,input);});}catch{collection=[];collectionHealthy=false;toast('Stored collection could not be read. It has been left untouched.');}
- try{const active=readActive();if(active){let checked=createCharacter(catalog,active.selections);for(const h of active.history){const w=nextWheel(catalog,checked);if(w?.id!==h.wheelId)throw new Error('Invalid saved spin');checked=applyChoice(catalog,checked,w,h.optionId);}state=restoreLifeRecord({...checked,id:active.id,name:active.name,portrait:safePortrait(active.portrait)==='/public/rift-wanderer.png'?undefined:active.portrait},active);setLife();selections={...state.selections,creation:loadDepth()};rng=streamsFor(catalog,state.selections,state.history);}}catch{toast('Saved spin could not be restored. Your collection is still available.');}
+ try{collection=readCollection().map(input=>{const verified=replayCharacter(catalog,input);verified.id=typeof input.id==='string'?input.id:verified.id;verified.name=typeof input.name==='string'?input.name.slice(0,60):'Unnamed wanderer';verified.createdAt=input.createdAt??verified.createdAt;if(safePortrait(input.portrait)!=='/public/images/rift-wanderer.png')verified.portrait=input.portrait;return restoreLifeRecord(verified,input);});}catch{collection=[];collectionHealthy=false;toast('Stored collection could not be read. It has been left untouched.');}
+ try{const active=readActive();if(active){let checked=createCharacter(catalog,active.selections);for(const h of active.history){const w=nextWheel(catalog,checked);if(w?.id!==h.wheelId)throw new Error('Invalid saved spin');checked=applyChoice(catalog,checked,w,h.optionId);}state=restoreLifeRecord({...checked,id:active.id,name:active.name,portrait:safePortrait(active.portrait)==='/public/images/rift-wanderer.png'?undefined:active.portrait},active);setLife();selections={...state.selections,creation:loadDepth()};rng=streamsFor(catalog,state.selections,state.history);}}catch{toast('Saved spin could not be restored. Your collection is still available.');}
  try{const config=await fetch('/api/config');if(config.ok){const data=await config.json();portraitEnabled=data.portraitsEnabled;aiCommentaryAvailable=!!data.commentaryEnabled;abilitiesEnabled=!!data.abilitiesEnabled;}}catch{}
  try{commentaryLibrary=await loadCommentaryLibrary();}catch(error){console.warn('Commentary unavailable:',error.message);}
  mountCommentarySettings();

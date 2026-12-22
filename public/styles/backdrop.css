@@ -1,0 +1,11 @@
+/* Background scenes (src/ui/backdrop.js). Black keeps the original pure-black stage. */
+.backdrop{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:none}
+html[data-scene]:not([data-scene=black]) .backdrop{display:block}
+html[data-scene]:not([data-scene=black]) body{background:transparent}
+html[data-scene]:not([data-scene=black]) .topbar{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+html[data-scene]:not([data-scene=black]) footer{background:rgba(0,0,0,.6)}
+/* A dark disc behind the wheel so its colours never compete with the scene. */
+html[data-scene]:not([data-scene=black]) .wheel-wrap::before{content:'';position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.82) 70%,rgba(0,0,0,.45) 86%,transparent);z-index:-1;pointer-events:none}
+html[data-scene]:not([data-scene=black]) .wheel-heading,html[data-scene]:not([data-scene=black]) .result-strip,html[data-scene]:not([data-scene=black]) .spin-note,html[data-scene]:not([data-scene=black]) .roll-phases{text-shadow:0 1px 3px #000,0 0 12px rgba(0,0,0,.8)}
+.toolbar-pickers{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:760px){.toolbar-pickers{gap:8px}}

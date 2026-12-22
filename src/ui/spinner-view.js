@@ -1,11 +1,15 @@
+import {CREATION} from '../core/engine.js';
 import {currentCharacter,eligibilityNote} from './forge-view.js';
-import {layoutWheel,phaseForWheel,stageForWheel,STAGES} from './wheel-geometry.js';
-import {RARITY_FX} from './wheel-fx-registry.js';
-import {currentLife,journeyNote,journeyJournal} from './journey-view.js';
+import {layoutWheel,phaseForWheel,stageForWheel,STAGES} from '../wheel/wheel-geometry.js';
+import {RARITY_FX} from '../wheel/wheel-fx-registry.js';
+import {SCENES} from './environment/catalog.js';
+import {currentLife,journeyNote,journeyJournal} from '../journey/journey-view.js';
 const JOURNEY_STAGES=[['title','Title'],['life','Life'],['legacy','Legacy']];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// changeElapsed: ms since this wheel replaced another one, while its entrance still plays (null otherwise). Starting a
+// spin re-renders the forge, so the entrance resumes from this point instead of restarting or being cut off.
 // life: the derived life-journey state while a journey runs (wheel is then a journey wheel).
-export function activeForge(catalog,state,{wheel,previewWheel,selections,busy,auto,life=null,journeyOn=true}){
+export function activeForge(catalog,state,{wheel,previewWheel,selections,busy,auto,life=null,journeyOn=true,changeElapsed=null}){
  const pool=wheel??previewWheel,segments=layoutWheel(pool.options,{category:phaseForWheel(pool)}),universe=state?.universeId??selections.universe,race=state?.raceId??selections.race;
  const creation=state?.selections.creation??selections.creation??1,journey=!!(life&&pool.journey),stage=journey?(pool.id==='title'&&!life.life.title?'title':'life'):stageForWheel(pool,creation),stages=journey?JOURNEY_STAGES:STAGES[creation]??STAGES[1];
  const heading=pool.id==='universe'?'Universe':pool.id==='identity'?'Race & lineage':pool.id==='convergence'?'Affinity':pool.name,last=(journey?life.life.history.at(-1):null)??state?.history.at(-1);
@@ -13,12 +17,13 @@ export function activeForge(catalog,state,{wheel,previewWheel,selections,busy,au
  return `<div class="spinner-toolbar"><details class="origin-settings"><summary>Origin settings <span class="catalog-summary">${catalog.races.length} origins · ${catalog.universes.length} worlds</span></summary>
  <div class="settings"><div class="setting-field"><label for="universe-select">Universe</label><select id="universe-select" ${state?'disabled':''}><option value="">Random universe</option>${catalog.universes.map(u=>`<option value="${u.id}" ${universe===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div>
  <div class="setting-field"><label for="race-select">Race or lineage</label><select id="race-select" ${state?'disabled':''}><option value="">Random origin</option>${catalog.races.filter(r=>!universe||r.universe===universe).map(r=>`<option value="${r.id}" ${race===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select></div>
- <div class="setting-field"><label for="depth-select">Character depth</label><select id="depth-select" ${state?'disabled':''}><option value="7" ${creation>1?'selected':''}>Full profile (about 43 rolls)</option><option value="1" ${creation===1?'selected':''}>Classic (about 9 rolls)</option></select></div>
+ <div class="setting-field"><label for="depth-select">Character depth</label><select id="depth-select" ${state?'disabled':''}><option value="${CREATION}" ${creation>1?'selected':''}>Full profile (about 43 rolls)</option><option value="1" ${creation===1?'selected':''}>Classic (about 9 rolls)</option></select></div>
  <div class="setting-field"><label for="journey-select">After creation</label><select id="journey-select" ${state?'disabled':''}><option value="on" ${journeyOn?'selected':''}>Live their life (journey)</option><option value="off" ${journeyOn?'':'selected'}>Stop at the character sheet</option></select></div>
  <div class="setting-field"><label for="seed-input">Seed <span>optional</span></label><input id="seed-input" maxlength="80" placeholder="Replay the same rolls" value="${esc(selections.seed)}" ${state?'disabled':''}></div>
  ${state?`<div class="run-settings"><p>Origin settings are fixed for this run.</p><button id="restart-run" class="quiet" ${busy?'disabled':''}>Start over</button></div>`:'<p class="settings-note">Leave these random, or choose your starting point. Chosen origins don’t add rarity.</p>'}</div></details>
- <label class="fx-quality-label">FX <select id="wheel-quality" aria-label="Wheel effect quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option><option value="ultra">Ultra</option></select></label></div>
- <div class="play-layout"><section class="stage" aria-label="Character wheel" aria-busy="${busy}">
+ <div class="toolbar-pickers"><label class="fx-quality-label">Scene <select id="scene-select" aria-label="Background scene">${SCENES.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+ <label class="fx-quality-label">FX <select id="wheel-quality" aria-label="Wheel effect quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option><option value="ultra">Ultra</option></select></label></div></div>
+ <div class="play-layout"><section class="stage ${changeElapsed===null?'':'wheel-changed'}" data-phase="${phaseForWheel(pool)}" ${changeElapsed===null?'':`style="--change-delay:-${Math.round(changeElapsed)}ms"`} aria-label="Character wheel" aria-busy="${busy}">
  <div class="wheel-heading"><h1 id="wheel-title">${esc(heading)}</h1><span>${pool.options.length} outcomes</span></div>
  <div class="result-strip ${last?'has-result':''}" aria-live="polite"><strong>${esc(last?.name??'Where does your story begin?')}</strong><span class="result-odds">${last?(last.pinned?'Chosen origin':`${(last.probability*100).toFixed(2)}% chance`):'Spin to find out.'}</span>${lastComment&&!lastComment.cutaway?`<p class="commentary-line" data-mood="${esc(lastComment.mood)}">${esc(lastComment.text)}</p>`:''}</div>
  <div class="wheel-wrap"><canvas id="wheel-canvas" width="1000" height="1000" role="img" aria-label="Weighted wheel. Open Outcomes and exact odds for accessible inspection."></canvas><canvas id="wheel-aura" width="1000" height="1000" aria-hidden="true"></canvas><div class="wheel-pointer" aria-hidden="true"></div><div class="wheel-center" aria-hidden="true"></div><output class="wheel-tooltip" id="wheel-inspection" hidden></output></div>
