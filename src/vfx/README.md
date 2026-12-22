@@ -10,7 +10,7 @@ The effects are behind a feature flag and are **off by default**.
 
 - `/?vfx=1` turns the effects on and remembers the choice in `localStorage` (`fatebound.vfx.v1`). `/?vfx=0` turns them off again.
 - `/?vfxdebug=1` adds the debug readout: FPS, CPU ms, GPU ms (timer query), particles, bolts, draw calls, render size and HDR mode.
-- `/public/vfx-lab.html` is the development preview: the prototype's controls on the real `WheelRenderer` with this module attached. The Node server returns 404 for it when `NODE_ENV=production`, and `npm run build` leaves it out.
+- `/public/labs/vfx-lab.html` is the development preview: the prototype's controls on the real `WheelRenderer` with this module attached. The Node server returns 404 for it when `NODE_ENV=production`, and `npm run build` leaves it out.
 
 Without WebGL2, `attachWheelVfx` returns `null` and the wheel keeps its existing Canvas 2D effects. Losing the WebGL context mid-game has the same result.
 
@@ -103,11 +103,11 @@ The game's existing **FX** selector chooses the preset. Adaptive resolution is o
    Write to `f.em` (light), `addOcc()` (smoke or windows), `f.off`, `f.ch` and `f.de` (distortion). Use the `g*` globals (`gLen`, `gEmit`, `gTurb`, `gDist`, `gT`) so the preset knobs work.
 3. If it emits particles, add a behaviour to `BEH` in `sim.js`, with an emission branch in `update()`, an integration branch, and a `put()` in `build()` that uses an existing quad kind (0 glow, 1 streak, 3 bolt, 6 scorch).
 4. Set `reach` to the furthest distance past the rim, in p units, that the effect draws. Quads and the scissor rectangle are sized from it.
-5. Check it on the preview page with the Hairline layout (3° segments) and all three palettes. Then run `node --test tests/vfx.test.js` and `npx playwright test e2e/vfx.spec.js`.
+5. Check it on the preview page with the Hairline layout (3° segments) and all three palettes. Then run `node --test tests/unit/vfx.test.js` and `npx playwright test tests/e2e/vfx.spec.js`.
 
 ## Measuring
 
-`node scripts/vfx-measure.mjs` (add `--quick` for DPR 1 only) runs every scene with no effects, the Canvas 2D effects and this module. It writes `.impeccable/review/vfx/measurements.json` and prints a Markdown table.
+`node scripts/measure/vfx-measure.mjs` (add `--quick` for DPR 1 only) runs every scene with no effects, the Canvas 2D effects and this module. It writes `.impeccable/review/vfx/measurements.json` and prints a Markdown table.
 
 - WebGL scenes run twice. The normal pass gives FPS, CPU and main-thread time. A synced pass gives GPU time: a 1-pixel readback serialises the frame, and without that the D3D11 timer query also counts the browser's own 2D raster and compositing work.
 - Headless requestAnimationFrame isn't tied to the display, so FPS there shows headroom, not a 60 Hz cap.

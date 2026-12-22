@@ -10,7 +10,7 @@ import {VfxSim,SegmentTable} from './sim.js';
 import {presetFor,SHADER_TIER as T,ANTICIPATION as AN,DEFAULT_TUNING} from './presets.js';
 import {qualityFor,MAX_PARTICLES,ADAPTIVE,CALM} from './quality.js';
 import {R0,R1,OVERLAY_MARGIN,POINTER_ANGLE,MAX_SEGMENTS,glStart,wrapPi} from './geometry.js';
-import {RIM_RADIUS} from '../wheel-geometry.js';
+import {RIM_RADIUS} from '../wheel/wheel-geometry.js';
 import {DebugOverlay} from './debug-overlay.js';
 
 export {VFX_PRESETS} from './presets.js';

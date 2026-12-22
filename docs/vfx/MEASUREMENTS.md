@@ -1,6 +1,6 @@
 # Dimensional VFX measurements
 
-Measured on 2026-12-10 with `node scripts/vfx-measure.mjs`. The raw data is in `.impeccable/review/vfx/measurements.json`.
+Measured on 2026-12-10 with `node scripts/measure/vfx-measure.mjs`. The raw data is in `.impeccable/review/vfx/measurements.json`.
 
 **Machine:** desktop with an AMD Radeon RX 9070 XT (ANGLE / Direct3D 11), headless Microsoft Edge, 1440×1000 viewport, wheel 640 CSS px. This is a high-end desktop GPU, not a mid-range laptop. No mid-range laptop has been measured, so these numbers don't show that a laptop holds 60 fps.
 

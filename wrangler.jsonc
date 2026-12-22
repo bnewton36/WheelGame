@@ -1,4 +1,4 @@
-// Cloudflare Workers deployment: the built game plus /api/abilities. See docs/ABILITIES.md.
+// Cloudflare Workers deployment: the built game plus /api/abilities. See docs/systems/ABILITIES.md.
 {
  "name": "fatebound",
  "main": "worker/index.js",

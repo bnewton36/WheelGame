@@ -5,7 +5,7 @@
 // The shaders work in the prototype's "p units": centre (0,0), y up, rim at R1.
 // R1 is kept from the prototype so every tuned distance in the shaders stays valid;
 // R0 (segment edge) is derived from the app's own geometry so the overlay matches exactly.
-import {RIM_RADIUS,WHEEL_RADIUS} from '../wheel-geometry.js';
+import {RIM_RADIUS,WHEEL_RADIUS} from '../wheel/wheel-geometry.js';
 
 export const TAU=Math.PI*2;
 export const R1=.605;
