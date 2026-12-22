@@ -25,5 +25,5 @@ export async function createAudioSystem({doc=globalThis.document,data}={}){
   unlock:()=>engine.unlock(),
   spinStart:options=>director.spinStart(options),boundary:speed=>director.boundary(speed),landed:()=>director.landed(),cancel:()=>director.cancel(),
   duck:(layers,options)=>engine.ready&&engine.mixer.duck(layers,options),
-  get stats(){return {...engine.stats,ready:engine.ready,voices:engine.voices.length,buffers:engine.buffers?.status()??[],bytes:engine.buffers?.bytes??0,last:director.last&&{profile:director.last.profile,steps:director.last.steps}};}};
+  get stats(){return {...engine.stats,ready:engine.ready,voices:engine.voices.length,buffers:engine.buffers?.status()??[],bytes:engine.buffers?.bytes??0,last:director.last&&{profile:director.last.profile,estimatedLandingAt:director.last.estimatedLandingAt,landedAt:director.last.landedAt,steps:director.last.steps}};}};
 }

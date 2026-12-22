@@ -4,7 +4,7 @@ import {LAYERS} from './registry.js';
 import {SYNTHS} from './synth.js';
 import {BufferCache} from './buffers.js';
 import {Mixer} from './mixer.js';
-import {matchesReaction} from '../reactions.js';
+import {matchesReaction} from '../reactions/reactions.js';
 
 const KEY='fatebound.audio.v1';
 const MAX_NORMALIZE_DB=18;
@@ -62,16 +62,16 @@ export class AudioEngine{
  }
  // Candidates for an event, filtered by rarity, sentiment, cooldown and the asset's own rule.
  // `mood` keeps the tone right: a flop never gets a positive sound, a celebration never a negative one.
- candidates(event,{context={},rarity=0,anyRarity=false,sentiment,mood,at=this.now,ignoreCooldown=false}={}){
+ candidates(event,{context={},rarity=0,anyRarity=false,sentiment,mood,at=this.now,ignoreCooldown=false,readyOnly=false}={}){
   const opposite=mood==='negative'?'positive':mood==='positive'?'negative':null;
-  return (this.byEvent.get(event)??[]).filter(a=>(anyRarity||rarity>=a.rarityRange[0]&&rarity<=a.rarityRange[1])&&(!sentiment||a.sentiment===sentiment)&&a.sentiment!==opposite&&(!a.when||matchesReaction(a.when,context))&&(ignoreCooldown||!this.cooling(a,at)));
+  return (this.byEvent.get(event)??[]).filter(a=>(!readyOnly||!a.file||this.buffers?.entries.get(a.file)?.buffer)&&(anyRarity||rarity>=a.rarityRange[0]&&rarity<=a.rarityRange[1])&&(!sentiment||a.sentiment===sentiment)&&a.sentiment!==opposite&&(!a.when||matchesReaction(a.when,context))&&(ignoreCooldown||!this.cooling(a,at)));
  }
  cooling(asset,at=this.now){const last=this.lastPlayed.get(asset.id);return last!==undefined&&at-last<asset.cooldown;}
  // Weighted choice. Easter eggs only join after winning their own roll; recent picks are
  // down-weighted so the same sound rarely plays twice running.
  pick(event,options={}){
   const pool=this.candidates(event,options);if(!pool.length)return null;
-  if(options.forceId){const forced=pool.find(a=>a.id===options.forceId)??this.assets.get(options.forceId);if(forced)return forced;}
+  if(options.forceId){const forced=pool.find(a=>a.id===options.forceId)??(!options.readyOnly&&this.assets.get(options.forceId));if(forced)return forced;}
   const eggs=pool.filter(a=>a.easterEgg&&this.random()<a.easterEgg.chance);if(eggs.length)return eggs[Math.floor(this.random()*eggs.length)];
   const regular=pool.filter(a=>!a.easterEgg);if(!regular.length)return null;
   const recent=this.recent.get(event)??[];
@@ -83,13 +83,13 @@ export class AudioEngine{
 
  // Play now or at an AudioContext time. `hitAt` aligns the asset's hit point instead of its start;
  // if that is already partly past, the sound starts part-way through so the hit still lands on time.
- play(asset,{when,hitAt,gain=1,params,event='preview',ignoreLimits=false}={}){
+ play(asset,{when,hitAt,until,gain=1,params,event='preview',ignoreLimits=false}={}){
   if(!this.ready||!asset)return null;
   const o=this.overrides.get(asset.id),now=this.now,rate=(o?.rate??1)*(asset.rate??1);
   let start=hitAt!==undefined?hitAt-(asset.hit??0)/(o?.rate??1):(when??now)+(o?.delay??asset.delay);
   let skip=0;if(start<now){skip=(now-start);start=now;}
   const duration=asset.loop?Infinity:asset.duration/(o?.rate??1);
-  if(skip>=duration)return null;
+  if(skip>=duration||until!==undefined&&until<=start)return null;
   const layer=this.mixer.input(asset.layer);
   if(!ignoreLimits&&!this.admit(asset,start,duration-skip))return null;
   const out=this.ctx.createGain();out.gain.value=this.gainFor(asset)*gain;out.connect(layer);
@@ -101,7 +101,10 @@ export class AudioEngine{
   }else{
    handle=this.playRegion(asset,out,start,skip*rate,rate);if(!handle){out.disconnect();return null;}
   }
-  const voice={asset,event,layer:asset.layer,priority:asset.priority,start,end:start+(duration-skip),out,handle,
+  // Anticipation may contain an embedded impact. Cut it at the predicted boundary;
+  // the director resumes a clip's impact tail only when the wheel actually lands.
+  if(until!==undefined){out.gain.setValueAtTime(0,until);handle.stop(until);}
+  const voice={asset,event,layer:asset.layer,priority:asset.priority,start,end:Math.min(start+(duration-skip),until??Infinity),out,handle,
    stop:(t=this.now)=>{out.gain.setTargetAtTime(0,t,.015);handle.stop(t+.12);voice.end=Math.min(voice.end,t+.12);},
    set:(name,v,t=this.now)=>handle.set?.(name,v,t)};
   this.voices.push(voice);this.remember(event,asset,start);this.stats.played[asset.layer]++;
@@ -133,12 +136,19 @@ export class AudioEngine{
   weakest.stop(Math.max(now,start));this.stats.stolen++;return true;
  }
  // Pick and play in one go. Waits for a lazily loaded file when there is time before the cue.
- async trigger(event,{context,rarity,anyRarity,sentiment,mood,forceId,when,hitAt,gain,params}={}){
-  if(!this.ready)return null;
-  const at=hitAt??when??this.now,asset=this.pick(event,{context,rarity,anyRarity,sentiment,mood,forceId,at});
+ async trigger(event,{context,rarity,anyRarity,sentiment,mood,forceId,when,hitAt,until,gain,params,signal,readyOnly=false,maxLate=Infinity}={}){
+  if(!this.ready||signal?.aborted)return null;
+  const at=hitAt??when??this.now,asset=this.pick(event,{context,rarity,anyRarity,sentiment,mood,forceId,at,readyOnly});
   if(!asset){this.stats.cooldown++;return null;}
   if(asset.file&&!this.buffers.peek(asset.file)){try{await this.buffers.load(asset.file);}catch{return null;}}
-  return this.play(asset,{when,hitAt,gain,params,event});
+  if(signal?.aborted||!this.ready||this.now-at>maxLate)return null;
+  return this.play(asset,{when,hitAt,until,gain,params,event});
+ }
+ // Load upcoming cues without selecting them or consuming either random stream.
+ preload(events){
+  if(!this.buffers)return;
+  const files=new Set(events.flatMap(event=>(this.byEvent.get(event)??[]).map(a=>a.file)).filter(Boolean));
+  for(const file of files)this.buffers.load(file).catch(()=>{});
  }
  loop(event,{params,rarity=0,anyRarity=true}={}){
   const asset=this.pick(event,{rarity,anyRarity,ignoreCooldown:true});if(!asset)return null;

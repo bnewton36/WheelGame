@@ -1,6 +1,6 @@
 # Spinner pacing: reference video analysis
 
-The reference is a 4:10 vertical video (250.5 s, 30 fps, 512×768). It contains 37 wheel spins, 24 meme cutaways, two lore inserts, one rolling-number counter and a final character card. It was measured frame by frame with `scripts/pacing-measure.mjs`, which decodes the video in Edge.
+The reference is a 4:10 vertical video (250.5 s, 30 fps, 512×768). It contains 37 wheel spins, 24 meme cutaways, two lore inserts, one rolling-number counter and a final character card. It was measured frame by frame with `scripts/measure/pacing-measure.mjs`, which decodes the video in Edge.
 
 ## How it was measured
 
@@ -39,18 +39,18 @@ The median deceleration in degrees per 30 fps frame, starting from the first fra
 
 ## The curve in the game
 
-[src/spin-pacing.js](../src/spin-pacing.js) fits the measurements as
+[src/wheel/spin-pacing.js](../../src/wheel/spin-pacing.js) fits the measurements as
 
 ```
 v(t) = (1 − e^(−t/0.02)) · (0.75 e^(−6t) + 0.25 e^(−1.5t)) · (1 − (t/2.87)^6)
 ```
 
 - **How it's evaluated:** the curve is integrated once into a 1,024-entry progress table. Each animation frame looks up its elapsed time in that table, so the motion is identical at any frame rate.
-- **How close it is:** against the measured median the per-frame error is 3.4% (median) and 10.3% (worst), checked in `tests/pacing.test.js`.
+- **How close it is:** against the measured median the per-frame error is 3.4% (median) and 10.3% (worst), checked in `tests/unit/pacing.test.js`.
 - **Total rotation:** 5 whole turns, plus the 0–1 turn needed to align the outcome. That averages the measured 5.6 turns.
 - **Resting point:** the wheel stops at a random point within ±35% of the winning segment's centre, instead of always dead centre. The random value comes from `Math.random`, never from gameplay randomness, and the outcome has already been decided by the engine before the wheel moves.
 
-Choreography in [src/app.js](../src/app.js), with reactions on:
+Choreography in [src/app.js](../../src/app.js), with reactions on:
 
 1. The readout shows "???" for 0.2 s.
 2. The wheel spins for 2.87 s while the readout tracks the pointer.
@@ -69,6 +69,14 @@ A live auto-forge run measured:
 
 Cinematic rare reveals and imported custom reactions keep their own lengths. Reduced motion skips the spin and the waits.
 
+## Opening
+
+The first spin of each new character plays "Let's see your life" (src/ui/opening.js), 3.3 s at reference pacing and never under half that. It runs before the first roll, so the spin timeline is unchanged and the seeded result cannot be affected. The giant wheel uses the real wheel's slices, rotation and position, so it lands exactly on it. Click, Escape or Skip ends it. Reduced motion shows a still title for 1.4 s. Reaction settings → **Play the opening for each new character** turns it off.
+
+## Wheel change
+
+When a new wheel replaces the last one, its name appears enlarged in the colour of its phase, then settles over 1 s while an underline draws and a ring leaves the rim. This overlaps the 0.2 s "???" and the blur of the first turns, so it adds no time to the measured timeline. Starting a spin re-renders the forge; `wheelChange` in src/app.js passes the elapsed time so the entrance resumes instead of restarting. Reduced motion keeps only the coloured underline.
+
 ## Settings
 
 - **Game setting:** Reaction settings → **Spin pacing**:
@@ -78,7 +86,7 @@ Cinematic rare reveals and imported custom reactions keep their own lengths. Red
 
   The choice is saved per browser.
 - **Developer override:** `?spinScale=0.1–3` in the URL. It is not saved.
-- **Localhost:** `window.fateboundPacing` exposes `get()` (the current timeline), `set(scale)` and `wheel()` (a read-only rotation and spotlight probe, used by `e2e/pacing.spec.js`).
+- **Localhost:** `window.fateboundPacing` exposes `get()` (the current timeline), `set(scale)` and `wheel()` (a read-only rotation and spotlight probe, used by `tests/e2e/pacing.spec.js`).
 - **Audio:** the whir sound follows the same speed curve.
 
 ## The rest of the reference (specification for phases 2–7)

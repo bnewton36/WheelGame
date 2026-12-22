@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {validateRegistry,validateDirector,normalizeAsset,LAYERS,RARITIES} from '../src/audio/registry.js';
-import {chooseProfile,audioContext} from '../src/audio/director.js';
-import {AudioEngine} from '../src/audio/engine.js';
-import {Mixer} from '../src/audio/mixer.js';
-import {generate,seededRandom} from '../src/engine.js';
+import {validateRegistry,validateDirector,normalizeAsset,LAYERS,RARITIES} from '../../src/audio/registry.js';
+import {AudioDirector,chooseProfile,audioContext} from '../../src/audio/director.js';
+import {AudioEngine} from '../../src/audio/engine.js';
+import {Mixer} from '../../src/audio/mixer.js';
+import {generate,seededRandom} from '../../src/core/engine.js';
 
 const registry=JSON.parse(await readFile('public/audio/registry.json','utf8'));
 const director=JSON.parse(await readFile('public/audio/director.json','utf8'));
@@ -15,7 +15,7 @@ const never=()=>.999999;
 test('registry and director validate, every source file exists and every asset has provenance and loudness',async()=>{
  assert.deepEqual(validateRegistry(registry),[]);assert.deepEqual(validateDirector(director,registry),[]);
  for(const s of Object.values(registry.sources))assert.ok((await stat('.'+s.file)).size>0,s.file);
- for(const a of normalized.assets){assert.ok(a.license?.name,a.id);assert.ok(Number.isFinite(a.loudness),`${a.id} needs node scripts/audio-loudness.mjs`);}
+ for(const a of normalized.assets){assert.ok(a.license?.name,a.id);assert.ok(Number.isFinite(a.loudness),`${a.id} needs node scripts/measure/audio-loudness.mjs`);}
  // Every layer and every rarity can be heard, and every clip region lies inside its file.
  for(const l of LAYERS)assert.ok(normalized.assets.some(a=>a.layer===l),l);
  for(const [i] of RARITIES.entries())assert.ok(normalized.assets.some(a=>a.events.some(e=>e.startsWith('impact.'))&&a.rarityRange[0]<=i&&i<=a.rarityRange[1]&&!a.easterEgg));
@@ -96,4 +96,37 @@ test('audio never touches outcomes: seeded results are identical with the audio 
  return readFile('data/catalog.json','utf8').then(text=>{globalThis.__catalog=JSON.parse(text);const a=run(),b=run();assert.deepEqual(a.history,b.history);
   // The audio modules import nothing from the game engine's RNG.
   return Promise.all(['engine','director','registry','mixer','buffers','synth','index'].map(f=>readFile(`src/audio/${f}.js`,'utf8'))).then(files=>{for(const f of files)assert.doesNotMatch(f,/seededRandom|from '\.\.\/engine\.js'|applyChoice|roll\(/);});});
+});
+
+function timingEngine(){
+ const calls=[],e={now:0,ready:true,director,preload(){},mixer:{clearDucks(){},duck(){},silence(){}},
+  loop:()=>({set(){},stop(at){calls.push({stop:at});}}),
+  trigger:async(event,options)=>{calls.push({event,...options});return null;}};
+ return {e,calls,d:new AudioDirector(e,{random:never})};
+}
+test('landing impacts wait for the actual stop, even past the estimate, and fire only once',async()=>{
+ const {e,calls,d}=timingEngine();const plan=d.spinStart({segments:segs(['common']),optionId:'s0',duration:1000,context:{},forceProfile:'default'});
+ assert.equal(calls.filter(c=>c.event).length,0);e.now=1.4;
+ assert.equal(calls.filter(c=>c.event).length,0,'the estimated deadline cannot trigger the result');
+ d.landed();await Promise.resolve();d.landed();
+ const hits=calls.filter(c=>c.event==='impact.small');assert.equal(hits.length,1);assert.equal(hits[0].when,1.4);
+ assert.equal(plan.estimatedLandingAt,1);assert.equal(plan.landedAt,1.4);assert.equal(d.active,plan,'post-roll cues remain cancellable');d.cancel();
+});
+test('reduced-motion impacts have no countdown and cancelled delayed cues never fire',async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});const {e,calls,d}=timingEngine();
+ d.spinStart({segments:segs(['common']),optionId:'s0',duration:0,context:{bad:1},forceProfile:'flop'});
+ assert.equal(calls.length,0);e.now=.02;d.landed();await Promise.resolve();assert.equal(calls.filter(c=>c.event==='impact.small').length,1);
+ d.cancel();t.mock.timers.tick(2000);await Promise.resolve();assert.equal(calls.filter(c=>c.event==='meme.disappointed').length,0);
+});
+test('an audio file resolving after cancellation or too late cannot start a stale cue',async()=>{
+ for(const cancel of [true,false]){
+  const e=engine(),asset=e.assets.get('clip-boom'),abort=new AbortController();let resolveLoad,plays=0;
+  e.pick=()=>asset;e.buffers={peek:()=>null,load:()=>new Promise(r=>resolveLoad=r)};e.play=()=>{plays++;};
+  const pending=e.trigger('impact.big',{when:0,signal:abort.signal,maxLate:.15});
+  if(cancel)abort.abort();else e.ctx.currentTime=.5;resolveLoad();await pending;assert.equal(plays,0);
+ }
+});
+test('a cold landing uses an immediately available synth instead of waiting for a clip',()=>{
+ const e=engine(()=>0);e.buffers={entries:new Map()};
+ const asset=e.pick('impact.small',{rarity:0,readyOnly:true,forceId:'egg-slowmo-boom'});assert.ok(asset.synth);assert.equal(asset.file,null);
 });

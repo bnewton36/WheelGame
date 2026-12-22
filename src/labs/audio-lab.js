@@ -1,12 +1,12 @@
 // Developer-only audio playground. Uses the game's own audio engine, director, wheel renderer and
 // spin; outcomes are synthetic and nothing touches characters, collections or the game RNG.
-import {createAudioSystem,LAYERS,RARITIES,EVENTS} from './audio/index.js';
-import {mountAudioSettings} from './audio/settings-ui.js';
-import {rarityIndex} from './audio/registry.js';
-import {WheelRenderer} from './wheel-renderer.js';
-import {TAU} from './wheel-geometry.js';
-import {RARITY_FX} from './wheel-fx-registry.js';
-import {spinTo} from './wheel-spin.js';
+import {createAudioSystem,LAYERS,RARITIES,EVENTS} from '../audio/index.js';
+import {mountAudioSettings} from '../audio/settings-ui.js';
+import {rarityIndex} from '../audio/registry.js';
+import {WheelRenderer} from '../wheel/wheel-renderer.js';
+import {TAU} from '../wheel/wheel-geometry.js';
+import {RARITY_FX} from '../wheel/wheel-fx-registry.js';
+import {spinTo} from '../wheel/wheel-spin.js';
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sim=$('#sim');
@@ -51,14 +51,13 @@ async function spin(){
  try{context=JSON.parse(sim.elements.context.value);}catch{$('#lab-status').textContent='Context JSON is invalid.';return;}
  busy=true;const id=sim.elements.segment.value,duration=Number(sim.elements.duration.value),eggs=sim.elements.eggs.checked;
  audio.engine.random=eggs?()=>0:Math.random;audio.director.random=eggs?()=>0:Math.random;
- const plan=audio.spinStart({segments:renderer.segments,optionId:id,duration,context,forceProfile:sim.elements.profile.value||undefined});
- $('#lab-status').textContent=plan?`Spinning · ${plan.profile??'no profile'}`:'Audio is not enabled yet. Click once anywhere, then spin.';
+ let plan;
  try{
-  await spinTo(renderer,id,{duration,onBoundary:sim.elements.ticks.checked?speed=>audio.boundary(speed):undefined});
+  await spinTo(renderer,id,{duration,onStart:()=>{plan=audio.spinStart({segments:renderer.segments,optionId:id,duration,context,forceProfile:sim.elements.profile.value||undefined});$('#lab-status').textContent=plan?`Spinning · ${plan.profile??'no profile'}`:'Audio is not enabled yet. Click once anywhere, then spin.';},onBoundary:sim.elements.ticks.checked?speed=>audio.boundary(speed):undefined});
   const landedAt=audio.engine.now;audio.landed();renderer.burst(id);
   const s=renderer.segments.find(s=>s.option.id===id);
   $('#lab-status').textContent=`Landed · ${RARITY_FX[s.rarity].label} · profile ${plan?.profile??'none'}`;
-  if(plan){$('[data-sync]').textContent=`Wheel stopped ${((landedAt-plan.landingAt)*1000).toFixed(1)} ms ${landedAt>=plan.landingAt?'after':'before'} the scheduled audio landing (one frame is about 16.7 ms). Visual burst fired on the stop.`;showPlan(plan);}
+  if(plan){$('[data-sync]').textContent=`Impact triggered at the rendered stop. The stop was ${((landedAt-plan.estimatedLandingAt)*1000).toFixed(1)} ms after the estimate; follow-up cues use the actual landing.`;showPlan(plan);}
  }finally{busy=false;}
 }
 function showPlan(plan){
