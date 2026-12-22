@@ -26,10 +26,10 @@ test('rolled abilities get offline text at once and keep the AI text that replac
  await expect(sheet.locator('.ability-card')).toHaveCount(held);
  await mkdir('.impeccable/review/abilities',{recursive:true});await sheet.screenshot({path:'.impeccable/review/abilities/offline.png'});await expect(sheet.locator('.racial-ability')).toBeVisible();
  release();
- await expect(sheet.locator('.ability-card').first()).toContainText('Written by AI');
+ await expect(sheet.locator('.ability-card').first()).not.toContainText('AI');
  await sheet.scrollIntoViewIfNeeded();await sheet.screenshot({path:'.impeccable/review/abilities/sheet.png'});
  expect(Object.values((await active(page)).abilityText.entries).every(e=>e.source==='ai')).toBe(true);
- await page.reload();await expect(page.locator('.ability-sheet')).toContainText('Written by AI');
+ await page.reload();await expect(page.locator('.ability-sheet')).not.toContainText('AI');
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  expect(errors).toEqual([]);
 });

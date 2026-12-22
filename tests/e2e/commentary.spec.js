@@ -31,7 +31,7 @@ test('with reactions on, cutaway captions are the recorded commentary',async({pa
 });
 test('commentary frequency setting persists and "Off" keeps the run silent',async({page})=>{
  await ready(page,{commentary:'off'});await page.click('#reaction-settings-open');await expect(page.locator('#commentary-select')).toHaveValue('off');
- await expect(page.locator('#commentary-ai')).toBeDisabled();await page.click('#reaction-settings-close');
+ await expect(page.locator('#commentary-ai')).toBeDisabled();await expect(page.locator('#commentary-ai-option')).toBeHidden();await page.click('#reaction-settings-close');
  await page.click('#auto');await expect(page.locator('.completed-dossier')).toBeVisible({timeout:60000});
  expect((await active(page)).commentary??[]).toEqual([]);
  await page.click('#reaction-settings-open');await page.selectOption('#commentary-select','sometimes');

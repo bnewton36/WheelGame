@@ -1,8 +1,8 @@
 // Live commentary engine. Decides whether a roll gets a line, and which one, from a curated,
 // data-driven library (public/commentary/lines.json). Pure: no DOM, no storage, no gameplay RNG.
 // Its own cosmetic random stream is seeded from the character id and roll, so replays are stable.
-import {METRICS,matchesReaction,validRule} from './reactions.js';
-import {MOODS} from './character-record.js';
+import {METRICS,matchesReaction,validRule} from '../reactions/reactions.js';
+import {MOODS} from '../core/character-record.js';
 
 export const FREQUENCIES=['always','often','sometimes','rarely','off'];
 // Commentary-only metrics, derived from the reaction context below.
@@ -80,6 +80,7 @@ export function inspectCommentary(snapshot,library,{commentary=[],recent=[],freq
  else if(!pool.length){reason='No line fits this roll';}
  else if(frequency==='always'){chance=1;reason='Every roll is commented';}
  else if(top>=90){chance=1;reason='Major moment: always commented';}
+ else if(context.verdict===-2){chance=1;reason='Awful result: always called out';}
  else if(context.commentRun>=settings.maxRun){reason=`Breather after ${context.commentRun} lines in a row`;}
  else if(top>=70){chance=Math.min(1,settings.base+.35);reason='Notable roll';}
  else {chance=Math.min(.95,settings.base+settings.ramp*context.sinceComment);reason='Ordinary roll';}
@@ -88,8 +89,10 @@ export function inspectCommentary(snapshot,library,{commentary=[],recent=[],freq
  let winner=null;
  if(speak){
   // Choose among the most specific lines: anything within 15 priority points of the best.
-  const tier=pool.filter(l=>l.priority>=top-15),recentSet=new Set(recent.slice(-40));
-  const weights=tier.map(l=>(l.weight??1)*(1+(l.priority-(top-15))/15)*(l.mood===lastMood?.4:1)*(recentSet.has(l.id)?.2:1));
+  // Lines heard recently, in this or earlier characters, only come back when nothing close is fresh.
+  const recentSet=new Set(recent),isFresh=l=>!recentSet.has(l.id),near=pool.filter(l=>l.priority>=top-15);
+  const tier=[near.filter(isFresh),pool.filter(l=>isFresh(l)&&l.priority>=top-35&&!l.generic),near].find(p=>p.length);
+  const weights=tier.map(l=>(l.weight??1)*Math.max(.25,1+(l.priority-(top-15))/15)*(l.mood===lastMood?.4:1)*(recentSet.has(l.id)?.2:1)*(l.generic?.25:1));
   let cursor=rng()*weights.reduce((a,b)=>a+b,0);winner=tier.find((l,i)=>(cursor-=weights[i])<0)??tier.at(-1);
  }
  return {context,rows,chance,reason,speak,winner,text:winner?fillLine(winner.text,{entry:snapshot.entry,context}):null};

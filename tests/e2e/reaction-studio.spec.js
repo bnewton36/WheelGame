@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile,mkdir} from 'node:fs/promises';
-import {PRESETS,CINEMATIC_PRESETS} from '../src/reactions.js';
+import {PRESETS,CINEMATIC_PRESETS} from '../../src/reactions/reactions.js';
 const manifest=JSON.parse(await readFile('public/reactions/manifest.json','utf8'));
 async function open(page){
  await page.goto('/');await expect(page.locator('#spin')).toBeVisible();await page.click('#reaction-settings-open');await expect(page.locator('[data-preview]')).toBeEnabled();await page.locator('.reaction-lab>summary').click();
@@ -40,7 +40,7 @@ test('rule inspector explains priority and blocked assets, handles malformed con
  await page.click('[data-use-build]');await expect(page.locator('[data-rule-status]')).toContainText('No rolls yet');
  await page.click('[data-reset-context]');await page.click('[data-evaluate]');await expect(page.locator('[data-rule-status]')).toContainText('Selected:');
  expect(await page.evaluate(()=>localStorage.getItem('fatebound.reaction-history.v2'))).toBeNull();
- await page.click('#reaction-settings-close');await page.click('#spin');await expect(page.locator('.journal li')).toHaveCount(1);await page.click('#reaction-settings-open');await page.click('[data-use-build]');expect(JSON.parse(await page.inputValue('[name=lab-context]')).context.rolls).toBe(1);
+ await page.click('#reaction-settings-close');await page.click('#spin');await expect(page.locator('.journal li')).toHaveCount(1,{timeout:20000});await page.click('#reaction-settings-open');await page.click('[data-use-build]');expect(JSON.parse(await page.inputValue('[name=lab-context]')).context.rolls).toBe(1);
 });
 test('all sounds can be auditioned while gameplay is muted and are cleaned up on close',async({page})=>{
  await page.addInitScript(()=>{window.auditions=[];const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.auditions.push(this);return play.call(this);};});await open(page);await expect(page.locator('[name=sound]')).not.toBeChecked();

@@ -14,9 +14,9 @@
             "value": 0.001
           },
           {
-            "metric": "bad",
-            "op": "eq",
-            "value": 0
+            "metric": "verdict",
+            "op": "gte",
+            "value": 1
           }
         ]
       },
@@ -28,24 +28,36 @@
       "assetTags": [
         "rare",
         "unexpectedStory"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
       "id": "lucky",
-      "label": "Insanely lucky rolls",
+      "label": "Great rolls",
       "priority": 60,
       "cooldown": 5,
       "when": {
-        "all": [
+        "any": [
           {
-            "metric": "rare",
-            "op": "eq",
-            "value": 1
+            "all": [
+              {
+                "metric": "rare",
+                "op": "eq",
+                "value": 1
+              },
+              {
+                "metric": "verdict",
+                "op": "gte",
+                "value": 1
+              }
+            ]
           },
           {
-            "metric": "bad",
-            "op": "eq",
-            "value": 0
+            "metric": "verdict",
+            "op": "gte",
+            "value": 2
           }
         ]
       },
@@ -56,6 +68,9 @@
       ],
       "assetTags": [
         "rare"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -76,6 +91,9 @@
       "assetTags": [
         "bad",
         "negative-aura"
+      ],
+      "tones": [
+        "bad"
       ]
     },
     {
@@ -95,6 +113,9 @@
       ],
       "assetTags": [
         "recovery"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -114,6 +135,9 @@
       ],
       "assetTags": [
         "powerful"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -134,6 +158,10 @@
       "assetTags": [
         "newContradiction",
         "crossover"
+      ],
+      "tones": [
+        "neutral",
+        "bad"
       ]
     },
     {
@@ -172,6 +200,9 @@
       "assetTags": [
         "miss",
         "negative-aura"
+      ],
+      "tones": [
+        "bad"
       ]
     },
     {
@@ -198,7 +229,10 @@
         "golden-shockwave",
         "cosmic-explosion"
       ],
-      "assetTags": []
+      "assetTags": [],
+      "tones": [
+        "good"
+      ]
     },
     {
       "id": "streak",
@@ -226,6 +260,9 @@
       ],
       "assetTags": [
         "streak"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -277,6 +314,9 @@
       ],
       "assetTags": [
         "powerful"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -321,6 +361,9 @@
       "assetTags": [
         "newSynergy",
         "strategic"
+      ],
+      "tones": [
+        "good"
       ]
     },
     {
@@ -364,7 +407,115 @@
       ],
       "assetTags": [
         "glassCannon"
+      ],
+      "tones": [
+        "neutral",
+        "bad"
       ]
+    },
+    {
+      "id": "solid",
+      "label": "Solid rolls",
+      "priority": 35,
+      "cooldown": 5,
+      "tones": [
+        "good"
+      ],
+      "when": {
+        "metric": "verdict",
+        "op": "eq",
+        "value": 1
+      },
+      "seedCategory": "lucky",
+      "seedSound": "/public/reactions/mega/sounds/crowd-cheering.mp3",
+      "seedCaptions": [
+        "{result}. We take those.",
+        "Okay {result}, I see you.",
+        "{result}. Keep cooking."
+      ],
+      "presets": [
+        "meme-cutaway"
+      ],
+      "assetTags": []
+    },
+    {
+      "id": "mid",
+      "label": "Rare, but so what",
+      "priority": 38,
+      "cooldown": 5,
+      "tones": [
+        "neutral"
+      ],
+      "when": {
+        "all": [
+          {
+            "metric": "rare",
+            "op": "eq",
+            "value": 1
+          },
+          {
+            "metric": "verdict",
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "metric": "wheelGroup",
+            "op": "in",
+            "value": [
+              "origin",
+              "identity",
+              "attribute",
+              "combat",
+              "limitation"
+            ]
+          }
+        ]
+      },
+      "seedCategory": "contradiction",
+      "seedSound": "/public/reactions/mega/sounds/crickets.mp3",
+      "seedCaptions": [
+        "{chance} odds for {result}. Okay?",
+        "Rare does not mean good. {result}.",
+        "{result}. All that luck for nothing."
+      ],
+      "presets": [
+        "meme-cutaway"
+      ],
+      "assetTags": []
+    },
+    {
+      "id": "flaw",
+      "label": "Fatal flaws",
+      "priority": 76,
+      "cooldown": 5,
+      "tones": [
+        "bad"
+      ],
+      "when": {
+        "all": [
+          {
+            "metric": "wheelGroup",
+            "op": "eq",
+            "value": "limitation"
+          },
+          {
+            "metric": "bad",
+            "op": "eq",
+            "value": 1
+          }
+        ]
+      },
+      "seedCategory": "terrible",
+      "seedSound": "/public/reactions/mega/sounds/prowler-sound.mp3",
+      "seedCaptions": [
+        "{result}. So that is how you die.",
+        "{result}. Every enemy just took notes.",
+        "Oh no. {result}."
+      ],
+      "presets": [
+        "meme-cutaway"
+      ],
+      "assetTags": []
     }
   ],
   "rules": [
@@ -465,6 +616,11 @@
             "metric": "bad",
             "op": "eq",
             "value": 0
+          },
+          {
+            "metric": "verdict",
+            "op": "gte",
+            "value": 1
           }
         ]
       }
@@ -508,6 +664,11 @@
             "metric": "bad",
             "op": "eq",
             "value": 0
+          },
+          {
+            "metric": "verdict",
+            "op": "gte",
+            "value": 1
           }
         ]
       }
@@ -520,6 +681,26 @@
         "metric": "combatGain",
         "op": "lte",
         "value": -5
+      }
+    },
+    {
+      "id": "awful-roll",
+      "category": "terrible",
+      "priority": 92,
+      "when": {
+        "metric": "verdict",
+        "op": "lte",
+        "value": -2
+      }
+    },
+    {
+      "id": "great-roll",
+      "category": "lucky",
+      "priority": 65,
+      "when": {
+        "metric": "verdict",
+        "op": "gte",
+        "value": 2
       }
     }
   ]

@@ -1,16 +1,17 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {mediaTypeFor,validateReactions} from '../src/reactions.js';
+import {mediaTypeFor,validateReactions} from '../../src/reactions/reactions.js';
 export async function configureReactions(manifest){
  const source=JSON.parse(await readFile('data/reaction-rules.json','utf8'));
- manifest.version=2;manifest.rules=source.rules;
+ const scenarios=JSON.parse(await readFile('data/reaction-scenarios.json','utf8'));
+ manifest.version=2;manifest.rules=[...source.rules,...scenarios.rules];
  for(const definition of source.categories){
   let category=manifest.categories.find(c=>c.id===definition.id);
-  if(!category){category={...definition,assets:manifest.categories.find(c=>c.id===definition.seedCategory).assets.slice(0,3).map(a=>({...a,id:`${definition.id}-${a.id}`,captions:definition.seedCaptions,sound:`/public/reactions/${definition.id}.wav`}))};manifest.categories.push(category);}
-  Object.assign(category,{label:definition.label,when:definition.when,priority:definition.priority,cooldown:definition.cooldown});
+  if(!category){category={...definition,assets:manifest.categories.find(c=>c.id===definition.seedCategory).assets.slice(0,3).map(a=>({...a,id:`${definition.id}-${a.id}`,captions:definition.seedCaptions,sound:definition.seedSound??`/public/reactions/${definition.id}.wav`}))};manifest.categories.push(category);}
+  Object.assign(category,{label:definition.label,when:definition.when,priority:definition.priority,cooldown:definition.cooldown,...(definition.tones?{tones:definition.tones}:{})});
   for(const [i,a] of category.assets.entries()){
    Object.assign(a,{mediaType:mediaTypeFor(a.src),category:category.id,tags:a.tags??definition.assetTags??[],weight:a.weight??(a.id.startsWith('user-')?3:1),cooldown:a.cooldown??5,wheelCategories:a.wheelCategories??['*'],raceConditions:a.raceConditions??{},preset:a.preset??definition.presets[i%definition.presets.length]});
-   if(category.id==='comeback'&&!a.captions.some(c=>c.includes('{callback}')))a.captions.push('Remember {callback}? Yeah. Delete the fucking slander.');
+   if(category.id==='comeback'&&!a.conditions&&!a.captions.some(c=>c.includes('{callback}')))a.captions.push('Remember {callback}? Yeah. Delete the fucking slander.');
   }
  }
  return manifest;

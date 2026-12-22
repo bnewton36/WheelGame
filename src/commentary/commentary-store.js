@@ -7,10 +7,10 @@ export function loadCommentaryPrefs(storage=globalThis.localStorage){
  let saved={};try{saved=JSON.parse(storage?.getItem(KEY)??'{}')??{};}catch{}
  // Before v2 the stored default was 'often'; those saves move to the new every-roll default.
  const frequency=saved.v===2&&FREQUENCIES.includes(saved.frequency)?saved.frequency:saved.frequency==='often'||!FREQUENCIES.includes(saved.frequency)?'always':saved.frequency;
- return {frequency,ai:saved.ai===true,recent:Array.isArray(saved.recent)?saved.recent.filter(id=>typeof id==='string').slice(-60):[]};
+ return {frequency,ai:saved.ai===true,recent:Array.isArray(saved.recent)?saved.recent.filter(id=>typeof id==='string').slice(-120):[]};
 }
 export function saveCommentaryPrefs(prefs,storage=globalThis.localStorage){
- try{storage?.setItem(KEY,JSON.stringify({v:2,frequency:prefs.frequency,ai:!!prefs.ai,recent:prefs.recent.slice(-60)}));}catch{}
+ try{storage?.setItem(KEY,JSON.stringify({v:2,frequency:prefs.frequency,ai:!!prefs.ai,recent:prefs.recent.slice(-120)}));}catch{}
 }
 export async function loadCommentaryLibrary(fetchImpl=fetch){
  const response=await fetchImpl('/public/commentary/lines.json');if(!response.ok)throw new Error('Commentary library unavailable');

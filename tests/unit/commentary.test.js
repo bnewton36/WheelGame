@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {generate,seededRandom} from '../src/engine.js';
-import {reactionHistory} from '../src/build-context.js';
-import {validateCommentary,chooseCommentary,inspectCommentary,fillLine,commentaryContext} from '../src/commentary.js';
-import {sanitizeCommentary,recordCommentary,characterTimeline} from '../src/character-record.js';
-import {loadCommentaryPrefs,saveCommentaryPrefs} from '../src/commentary-store.js';
-const catalog=JSON.parse(await readFile(new URL('../data/catalog.json',import.meta.url),'utf8'));
-const library=JSON.parse(await readFile(new URL('../public/commentary/lines.json',import.meta.url),'utf8'));
+import {generate,seededRandom} from '../../src/core/engine.js';
+import {reactionHistory} from '../../src/core/build-context.js';
+import {validateCommentary,chooseCommentary,inspectCommentary,fillLine,commentaryContext} from '../../src/commentary/commentary.js';
+import {sanitizeCommentary,recordCommentary,characterTimeline} from '../../src/core/character-record.js';
+import {loadCommentaryPrefs,saveCommentaryPrefs} from '../../src/commentary/commentary-store.js';
+const catalog=JSON.parse(await readFile(new URL('../../data/catalog.json',import.meta.url),'utf8'));
+const library=JSON.parse(await readFile(new URL('../../public/commentary/lines.json',import.meta.url),'utf8'));
 
 // Plays commentary over a whole character the way the game does: record, then decide the next roll.
 function narrate(character,{frequency='often',recent=[]}={}){
@@ -21,7 +21,7 @@ function narrate(character,{frequency='often',recent=[]}={}){
 
 test('the shipped library is valid and every mood maps to real reaction categories',async()=>{
  assert.deepEqual(validateCommentary(library),[]);
- const manifest=JSON.parse(await readFile(new URL('../public/reactions/manifest.json',import.meta.url),'utf8')),ids=new Set(manifest.categories.map(c=>c.id));
+ const manifest=JSON.parse(await readFile(new URL('../../public/reactions/manifest.json',import.meta.url),'utf8')),ids=new Set(manifest.categories.map(c=>c.id));
  for(const list of Object.values(library.moods))for(const id of list)assert.ok(ids.has(id),id);
  assert.ok(library.lines.some(l=>l.text==='Bro should have been a warrior.'));
  assert.ok(library.lines.some(l=>l.text==='We might have accidentally created the final boss.'));
@@ -55,7 +55,7 @@ test('decisions are deterministic and leave the gameplay random stream untouched
 
 test('major moments are always called out and runs of lines get a breather',()=>{
  const snapshot=reactionHistory(catalog,generate(catalog,{seed:'major'},seededRandom('major'))).find(s=>!s.entry.pinned);
- const forced=structuredClone(snapshot);forced.context={...forced.context,rarity:'mythic',probability:.0005,bad:0,pinned:0};
+ const forced=structuredClone(snapshot);forced.context={...forced.context,rarity:'mythic',probability:.0005,bad:0,verdict:2,pinned:0};
  for(let k=0;k<20;k++)assert.ok(inspectCommentary(forced,library,{seed:`m${k}`}).speak);
  const ordinary=structuredClone(snapshot);ordinary.context={...ordinary.context,rare:0,bad:0,rarity:'common',probability:.4,rolls:5};
  const run=[1,2,3,4].map(roll=>({roll,id:`x${roll}`,mood:'hype'}));

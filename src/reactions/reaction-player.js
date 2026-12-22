@@ -1,4 +1,4 @@
-import {validateReactions,reactionHistory,createReactionMemory,prepareMemory,chooseReaction,CINEMATIC_PRESETS,assetEligibility,reactionRandom,weightedReaction} from './reactions.js';
+import {validateReactions,reactionHistory,createReactionMemory,prepareMemory,chooseReaction,CINEMATIC_PRESETS,assetEligibility,suitsVerdict,reactionRandom,weightedReaction} from './reactions.js';
 import {ReactionStudio} from './reaction-studio.js';
 import {ReactionAura} from './reaction-aura.js';
 import {readCustomReactions,saveCustomReaction,removeCustomReaction,materializeReaction,releaseCustomReaction} from './reaction-library.js';
@@ -23,7 +23,7 @@ export class ReactionPlayer{
   this.settings.querySelector('[name=enabled]').onchange=e=>{this.preferences.enabled=e.target.checked;this.save();if(!e.target.checked)this.stop();};
   this.settings.querySelector('[name=sound]').onchange=e=>{this.preferences.sound=e.target.checked;this.save();this.syncSound();};
   this.settings.querySelector('[name=spinSound]').onchange=e=>{this.preferences.spinSound=e.target.checked;this.save();};
-  this.settings.querySelector('[name=volume]').oninput=e=>{this.preferences.volume=Number(e.target.value);this.save();this.audio.volume=this.preferences.volume;};
+  this.settings.querySelector('[name=volume]').oninput=e=>{this.preferences.volume=Number(e.target.value);this.save();this.applyVolume();};
   this.settings.querySelector('[name=motion]').onchange=e=>{this.preferences.motion=e.target.value;this.save();this.stop();};
   this.settings.querySelector('[data-preview]').onclick=()=>this.preview();
   this.mediaQuery.addEventListener('change',()=>this.stop());
@@ -98,10 +98,12 @@ export class ReactionPlayer{
   if(!this.preferences.enabled||!this.manifest||document.hidden||this.settings.open||this.previewing||!snapshot)return null;
   const context=snapshot.context,memory=this.memory;memory.lastAsset??={};
   const fresh=a=>{const last=memory.lastAsset[a.family??a.src];return !last||memory.turn-last.turn>Math.max(3,a.cooldown);};
-  for(const id of line.categories??[]){
-   const category=this.manifest.categories.find(c=>c.id===id);if(!category)continue;
+  // The mood suggests categories, but the footage must match the result: no celebration over a bad roll, whatever its odds.
+  const byTone=context.verdict<0?['terrible','embarrassing']:context.verdict>0?['solid','lucky']:['mid','contradiction'];
+  for(const id of new Set([...(line.categories??[]),...byTone])){
+   const category=this.manifest.categories.find(c=>c.id===id);if(!category||!suitsVerdict(category,context))continue;
    const usable=category.assets.filter(a=>a.enabled!==false&&fresh(a)),calm=list=>list.filter(a=>!CINEMATIC_PRESETS.includes(a.preset));
-   const fitting=usable.filter(a=>!assetEligibility(a,context)),loose=usable.filter(a=>!a.raceConditions);
+   const fitting=usable.filter(a=>!assetEligibility(a,context)),loose=usable.filter(a=>!assetEligibility({...a,tags:[]},context));
    const pool=[calm(fitting),calm(loose),fitting,loose].find(p=>p.length);if(!pool)continue;
    const asset=weightedReaction(pool,reactionRandom(`commentary:${line.id}:${context.rolls}:${memory.turn}`));if(!asset)continue;
    memory.lastAsset[asset.family??asset.src]={turn:memory.turn,cooldown:asset.cooldown};
@@ -125,8 +127,9 @@ export class ReactionPlayer{
   try{await this.play(event);if(!document.hidden)this.settings.showModal();}finally{this.previewing=false;}
  }
  syncSound(){
-  this.audio.pause();this.sync();if(!this.preferences.sound||!this.finish||!this.activeSound)return;
-  this.audio.volume=this.preferences.volume;
+  this.audio.pause();this.sync();this.applyVolume();if(!this.preferences.sound||!this.finish)return;
+  if(this.activeVideo){if(!this.audio.muted)this.onSound?.(this.activeVideo.src);return;}
+  if(!this.activeSound)return;
   if(this.activePreset==='bass-impact'||this.audioContext){
    try{
     if(!this.audioContext){this.audioContext=new AudioContext();this.bass=this.audioContext.createBiquadFilter();this.bass.type='lowshelf';this.bass.frequency.value=160;const limiter=this.audioContext.createDynamicsCompressor();limiter.threshold.value=-12;this.audioContext.createMediaElementSource(this.audio).connect(this.bass).connect(limiter).connect(this.audioContext.destination);}
@@ -135,6 +138,11 @@ export class ReactionPlayer{
   }
   this.onSound?.(this.activeSound);
   this.audio.play().catch(()=>{if(this.finish)this.dialog.querySelector('[data-playback-status]').textContent='Sound could not play. You can continue or skip.';});
+ }
+ /** Clips and borrowed sounds carry a gain, measured at import, that evens out their loudness. */
+ applyVolume(){
+  this.audio.volume=this.preferences.volume*(this.activeGain??1);
+  if(this.activeVideo){this.activeVideo.volume=this.preferences.volume*(this.activeGain??1);this.activeVideo.muted=!this.preferences.sound||this.audio.muted;}
  }
  stop(){this.finish?.();}
  play(event){
@@ -148,23 +156,23 @@ export class ReactionPlayer{
   dialog.querySelector('[data-category]').textContent=`${event.label} · ${event.rarity}`;
   dialog.querySelector('[data-credit]').textContent=`${asset.license.author??'Local media'} · ${asset.license.name}`;
   status.textContent='';media.replaceChildren();
-  // Built-in reactions always show their plain still: no camera-motion GIF/WebM, filters or zoom. Imported reactions keep their own media.
-  const plain=!asset.custom;dialog.toggleAttribute('data-plain',plain);
-  const staticMedia=plain||this.reduced||preset==='freeze-frame'||preset==='awkward-silence'||asset.mediaType==='audio';
+  // Built-in stills stay still: no camera-motion GIF/WebM, filters or zoom. Real footage (clip) plays, equally unfiltered. Imported reactions keep their own media.
+  const plain=!asset.custom,clip=!!asset.clip&&!this.reduced;dialog.toggleAttribute('data-plain',plain);
+  const staticMedia=!clip&&(plain||this.reduced||preset==='freeze-frame'||preset==='awkward-silence'||asset.mediaType==='audio');
   const src=staticMedia?asset.poster:asset.src,isVideo=!staticMedia&&(asset.mediaType==='video'||/\.(mp4|webm)$/i.test(src)),element=document.createElement(isVideo?'video':'img');
-  if(isVideo){element.muted=true;element.playsInline=true;element.preload='auto';element.poster=asset.poster;element.setAttribute('aria-label',asset.alt);}
+  if(isVideo){element.muted=true;element.playsInline=true;element.preload='auto';element.poster=asset.poster;element.loop=clip&&!asset.nativeAudio;element.setAttribute('aria-label',asset.alt);}
   else element.alt=asset.alt;
   let started=false,timer,watchdog,phaseTimer;let fallback=false;
   return new Promise(resolve=>{
    this.finish=()=>{
-    if(!this.finish||this.token!==token)return;this.finish=null;clearTimeout(timer);clearTimeout(watchdog);clearTimeout(phaseTimer);this.aura.stop();this.audio.pause();this.audio.removeAttribute('src');this.audio.load();this.activeSound=null;
+    if(!this.finish||this.token!==token)return;this.finish=null;clearTimeout(timer);clearTimeout(watchdog);clearTimeout(phaseTimer);this.aura.stop();this.audio.pause();this.audio.removeAttribute('src');this.audio.load();this.activeSound=null;this.activeVideo=null;this.activeGain=1;
     if(isVideo){element.pause();element.removeAttribute('src');element.load();}
-    element.onload=element.onerror=element.onloadeddata=null;media.replaceChildren();
+    element.onload=element.onerror=element.onloadeddata=element.onloadedmetadata=null;media.replaceChildren();
     document.body.classList.remove('reaction-playing');this.audioContext?.suspend().catch(()=>{});if(dialog.open)dialog.close();
     if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});resolve();
    };
-   // Built-in stills follow the reference cutaway length (src/spin-pacing.js) when the game sets cutawayMs.
-   const paced=!cinematic&&plain&&this.cutawayMs>0,duration=cinematic?Math.max(8000,asset.durationMs):paced?this.cutawayMs:asset.durationMs;
+   // Built-in stills follow the reference cutaway length (src/wheel/spin-pacing.js) when the game sets cutawayMs.
+   const paced=!cinematic&&plain&&this.cutawayMs>0,duration=cinematic?Math.max(8000,asset.durationMs):paced?(clip?Math.max(this.cutawayMs,Math.min(asset.durationMs,this.cutawayMs*1.5)):this.cutawayMs):asset.durationMs;
    dialog.toggleAttribute('data-paced',paced&&!this.reduced);dialog.style.setProperty('--cutaway-ms',`${duration}ms`);
    const start=()=>{if(started||!this.finish||this.token!==token)return;started=true;timer=setTimeout(()=>this.stop(),duration);this.syncSound();if(cinematic&&!this.reduced)phaseTimer=setTimeout(()=>{if(this.token!==token||!this.finish)return;dialog.dataset.phase='aura';if(!event.preserveCaption)dialog.querySelector('#reaction-caption').textContent=event.category==='broken'?'BEYOND THE SCALE.':'THE ROOM WENT QUIET.';this.aura.start(event.rarity,preset).catch(()=>{if(this.token===token&&this.finish){dialog.dataset.phase='meme';dialog.querySelector('#reaction-caption').textContent=event.caption;}});},2000);};
    const recover=()=>{
@@ -172,8 +180,14 @@ export class ReactionPlayer{
     if(!fallback){fallback=true;const poster=new Image();poster.alt=asset.alt;poster.onload=start;poster.onerror=()=>{status.textContent='Reaction image unavailable. Returning to the forge.';this.stop();};poster.src=asset.poster;media.replaceChildren(poster);status.textContent='Playing the still version.';}
     else this.stop();
    };
-   element.onerror=recover;if(isVideo)element.onloadeddata=()=>{start();element.play().catch(recover);};else element.onload=start;
-   this.activeSound=preset==='awkward-silence'||event.silent?null:asset.sound??(asset.mediaType==='audio'?asset.src:null);if(this.activeSound)this.audio.src=this.activeSound;
+   element.onerror=recover;if(isVideo&&clip&&asset.startMs)element.onloadedmetadata=()=>{element.currentTime=asset.startMs/1000;};// before any frame is shown
+   if(isVideo)element.onloadeddata=()=>{
+    element.onloadeddata=null;
+    // Browsers may refuse sound: play the clip muted rather than dropping it.
+    start();element.play().catch(()=>{if(!this.finish||this.token!==token)return;element.muted=true;element.play().catch(recover);});
+   };else element.onload=start;
+   this.activeGain=asset.gain??1;this.activeVideo=clip&&isVideo&&asset.nativeAudio&&!event.silent?element:null;
+   this.activeSound=this.activeVideo||preset==='awkward-silence'||event.silent?null:asset.sound??(asset.mediaType==='audio'?asset.src:null);if(this.activeSound)this.audio.src=this.activeSound;
    this.audio.onerror=()=>{if(this.finish)status.textContent='Sound unavailable. The reaction will continue.';};
    this.sync();media.append(element);element.src=src;
    document.body.classList.add('reaction-playing');dialog.showModal();dialog.querySelector('[data-skip]').focus();

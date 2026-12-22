@@ -1,5 +1,6 @@
-import {reactionHistory} from './build-context.js';
-export {reactionHistory} from './build-context.js';
+import {reactionHistory} from '../core/build-context.js';
+import {toneOf} from '../core/roll-verdict.js';
+export {reactionHistory} from '../core/build-context.js';
 export const REACTION_CATEGORIES=['disbelief','lucky','terrible','comeback','overpowered','contradiction','embarrassing','aura','streak','broken','mastermind','overconfidence'];
 export const PRESETS=['meme-cutaway','dramatic-zoom','freeze-frame','grayscale-disappointment','awkward-silence','bass-impact','screen-shake','animated-lightning','golden-shockwave','cosmic-explosion','reality-distortion'];
 export const CINEMATIC_PRESETS=['animated-lightning','golden-shockwave','cosmic-explosion','reality-distortion'];
@@ -8,8 +9,8 @@ export const mediaTypeFor=path=>audio.test(path)?'audio':/\.(mp4|webm)$/i.test(p
 export function localAsset(path,kind='visual'){
  return typeof path==='string'&&/^\/public\/reactions\/[a-zA-Z0-9_./-]+$/.test(path)&&!path.split('/').includes('..')&&(kind==='audio'?audio:visual).test(path);
 }
-export const METRICS=new Set(['wheelGroup','profileSlot','endurance','agility','reflexes','iq','battleIq','wisdom','resistance','mastery','probability','rare','rareStreak','rareCount','bad','badStreak','badCount','priorBad','miss','misses','priorMisses','awakened','combat','previousCombat','combatGain','raw','potential','powerControlGap','previousGap','forms','families','previousFamilies','systems','rolls','complete','pinned','recovery','crossed80','crossed90','newContradiction','newAura','raceId','race','bloodlines','wheelId','wheelCategory','rarity','tags','previousResult','previousResults','synergies','synergyCount','newSynergy','power','durability','skill','control','strategic','glassCannon','powerfulOrigin','aura','auraDelta','storyTags','unexpectedStory','comedicMoments','callback','setback',
- // Life journey (src/life-context.js)
+export const METRICS=new Set(['wheelGroup','profileSlot','endurance','agility','reflexes','iq','battleIq','wisdom','resistance','mastery','probability','rare','rareStreak','rareCount','verdict','value','bad','badStreak','badCount','priorBad','miss','misses','priorMisses','awakened','combat','previousCombat','combatGain','raw','potential','powerControlGap','previousGap','forms','families','previousFamilies','systems','rolls','complete','pinned','recovery','crossed80','crossed90','newContradiction','newAura','raceId','race','bloodlines','wheelId','wheelCategory','rarity','tags','previousResult','previousResults','synergies','synergyCount','newSynergy','power','durability','skill','control','strategic','glassCannon','powerfulOrigin','aura','auraDelta','storyTags','unexpectedStory','comedicMoments','callback','setback',
+ // Life journey (src/core/life-context.js)
  'phase','journeyWheel','storyline','storyEvents','storyPath','storyPrevious','storyEnd','tone','deed','actions','wealth','renown','wealthGain','renownGain','ended','title','years']);
 const stringList=value=>Array.isArray(value)&&value.every(v=>typeof v==='string'&&v.length>0);
 export function validRule(rule,depth=0){
@@ -28,6 +29,7 @@ export function validateReactions(manifest){
   if(!/^[a-z][a-z0-9-]*$/.test(category.id)||ids.has(category.id))errors.push(`Invalid or repeated category: ${category.id}`);
   ids.add(category.id);
   if(!category.label||!Number.isFinite(category.priority)||!Number.isInteger(category.cooldown)||category.cooldown<0)errors.push(`Invalid category settings: ${category.id}`);
+  if(category.tones&&(!Array.isArray(category.tones)||!category.tones.length||category.tones.some(t=>!['good','neutral','bad'].includes(t))))errors.push(`Invalid tones: ${category.id}`);
   if(!validRule(category.when))errors.push(`Invalid rule: ${category.id}`);
   if(!Array.isArray(category.assets)||category.assets.length<2){errors.push(`Add at least two assets: ${category.id}`);continue;}
   for(const a of category.assets){
@@ -36,10 +38,12 @@ export function validateReactions(manifest){
    if(a.mediaType!==mediaTypeFor(a.src)||a.category!==category.id)errors.push(`Invalid media type or category: ${a.id}`);
    if(!stringList(a.tags)||!stringList(a.wheelCategories)||!a.wheelCategories.length||!Number.isFinite(a.weight)||a.weight<=0||!Number.isInteger(a.cooldown)||a.cooldown<0)errors.push(`Invalid selection settings: ${a.id}`);
    if(a.conditions&&!validRule(a.conditions))errors.push(`Invalid asset conditions: ${a.id}`);
+   if(a.priority!==undefined&&(!Number.isFinite(a.priority)||a.priority<0||a.priority>100))errors.push(`Invalid asset priority: ${a.id}`);
    if(a.raceConditions&&Object.entries(a.raceConditions).some(([k,v])=>!['races','bloodlines','excludeRaces'].includes(k)||!stringList(v)))errors.push(`Invalid race conditions: ${a.id}`);
    if(!PRESETS.includes(a.preset))errors.push(`Invalid animation preset: ${a.id}`);
    if(a.style&&!['raw','deadpan','fried','agenda','manga','cinematic'].includes(a.style))errors.push(`Invalid visual style: ${a.id}`);
    if(!Number.isFinite(a.durationMs)||a.durationMs<800||a.durationMs>8000)errors.push(`Duration must be 800–8000ms: ${a.id}`);
+   if(a.startMs!==undefined&&(!Number.isInteger(a.startMs)||a.startMs<0)||a.gain!==undefined&&!(a.gain>0&&a.gain<=1))errors.push(`Invalid clip settings: ${a.id}`);
    if(!a.alt||!Array.isArray(a.captions)||!a.captions.length||a.captions.some(c=>typeof c!=='string'||!c.trim()||c.length>300))errors.push(`Missing caption or alt text: ${a.id}`);
    if(!a.license?.name||!a.license?.source)errors.push(`Missing provenance: ${a.id}`);
   }
@@ -55,6 +59,8 @@ export function matchesReaction(rule,context){
  const value=context[rule.metric];if(value===undefined)return false;
  switch(rule.op){case 'eq':return value===rule.value;case 'gte':return value>=rule.value;case 'lte':return value<=rule.value;case 'gt':return value>rule.value;case 'lt':return value<rule.value;case 'includes':return Array.isArray(value)&&value.includes(rule.value);case 'in':return rule.value.includes(value);case 'intersects':return Array.isArray(value)&&value.some(v=>rule.value.includes(v));default:return false;}
 }
+/** Whether a category suits a roll: a category may list the tones (good, neutral, bad) it is meant for. */
+export const suitsVerdict=(category,context)=>!category.tones||context.verdict===undefined||category.tones.includes(toneOf(context.verdict));
 export function assetEligibility(asset,context){
  if(asset.enabled===false)return 'Disabled';
  if(!asset.wheelCategories.includes('*')&&!asset.wheelCategories.includes(context.wheelCategory)&&!asset.wheelCategories.includes(context.wheelId))return 'Different wheel';
@@ -73,7 +79,7 @@ export function weightedReaction(pool,rng){
  let cursor=value*total;for(const asset of pool){cursor-=asset.weight;if(cursor<0)return asset;}return pool.at(-1);
 }
 export function captionFor(template,{entry,context}){
- const values={result:entry.name,chance:`${(entry.probability*100).toFixed(2)}%`,streak:context.rareStreak,badStreak:context.badStreak,combat:context.combat,misses:context.priorMisses,gap:context.powerControlGap,rolls:context.rolls,race:context.race,bloodline:context.bloodlines?.join(' / '),aura:context.aura,auraDelta:context.auraDelta,previous:context.previousResult,callback:context.callback||context.setback||'that last disaster',synergy:context.synergies?.join(' + ')};
+ const values={result:entry.name,chance:`${(entry.probability*100).toFixed(2)}%`,streak:context.rareStreak,badStreak:context.badStreak,combat:context.combat,misses:context.priorMisses,gap:context.powerControlGap,rolls:context.rolls,race:context.race,bloodline:context.bloodlines?.join(' / '),aura:context.aura,auraDelta:context.auraDelta,previous:context.previousResult,callback:context.callback||context.setback||'that last disaster',synergy:context.synergies?.join(' + '),title:context.title||'the wanderer',years:context.years??0,deed:context.deed??'',wealthGain:context.wealthGain??0,renownGain:context.renownGain??0};
  return template.replace(/\{(\w+)\}/g,(whole,key)=>values[key]??whole);
 }
 export const createReactionMemory=()=>({turn:0,lastRoll:0,runId:null,lastGlobal:-100,lastCategory:{},lastAsset:{},recent:[]});
@@ -98,6 +104,10 @@ export function inspectReaction(snapshot,manifest,memory=createReactionMemory())
    const captions=asset.captions.filter(template=>!memory.recent.slice(-8).some(r=>r.template===template||r.caption===captionFor(template,{...snapshot,context})));
    return {asset,captions,blocked:assetEligibility(asset,context)??(cooling?'Asset / media family cooldown':!captions.length?'Caption history':null)};
   });
+  // A tailored image/caption wins over a generic one only while it is eligible
+  // and fresh. Its family cooldown still applies across every category/variant.
+  const eligible=assets.filter(a=>!a.blocked),priority=Math.max(0,...eligible.map(a=>a.asset.priority??0));
+  for(const item of eligible)if((item.asset.priority??0)<priority)item.blocked='More specific reaction available';
   const pool=assets.filter(a=>!a.blocked);
   return {rule,category,matched,blocked:blocked??(!pool.length?'No eligible media':null),assets,pool};
  });
@@ -111,8 +121,8 @@ export function chooseReaction(snapshot,manifest,memory,seed){
  memory.lastCategory[category.id]=memory.turn;memory.lastGlobal=memory.turn;
  memory.lastAsset??={};memory.lastAsset[asset.family??asset.src]={turn:memory.turn,cooldown:asset.cooldown};
  memory.recent.push({id:asset.id,family:asset.family??asset.src,category:category.id,turn:memory.turn,cooldown:asset.cooldown,template,caption,result:snapshot.entry.name,runId:memory.runId});memory.recent=memory.recent.slice(-64);
- const cinematic=CINEMATIC_PRESETS.includes(asset.preset)||(context.probability<=.001&&!context.bad);
- const preset=context.probability<=.001&&!context.bad&&!CINEMATIC_PRESETS.includes(asset.preset)?'cosmic-explosion':asset.preset;
+ const jackpot=context.probability<=.001&&(context.verdict===undefined?!context.bad:context.verdict>0);
+ const cinematic=CINEMATIC_PRESETS.includes(asset.preset)||jackpot,preset=jackpot&&!CINEMATIC_PRESETS.includes(asset.preset)?'cosmic-explosion':asset.preset;
  return {category:category.id,label:category.label,ruleId:rule.id,priority:rule.priority,asset,preset,rarity:context.rarity,cinematic,caption,context,
   detail:`${snapshot.entry.name} · ${(snapshot.entry.probability*100).toFixed(2)}% chance · Roll ${context.rolls} · ${context.auraDelta>=0?'+':''}${context.auraDelta} aura`};
 }

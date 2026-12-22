@@ -1,19 +1,20 @@
 import {test,expect} from '@playwright/test';
 import {readFile,mkdir} from 'node:fs/promises';
-import {generate} from '../src/engine.js';
-import {reactionHistory,selectReaction} from '../src/reactions.js';
+import {generate} from '../../src/core/engine.js';
+import {reactionHistory,selectReaction} from '../../src/reactions/reactions.js';
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
 const manifest=JSON.parse(await readFile('public/reactions/manifest.json','utf8'));
 const reactionCount=manifest.categories.reduce((sum,category)=>sum+category.assets.length,0);
 async function ready(page){await page.goto('/');await expect(page.locator('#spin')).toBeVisible();}
 async function studio(page){await page.click('#reaction-settings-open');await expect(page.locator('[data-library-status]')).toContainText(`${reactionCount} local reactions`);}
 async function preview(page,id){await page.selectOption('[name=category]',id);await page.click('[data-preview]');await expect(page.locator('#reaction-dialog')).toBeVisible();}
-test('all registered reaction choices load real media; sound, skip and automatic dismissal work',async({page})=>{
+test('all built-in stills load real media; sound, skip and automatic dismissal work',async({page})=>{
  test.setTimeout(60000);await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
  for(const category of manifest.categories){
   for(let i=0;i<category.assets.length;i++){
-   await preview(page,category.id);const asset=category.assets[i];
+   const asset=category.assets[i];if(asset.clip)break;// imported footage: tests/e2e/reaction-clips.spec.js
+   await preview(page,category.id);
    // Built-in reactions show their plain still, never the camera-motion edit or a filter.
    await expect(page.locator('[data-media] video')).toHaveCount(0);await expect(page.locator('[data-media] img')).toHaveAttribute('src',asset.poster);await expect(page.locator('#reaction-dialog')).toHaveAttribute('data-plain','');
    await expect.poll(()=>page.locator('[data-media] img').evaluate(img=>getComputedStyle(img.parentElement).filter+getComputedStyle(img.parentElement).animationName)).toBe('nonenone');
@@ -82,6 +83,6 @@ test('opening the studio during auto-forge pauses the run and never stacks react
  await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await page.click('#auto');await studio(page);await expect.poll(()=>page.evaluate(()=>localStorage.getItem('fatebound.active.v1')),{timeout:10000}).not.toBeNull();await page.waitForTimeout(1800);await expect(page.locator('#reaction-settings')).toBeVisible();await expect(page.locator('#reaction-dialog')).not.toBeVisible();const length=await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length);await page.waitForTimeout(250);expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('fatebound.active.v1')).history.length)).toBe(length);await page.click('#reaction-settings-close');await expect(page.locator('#auto')).toHaveText('Auto forge');
 });
 test('imported GIF requires a still poster and imported video plays through the local media policy',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);await page.locator('.reaction-import-details summary').click();await page.setInputFiles('[name=media]','public/reactions/memes/dog-side-eye.gif');await page.fill('[name=caption]','custom clip {result}');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('still poster');
- await page.setInputFiles('[name=media]','public/reactions/memes/lebron.webm');await page.setInputFiles('[name=poster]','public/reactions/memes/lebron.jpg');await page.setInputFiles('[name=audio]','public/reactions/lucky.wav');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('Added');await page.click('[data-preview]');await expect(page.locator('[data-media] video')).toHaveJSProperty('readyState',4);await expect.poll(()=>page.locator('[data-media] video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);await page.click('[data-skip]');
+ await page.emulateMedia({reducedMotion:'no-preference'});await ready(page);await studio(page);await page.locator('.reaction-import-details summary').click();await page.setInputFiles('[name=media]','tests/fixtures/media/dog-side-eye.gif');await page.fill('[name=caption]','custom clip {result}');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('still poster');
+ await page.setInputFiles('[name=media]','tests/fixtures/media/lebron.webm');await page.setInputFiles('[name=poster]','public/reactions/memes/lebron.jpg');await page.setInputFiles('[name=audio]','public/reactions/lucky.wav');await page.click('[data-import-submit]');await expect(page.locator('[data-import-status]')).toContainText('Added');await page.click('[data-preview]');await expect(page.locator('[data-media] video')).toHaveJSProperty('readyState',4);await expect.poll(()=>page.locator('[data-media] video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);await page.click('[data-skip]');
 });

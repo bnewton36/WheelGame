@@ -1,9 +1,17 @@
-// Authoring source for public/commentary/lines.json. Run: node scripts/author-commentary.mjs
+// Authoring source for public/commentary/lines.json. Run: node scripts/content/author-commentary.mjs
 // Priority: 90+ always spoken · 70–89 notable · 40–69 specific · under 40 filler.
 import {writeFile} from 'node:fs/promises';
+import * as bank from './roast-lines.mjs';
+import {VERDICTS} from '../../src/core/roll-verdict.js';
 const m=(metric,op,value)=>({metric,op,value}),all=(...r)=>({all:r}),any=(...r)=>({any:r}),not=r=>({not:r});
 const wheel=id=>m('wheelId','eq',id),cat=id=>m('wheelCategory','eq',id),opt=id=>m('optionId','eq',id),tag=t=>m('tags','includes',t);
-const grp=id=>m('wheelGroup','eq',id),inWheel=(id,...opts)=>all(wheel(id),m('optionId','in',opts));
+// Wheels replaced in rulesets 8 to 10: a line about the old wheel also fires on the new ones.
+const NEWER={height:['stature','every-height'],background:['backstory'],iq:['intellect'],speed:['velocity'],strength:['might']};
+// Option ids for every inch between two heights, given in inches.
+const inches=(from,to)=>Array.from({length:to-from+1},(_,i)=>`ft-${Math.floor((from+i)/12)}-${(from+i)%12}`);
+const grp=id=>m('wheelGroup','eq',id),inWheel=(id,...opts)=>all(NEWER[id]?m('wheelId','in',[id,...NEWER[id]]):wheel(id),m('optionId','in',opts));
+// Whether a result is worth having (src/core/roll-verdict.js). Rarity alone is never praise or blame.
+const helps=m('verdict','gte',1),plainResult=m('verdict','eq',0);
 const notBad=m('bad','eq',0),common=m('rarity','eq','common'),ordinary=all(common,notBad);
 const L=(id,mood,priority,text,when,weight)=>({id,text,mood,priority,when,...(weight?{weight}:{})});
 const lines=[
@@ -61,7 +69,7 @@ const lines=[
  L('cat-sage','deadpan',45,'Sage training. Sitting very still, very aggressively.',opt('sage-mentor')),
  L('cat-spirit','smug',45,'A spirit contract. Signing deals with ghosts, as you do.',opt('spirit-bond')),
  // Abilities
- L('ability-rare','hype',70,'{result}?! Hollup, that is actually great.',all(cat('ability'),m('rare','eq',1),notBad)),
+ L('ability-rare','hype',70,'{result}?! Hollup, that is actually great.',all(cat('ability'),m('rare','eq',1),helps)),
  L('ability-solid','deadpan',15,'{result}. Not flashy, but solid.',all(cat('ability'),ordinary)),
  L('ability-moveset','hype',15,'{result}. The moveset is coming together.',all(cat('ability'),ordinary)),
  L('ability-kaioken','contradiction',55,'Kaioken. More power, less durability. Classic trade.',opt('kaioken')),
@@ -99,7 +107,7 @@ const lines=[
  L('attr-peak','hype',52,'{result}. Okay, that is elite.',all(grp('attribute'),opt('peak'))),
  L('attr-abysmal','roast',46,'{result}. That stat is cooked.',all(grp('attribute'),opt('abysmal'))),
  L('attr-average','deadpan',12,'{result}. Perfectly, aggressively average.',all(grp('attribute'),opt('average'))),
- L('zero-battle-iq-power','contradiction',90,'All that power just to have zero battle IQ.',all(inWheel('battle-iq','abysmal'),m('power','gte',50))),
+ L('zero-battle-iq-power','contradiction',94,'All that power just to have zero battle IQ.',all(inWheel('battle-iq','abysmal'),m('power','gte',50)),40),
  L('zero-battle-iq','roast',72,'Zero battle IQ. Bro is going to fight a wall and lose.',inWheel('battle-iq','abysmal')),
  L('battle-genius','hype',78,'Sees ten moves ahead. The enemy already lost and does not know it.',inWheel('battle-iq','beyond')),
  L('generational-both','contradiction',90,'Generational talent with generational stupidity.',all(inWheel('iq','abysmal'),m('potential','gte',65))),
@@ -109,6 +117,39 @@ const lines=[
  L('mind-unbreakable','aura',74,'Unbreakable mind. Mind games will not work on this one.',inWheel('mental-resistance','beyond')),
  L('wisdom-ancient','aura',74,'Ancient wisdom. Speaks only in proverbs now.',inWheel('wisdom','beyond')),
  L('agility-untouchable','hype',74,'Untouchable. Good luck landing a single hit.',inWheel('agility','beyond')),
+ // Ruleset 8 spectrums
+ L('height-tiny','smug',58,'{result}. Fun-sized. The ankles of the enemy are in danger.',inWheel('height',...inches(47,54))),
+ L('height-short-exact','smug',30,'{result}. Underestimated, which is the whole point.',inWheel('height',...inches(55,63))),
+ L('height-511','roast',60,'5′11″. The wheel could not give them one more inch.',inWheel('height','ft-5-11')),
+ L('height-hoop','hype',45,'{result}. Somebody get this one a basketball.',inWheel('height',...inches(81,108))),
+ L('height-giant','shock',72,'{result}?! Doorways were never an option.',inWheel('height',...inches(109,239))),
+ L('height-20ft','shock',90,'TWENTY FEET TALL?! That is not a character, that is a building.',inWheel('height','ft-20-0')),
+ L('bg-reincarnated','smug',62,'Reincarnated. Truck-kun strikes again.',inWheel('background','reincarnated')),
+ L('bg-failed-hero','roast',62,'A failed chosen one. The prophecy issued a correction.',inWheel('background','failed-hero')),
+ L('bg-beasts','deadpan',52,'Raised by beasts. Zero manners, elite instincts.',inWheel('background','beasts')),
+ L('bg-amnesia','ominous',56,'No memory at all. The plot twist is already loading.',inWheel('background','amnesia')),
+ L('bg-forgotten-god','shock',70,'Raised by a forgotten god. Parent-teacher night was wild.',inWheel('background','forgotten-god')),
+ L('bg-villain','ominous',58,'Child of a villain. Redemption arc or sequel, pick one.',inWheel('background','villain-child')),
+ L('iq-rock','roast',88,'Dumb as a rock. The rock has asked not to be compared.',inWheel('iq','rock')),
+ L('iq-planetary','hype',70,'{result}. Chess against the whole planet, and winning.',inWheel('iq','superhuman','planetary','universal')),
+ L('iq-outerversal','shock',88,'OUTERVERSAL IQ?! Bro is reading the script we are in.',inWheel('iq','outerversal')),
+ L('iq-omniscient','shock',94,'OMNISCIENT. They already know what the next wheel lands on.',inWheel('iq','omniscient')),
+ L('might-human','deadpan',34,'{result} strength. Can open most jars.',inWheel('strength','above-average')),
+ L('might-street','hype',44,'{result}. The whole block just got quiet.',inWheel('strength','street','wall')),
+ L('might-building','hype',52,'{result}. The insurance company has left the chat.',inWheel('strength','building','city')),
+ L('might-land','hype',62,'{result}. Somebody has to redraw the map now.',inWheel('strength','mountain','island','country','continent')),
+ L('might-moon','hype',74,'{result}. The tides are about to get weird.',inWheel('strength','moon')),
+ L('might-planet','shock',78,'{result}?! Please do not sneeze near the planet.',inWheel('strength','planetary','star')),
+ L('might-cosmic','shock',84,'{result}. Astronomers are filing complaints.',inWheel('strength','solar-system','galaxy')),
+ L('might-versal','shock',90,'{result}. One punch, every timeline felt it.',inWheel('strength','multiversal','hyperversal')),
+ L('might-boundless','shock',94,'BOUNDLESS STRENGTH. There is nothing left to lift.',inWheel('strength','boundless')),
+ L('speed-slow','roast',64,'Slow. The final boss will be waiting a while.',inWheel('speed','slow')),
+ L('speed-normal','deadpan',34,'Normal speed. Running late like the rest of us.',inWheel('speed','normal')),
+ L('speed-sonic','hype',48,'{result}. You hear them after they leave.',inWheel('speed','transonic','supersonic')),
+ L('speed-light','hype',72,'{result}?! Physics would like a word.',inWheel('speed','relativistic','light','ftl')),
+ L('speed-infinite','shock',86,'{result}. The race ended before it started.',inWheel('speed','infinite','immeasurable')),
+ L('speed-omnipresent','shock',90,'Omnipresent. They are behind you. And in front of you.',inWheel('speed','omnipresent')),
+ L('speed-boundless','shock',94,'BOUNDLESS SPEED. Distance has been cancelled.',inWheel('speed','boundless')),
  // Identity
  L('pers-hothead','roast',40,'Hot-headed. Thinks first, never.',inWheel('personality','hothead')),
  L('pers-lazy','smug',55,'Lazy genius. Could solve it, will not.',inWheel('personality','lazy-genius')),
@@ -167,22 +208,22 @@ const lines=[
  L('bad-one','roast',40,'{result}. Oof. Bottom of the wheel.',all(m('bad','eq',1),m('badStreak','eq',1))),
  L('bad-two','roast',70,'Two bad rolls in a row. Character development, surely.',m('badStreak','eq',2)),
  L('bad-three','roast',88,'{badStreak} bad rolls straight. The wheel has a personal grudge.',m('badStreak','gte',3)),
- L('legendary','shock',85,'{chance} odds. The wheel actually blessed us.',all(m('rarity','eq','legendary'),notBad)),
- L('mythic','shock',96,'{result}: {chance}. Nobody is going to believe this clip.',all(m('rarity','eq','mythic'),notBad)),
+ L('legendary','shock',85,'{chance} odds. The wheel actually blessed us.',all(m('rarity','eq','legendary'),helps)),
+ L('mythic','shock',96,'{result}: {chance}. Nobody is going to believe this clip.',all(m('rarity','eq','mythic'),helps)),
  L('synergy','smug',72,'Hold up, these powers actually combo. Big brain build.',m('newSynergy','eq',1)),
  L('aura','aura',70,'Willpower maxed. The aura is aura-ing.',m('newAura','eq',1)),
  L('low-stat','roast',45,'{lowStat} is still at rock bottom. Let us not talk about it.',all(m('lowValue','lte',15),m('rolls','gte',6))),
  L('top-stat','hype',35,'{topStat} is already absurd. Leave some for the rest of us.',all(m('topValue','gte',85),notBad)),
- L('rare-generic','hype',55,'{result} at {chance}. Now that is what I am talking about.',all(m('rare','eq',1),notBad)),
+ L('rare-generic','hype',55,'{result} at {chance}. Now that is what I am talking about.',all(m('rare','eq',1),helps)),
  L('rare-but-bad','contradiction',74,'Rolled a {chance} outcome and it is… worse. Incredible.',all(m('rare','eq',1),m('bad','eq',1))),
  // Filler for ordinary rolls
  ...[['nice','hype','Eyyy, nice.'],['i-see-it','smug','Okay, okay. I see it.'],['next','deadpan','No complaints. Next wheel.'],['building','wholesome','The build is building.'],['allow-it','deadpan','Hmm. We will allow it.'],
   ['tracks','deadpan','That tracks.'],['respectable','wholesome','Respectable roll.'],['could-be-worse','deadpan','Could be worse. Could be way better.'],['lowkey','hype','Lowkey fire.'],['noted','smug','Writing that one down.'],
   ['take-it','wholesome','I\'ll take it.'],['vibes','deadpan','Not peak, not mid. Just vibes.'],['cooking','hype','The wheel is cooking something.'],['fine','deadpan','{result}. Fine. Totally fine.'],['plot','smug','{result}. That is going to matter later, trust.'],
   ['chat','hype','Chat, we are so back.'],['main-character','wholesome','Small step for the main character.'],['canon','smug','{result}? Canon now. No take-backs.']]
-  .map(([id,mood,text])=>L('filler-'+id,mood,12,text,all(notBad,m('pinned','eq',0))))
+  .map(([id,mood,text])=>L('filler-'+id,mood,12,text,all(['nice','lowkey','chat','cooking','respectable','take-it'].includes(id)?helps:['could-be-worse','vibes','tracks','next','allow-it','fine'].includes(id)?plainResult:notBad,m('pinned','eq',0))))
 ];
-// ── Life journey (docs/JOURNEY.md). Rules read the journey context from src/life-context.js. ─────────
+// ── Life journey (docs/systems/JOURNEY.md). Rules read the journey context from src/core/life-context.js. ─────────
 // Journey lines outrank the generic fillers (priority 12), so creation-style filler only fills gaps.
 const jw=id=>m('journeyWheel','eq',id),jo=(id,...opts)=>all(jw(id),m('optionId','in',opts)),path=id=>m('storyPath','includes',id);
 const deed=id=>jo('action',id),early=m('actions','lte',3),lots=m('actions','gte',10);
@@ -369,9 +410,48 @@ lines.push(
  L('life-badstreak','roast',60,'{badStreak} bad events in a row. Who did they anger?',all(m('phase','eq','journey'),m('badStreak','gte',3))),
  L('life-rich','smug',50,'{wealthTier} now. Money talks.',all(m('phase','eq','journey'),m('wealthGain','gte',20)))
 );
+// The insult bank and its counterparts. Awful results always get a line; the specific roast usually wins.
+const LOW_BANDS=['endurance','agility','reflexes','battle-iq','wisdom','mental-resistance'],creation=not(m('phase','eq','journey')),slotIds=id=>[id,...(NEWER[id]??[])];
+for(const [id,where,options,awful,texts] of bank.ROASTS){
+ let when;
+ if(where==='@lowbands')when=all(m('wheelId','in',LOW_BANDS),m('optionId','in',options));
+ else if(where==='height'){const limit=Number(options.slice(1));when=all(inWheel('height',...inches(47,limit-1),...(awful?[]:['short'])),m('verdict',awful?'eq':'lt',awful?-2:0));}
+ else if(options==='bad')when=all(m('wheelId','in',slotIds(where)),m('bad','eq',1));
+ else{
+  for(const o of options)if(!slotIds(where).some(w=>(VERDICTS[w]?.[o]??VERDICTS[w]?.['*']??0)<0))throw new Error(`${id} roasts a result that is not bad: ${where}/${o}`);
+  when=all(m('wheelId','in',slotIds(where)),m('optionId','in',options));
+ }
+ texts.forEach((text,i)=>lines.push(L(`roast-${id}-${i+1}`,'roast',awful?90:72,text,all(creation,when))));
+}
+const add=(prefix,mood,priority,texts,when)=>texts.forEach((text,i)=>lines.push(L(`${prefix}-${i+1}`,mood,priority,text,when)));
+add('roast-dormant','roast',72,bank.DORMANT,all(creation,m('miss','eq',1)));
+add('roast-awful','roast',80,bank.ANY_AWFUL,all(creation,m('verdict','eq',-2)));
+add('roast-bad','roast',58,bank.ANY_BAD,all(creation,m('verdict','eq',-1),not(wheel('gift-eligibility'))));
+add('roast-streak','roast',86,bank.STREAK,all(creation,m('badStreak','gte',3)));
+add('roast-rare-bad','contradiction',78,bank.RARE_BAD,all(creation,m('rare','eq',1),m('bad','eq',1)));
+add('rare-mid','deadpan',42,bank.RARE_MID,all(creation,m('rare','eq',1),plainResult,m('wheelGroup','in',['origin','identity','attribute','combat','limitation'])));
+add('plain','deadpan',14,bank.PLAIN,all(creation,plainResult));
+add('nice','hype',20,bank.NICE,all(creation,m('verdict','eq',1)));
+add('great','hype',50,bank.GREAT,all(creation,m('verdict','gte',2)));
+// Generic fallbacks: they fit any result, so "Every roll" always has something to say.
+let generic=0;
+const PRAISE=new Set(['{result} at {chance}. We take those.','{result}. Honestly kind of sweet.','{result}! Keep it rolling!']);
+for(const [mood,texts] of [
+ ["deadpan",["{result}. Noted.","{result}. The wheel has spoken. Quietly.","{result}, {chance}. Fine. Next.","So it is {result}. Sure."]],
+ ["hype",["{result}! Keep it rolling!","{result} at {chance}. We take those.","Okay, {result}. The build is building."]],
+ ["wholesome",["{result}. Every story needs this part.","{result}. Honestly kind of sweet.","{result}. They will make it work."]],
+ ["ominous",["{result}. The wheel is watching.","{result}. That will matter later.","Fate wrote down {result}. It does not forget."]],
+ ["smug",["{result}. I would have picked it too.","{result}. Exactly as planned. Allegedly.","{result}. Calculated."]],
+ ["shock",["Wait, {result}?","{result} at {chance}. The wheel really did that."]],
+ ["roast",["{result}. Bold choice, wheel.","{result}. We will pretend that is fine.","{result}. Could be worse. Could also be better."]],
+ ["aura",["{result}. The air shifted a little.","{result}. Something just clicked into place."]],
+ ["contradiction",["{result}. That will make for an interesting week.","{result}. Somehow this still adds up."]]
+])for(const text of texts)lines.push({id:'generic-'+String(++generic).padStart(2,'0'),text,mood,priority:5,generic:true,when:PRAISE.has(text)?helps:mood==='roast'?m('rolls','gte',1):notBad});
+// Repeatable last resort for a long unlucky character.
+for(const [i,text] of ['{result}. Another L.','{result}. Of course.','{result}. Damn.','{result}. It keeps getting worse.'].entries())lines.push({id:'generic-bad-'+(i+1),text,mood:'roast',priority:5,generic:true,when:m('bad','eq',1)});
 const library={version:1,
- frequency:{often:{label:'Often (reference)',base:.55,ramp:.2,maxRun:3},sometimes:{label:'Sometimes',base:.25,ramp:.12,maxRun:2},rarely:{label:'Rarely',base:.08,ramp:.06,maxRun:1}},
- moods:{hype:['lucky','overpowered'],shock:['disbelief','broken'],roast:['terrible','embarrassing'],contradiction:['contradiction','embarrassing'],comeback:['comeback','lucky'],aura:['aura','overpowered'],smug:['mastermind','overconfidence'],deadpan:['overconfidence','embarrassing'],ominous:['broken','aura'],wholesome:['lucky','comeback']},
+ frequency:{always:{label:'Every roll',base:1,ramp:0,maxRun:1000000},often:{label:'Often (reference)',base:.55,ramp:.2,maxRun:3},sometimes:{label:'Sometimes',base:.25,ramp:.12,maxRun:2},rarely:{label:'Rarely',base:.08,ramp:.06,maxRun:1}},
+ moods:{hype:['solid','lucky','overpowered'],shock:['disbelief','broken'],roast:['terrible','embarrassing'],contradiction:['contradiction','embarrassing'],comeback:['comeback','lucky'],aura:['aura','overpowered'],smug:['mastermind','overconfidence'],deadpan:['mid','overconfidence','embarrassing'],ominous:['flaw','broken','aura'],wholesome:['solid','comeback']},
  lines};
-await writeFile(new URL('../public/commentary/lines.json',import.meta.url),JSON.stringify(library,null,1)+'\n');
+await writeFile(new URL('../../public/commentary/lines.json',import.meta.url),JSON.stringify(library,null,1)+'\n');
 console.log(lines.length,'lines');

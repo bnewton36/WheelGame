@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
-import {createCharacter,nextWheel,applyChoice,generate} from '../src/engine.js';
-import {validateReactions,localAsset,matchesReaction,reactionHistory,selectReaction,captionFor,REACTION_CATEGORIES,weightedReaction,createReactionMemory,prepareMemory,chooseReaction,inspectReaction,assetEligibility,reactionRandom} from '../src/reactions.js';
-import {auraChange} from '../src/build-context.js';
+import {createCharacter,nextWheel,applyChoice,generate} from '../../src/core/engine.js';
+import {validateReactions,localAsset,matchesReaction,reactionHistory,selectReaction,captionFor,REACTION_CATEGORIES,weightedReaction,createReactionMemory,prepareMemory,chooseReaction,inspectReaction,assetEligibility,reactionRandom} from '../../src/reactions/reactions.js';
+import {auraChange} from '../../src/core/build-context.js';
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
 const manifest=JSON.parse(await readFile('public/reactions/manifest.json','utf8'));
 function fixture({stats={},wheels=[],forms=[]}={}){
@@ -15,11 +15,12 @@ function fixture({stats={},wheels=[],forms=[]}={}){
 function choice(c,state,id){return applyChoice(c,state,nextWheel(c,state),id);}
 const wheel=(id,bonus={power:25})=>({id,name:id,options:[{id:'low',name:'Low',weight:99,bonus:{}},{id:'high',name:'High',weight:1,bonus}]});
 test('all categories ship distinct media variants, posters, sounds and provenance',async()=>{
- assert.deepEqual(validateReactions(manifest),[]);assert.equal(manifest.categories.length,12);
+ assert.deepEqual(validateReactions(manifest),[]);assert.equal(manifest.categories.length,15);
  for(const category of manifest.categories){assert.ok(category.assets.length>=2);assert.notEqual(category.assets[0].poster,category.assets[1].poster);
-  for(const asset of category.assets)for(const path of [asset.src,asset.poster,asset.sound])assert.ok((await stat('.'+path)).size>100);
+  for(const asset of category.assets)for(const path of [asset.src,asset.poster,asset.sound].filter(Boolean))assert.ok((await stat('.'+path)).size>100);
  }
- const extensions=new Set(manifest.categories.flatMap(c=>c.assets.flatMap(a=>[a.src.split('.').at(-1),a.poster.split('.').at(-1)])));for(const ext of ['jpg','gif','webm'])assert.ok(extensions.has(ext));
+ // The bundled library is photos only.
+ for(const a of manifest.categories.flatMap(c=>c.assets)){assert.match(a.src,/\.(png|jpe?g|webp)$/,a.id);assert.equal(a.mediaType,'image',a.id);}
  assert.ok(manifest.categories.flatMap(c=>c.assets).every(a=>!a.license.name.includes('AI-generated')));
  for(const ext of ['png','webp','gif','mp4','webm','jpg'])assert.equal(localAsset(`/public/reactions/custom/test.${ext}`),true);
 });
@@ -52,7 +53,7 @@ test('contradiction and overpower milestones use the earned build and only trigg
  powerful.state=choice(powerful.c,powerful.state,'high');assert.equal(reactionHistory(powerful.c,powerful.state).at(-1).context.crossed80,1);
 });
 test('every category predicate recognizes its intended contextual trigger',()=>{
- const contexts={disbelief:{probability:.0005,bad:0},lucky:{rare:1,bad:0},terrible:{bad:1},comeback:{recovery:1},overpowered:{crossed80:1},contradiction:{newContradiction:1},embarrassing:{miss:1,priorMisses:2,combat:40},aura:{newAura:1,combat:75},streak:{rareStreak:3,bad:0},broken:{combat:94,families:2,crossed90:1},mastermind:{newSynergy:1},overconfidence:{glassCannon:1,combatGain:5}};
+ const contexts={disbelief:{probability:.0005,bad:0,verdict:1},lucky:{rare:1,bad:0,verdict:1},terrible:{bad:1},comeback:{recovery:1},overpowered:{crossed80:1},contradiction:{newContradiction:1},embarrassing:{miss:1,priorMisses:2,combat:40},aura:{newAura:1,combat:75},streak:{rareStreak:3,bad:0},broken:{combat:94,families:2,crossed90:1},mastermind:{newSynergy:1},overconfidence:{glassCannon:1,combatGain:5}};
  for(const id of REACTION_CATEGORIES)assert.equal(matchesReaction(manifest.categories.find(c=>c.id===id).when,contexts[id]),true,id);
  assert.equal(captionFor('{result} • {chance} • {streak}',{entry:{name:'<literal>',probability:.025},context:{rareStreak:3}}),'<literal> • 2.50% • 3');
 });
@@ -105,4 +106,37 @@ test('category cooldowns and asset rotation survive a fresh director and full hi
  const streaks=events.filter(e=>e.category==='streak');assert.ok(streaks.length>=2);assert.notEqual(streaks[0].asset.src,streaks[1].asset.src);
  const restored=JSON.parse(JSON.stringify(state));assert.deepEqual(selectReaction(c,restored,manifest),selectReaction(c,state,manifest));
  for(let i=0;i<events.length;i++)for(let j=i+1;j<events.length;j++)if(events[j].context.rolls-events[i].context.rolls<=5)assert.notEqual(events[j].asset.family,events[i].asset.family);
+});
+
+test('all new image scenarios are valid, specific and share the original image cooldown',()=>{
+ const scenarios=manifest.categories.flatMap(c=>c.assets).filter(a=>a.id.startsWith('scenario-'));
+ assert.equal(scenarios.length,24);
+ for(const a of scenarios){assert.ok(a.conditions);assert.ok(a.priority>=0);assert.ok(manifest.categories.flatMap(c=>c.assets).some(original=>original.id.startsWith('user-')&&original.family===a.family&&original.src===a.src),a.id);}
+ const context={rolls:10,pinned:0,bad:1,badStreak:4,rare:0,tags:['bad'],raceId:'test',wheelId:'training',wheelCategory:'training'};
+ const snapshot={entry:{name:'Disaster',optionId:'bad',probability:.5},context},memory=prepareMemory(null,'scenario-run',10);
+ const inspection=inspectReaction(snapshot,manifest,memory);assert.equal(inspection.winner.rule.id,'three-roll-fumble');
+ assert.ok(inspection.winner.pool.some(p=>p.asset.id.startsWith('scenario-')));assert.ok(inspection.winner.pool.every(p=>p.asset.mediaType==='image'));
+ const first=chooseReaction(snapshot,manifest,memory,'scenario-family');assert.doesNotMatch(first.caption,/\{\w+\}/);
+ const next=prepareMemory(memory,'scenario-run',11),second=chooseReaction({...snapshot,context:{...context,rolls:11}},manifest,next,'scenario-family');
+ assert.notEqual(second?.asset.family,first.asset.family);
+});
+
+test('specific variants fall back to generic media without bypassing cooldown or hard conditions',()=>{
+ const snapshot={entry:{name:'Setback',probability:.5},context:{rolls:10,bad:1,badStreak:3,pinned:0,tags:['bad']}};
+ const memory=prepareMemory(null,'specific-fallback',10);
+ for(const a of manifest.categories.find(c=>c.id==='terrible').assets.filter(a=>a.conditions))memory.lastAsset[a.family]={turn:10,cooldown:5};
+ const row=inspectReaction(snapshot,manifest,memory).rows.find(r=>r.rule.id==='three-roll-fumble');
+ assert.ok(row.pool.length);assert.ok(row.pool.every(p=>!p.asset.conditions));
+ const invalid=structuredClone(manifest);invalid.categories[0].assets[0].priority=Infinity;assert.match(validateReactions(invalid).join(),/Invalid asset priority/);
+});
+
+test('no-powers and journey-ending rules use actual game context and keep captions complete',()=>{
+ const rule=manifest.rules.find(r=>r.id==='no-additional-powers');
+ assert.equal(matchesReaction(rule.when,{wheelId:'gift-eligibility',tags:[]}),true);
+ assert.equal(matchesReaction(rule.when,{wheelId:'gift-eligibility',tags:['gifted']}),false);
+ for(const ended of ['retired','fallen']){
+  const context={ended,phase:'journey',years:53,rolls:70,pinned:0,bad:Number(ended==='fallen'),tags:[]},snapshot={entry:{name:'Final chapter',optionId:ended,probability:.5},context};
+  const event=chooseReaction(snapshot,manifest,prepareMemory(null,ended,70),'journey-end');
+  assert.equal(event.ruleId,`journey-${ended==='retired'?'retirement':'fallen'}`);assert.equal(event.asset.id,`scenario-${ended==='retired'?'retirement':'fallen'}`);assert.doesNotMatch(event.caption,/\{\w+\}/);
+ }
 });
