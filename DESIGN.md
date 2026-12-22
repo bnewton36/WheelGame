@@ -69,8 +69,8 @@ typography:
     fontSize: "16px"
     lineHeight: 1.5
   heading:
-    fontSize: "21px"
-    fontWeight: 600
+    fontSize: "24px"
+    fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "0"
   result:
@@ -155,7 +155,7 @@ A pure-black stage gives the saturated wheel first attention. The heavy charcoal
 
 This replaces the former bright character-drafting identity. The spinner is an Experience surface; the separate developer FX playground is an Operate surface. This record describes the implemented Phases 1–4 on desktop and phone, awaiting the user's visual approval. Refined spin choreography, final reveal design and revised reaction transitions in Phases 5–7 remain deferred.
 
-The active cascade is `public/game.css`, then `public/reactions.css`, then `public/spinner.css`; the playground adds `public/fx-lab.css`. Spinner overrides win. Geometry, materials, aura and particles are separate Canvas modules. The replacement adds no runtime dependencies or raster assets; existing reaction and guide-art provenance remains intact.
+The active cascade is `public/styles/game.css`, then `public/styles/reactions.css`, then `public/styles/spinner.css`; the playground adds `public/labs/fx-lab.css`. Spinner overrides win. Geometry, materials, aura and particles are separate Canvas modules. The replacement adds no runtime dependencies or raster assets; existing reaction and guide-art provenance remains intact.
 
 **Key Characteristics:**
 
@@ -199,7 +199,7 @@ Universe, identity and convergence use origin colors; aptitude, training and cat
 
 The implementation inherits the locally available Segoe UI/system sans-serif body stack; no font asset is loaded. Compact controls and metadata support the wheel instead of behaving like a display headline. The inherited system face on headings remains a typography craft limitation, not a prescribed display identity for future surfaces.
 
-The spinner category uses the heading role; the result below it uses the result role. On phones these reduce to 18px and 22px respectively. The navigation reduces to 11px and spin actions to 13px. Outcome names use 13px, with 12px tabular probabilities; the supplementary rarity label is 10px. The lab title is 19px and its wheel heading is 23px, reducing to 21px when stacked.
+The spinner category uses the heading role; the result below it uses the result role. On phones these reduce to 20px and 22px respectively. When a new wheel replaces the last one, its name enters enlarged in the phase color and settles over a colored underline while a ring leaves the rim (see docs/systems/PACING.md). The navigation reduces to 11px and spin actions to 13px. Outcome names use 13px, with 12px tabular probabilities; the supplementary rarity label is 10px. The lab title is 19px and its wheel heading is 23px, reducing to 21px when stacked.
 
 Canvas labels are bold white radial text with a dark outline. They occupy a logical radius of 252 in a 1000-unit square, flip upright on the left side, and use 25, 20 or 15 logical pixels according to sector arc. Arcs below 0.07 radians omit a face label; the full textual list and inspection preserve the name. Larger sectors allow up to three wrapped lines; narrow sectors truncate rather than resizing their angles.
 
@@ -211,7 +211,7 @@ The desktop wheel wrapper is `min(720px, calc(100svh - 285px), 100%)`; at widths
 
 The odds list has a 650px containing width and a 460px maximum scrolling height, reducing to 360px on phones. Journal content is limited to 850px. Existing collection, codex, paths and completed-character content retain their responsive grids under the new dark theme.
 
-The developer playground at `/public/fx-lab.html` is separate from normal Forge navigation. A maximum 1440px grid places the preview beside a 300px controls column, with a 36px gap and 32px padding. At 900px it stacks inside 750px with 24px padding; controls are limited to 520px. Its synthetic presets, forced outcomes and performance comparisons stay confined to that page. Static production builds exclude the playground HTML, CSS, script and test-reveal module; the server also refuses these resources when developer tools are disabled (the default in production).
+The developer playground at `/public/labs/fx-lab.html` is separate from normal Forge navigation. A maximum 1440px grid places the preview beside a 300px controls column, with a 36px gap and 32px padding. At 900px it stacks inside 750px with 24px padding; controls are limited to 520px. Its synthetic presets, forced outcomes and performance comparisons stay confined to that page. Static production builds exclude the playground HTML, CSS, script and test-reveal module; the server also refuses these resources when developer tools are disabled (the default in production).
 
 ## Elevation & Depth
 
@@ -277,19 +277,41 @@ Rendering stops when the document is hidden, the renderer is inactive, or its ca
 
 The playground shares the renderer but imports no game state. Equal synthetic sectors make each effect easy to inspect. Controls cover presets, quality, interior/exterior toggles, slow rotation, intensity, density, aura length, glow, forced test outcomes and performance comparison. Preview reveal is only a minimal test highlight/status. Its 2200ms test spin and forced outcomes do not establish final game choreography.
 
+### Background environments
+
+The **Scene** picker beside FX (saved per browser) puts an animated environment behind the whole game. **Black**, the original pure-black stage, stays the default. The environments are rendered by a WebGL2 engine in `src/ui/environment/` and share one standard of finish, so none looks cheaper than the others:
+
+- **Photo environments** (Neon city, Event horizon, Lava fields) use pictures supplied by the game’s owner, who confirmed the right to use them (21 December 2026). The masters are kept in `artwork/environments/`, and `scripts/assets/encode-environments.mjs` writes WebP delivery files at 1280, 1920, 2560 and full width, never wider than the master, so nothing is upscaled. Edge cannot encode AVIF, so none is shipped. An analysis shader derives a depth map and masks from each picture (signs, wet street, accretion disk, stars, lava, steam, clouds).
+- **Rendered environments** (Dragon’s vault, Solar system, Sakura shrine, Thunder peaks, Ember wastes) are raymarched on the GPU into a master texture at up to 3840 px: eroded terrain with soft shadows and aerial fog, a cavern of individually tilted gold coins lit by fire and a daylight shaft, a lake with mirrored reflections, and planets shaded as true lit spheres. The master is baked in strips, so no single frame stalls.
+
+Every frame adds independent animation layers on top of the master. Each layer can be switched off in the lab:
+
+- **Parallax:** depth-aware, from a slow camera drift and the mouse.
+- **Surface motion:** flow maps for lava, gas, steam and clouds; rotation of the accretion disk; water ripples.
+- **Effects:** sign flicker, holograms, lightning, firelight, flames, star and coin glints, a dragon’s eyes.
+- **GPU particles:** rain splashes, embers, lava bombs, ash, petals, fireflies, lanterns, dust, falling coins, sparks.
+- **Atmosphere:** rain, fog, mist, heat haze, cloud decks, smoke plumes, light shafts.
+- **Bloom and grade:** bloom, grain and vignette.
+
+Switching scenes dissolves between them over 1.4 s.
+
+The **FX** setting sets render scale, master resolution, particle count and frame-rate cap: Low 1280 px at 30 fps, Medium 1920 px at 30 fps, High 2560 px at 60 fps, Ultra 3840 px at 60 fps. Dynamic resolution lowers the render scale on slow GPUs. Shaders compile in parallel without freezing the page. Rendering pauses in hidden tabs, and reduced motion holds one still frame. Without WebGL2, the older Canvas 2D scenes in `src/ui/backdrop.js` and a slow pan over the photos stand in.
+
+To keep the wheel dominant, the middle of the screen is dimmed, a dark disc sits behind the wheel, and headings get a text shadow. Lightning strikes at most once every five seconds, with a soft flash and no strobe. The developer lab at `/public/labs/environment-lab.html` compares every environment, quality and layer side by side. It renders true 1080p, 1440p and 4K frames, cycles the transitions and benchmarks GPU time. Like the other labs, it is left out of the deployed build.
+
 ### Existing reaction cutaways and portraits
 
 Existing reactions retain their rough internet meme comedy and anime power-scaling variety: raw letterboxed frames, deadpan captions, exaggerated fried treatment, agenda framing, monochrome manga treatment and cinematic sequences. They temporarily take focus in a native dialog with Skip, Escape, focus restoration and optional sound. The media remains contained at 44–48dvh; the dialog is limited to 94dvh with reachable credits.
 
 Current cinematic playback transitions to its Canvas silhouette/aura at 2000ms after media starts and runs for at least 8000ms. Other durations come from each asset. These replace stale documentation values, not runtime behavior. Reaction aura colors remain their separate common gray, rare cyan, legendary gold and mythic violet scheme; do not confuse them with the ten spinner FX tiers. Reduced motion uses still posters without the animated Canvas sequence. Sound is opt-in with stored volume and mute preference.
 
-Local reaction studio imports preserve media aspect ratio, plain-text captions and provenance. User-provided media and licensed sources stay distinguishable in credits and `docs/REACTIONS.md`; duplicate media families do not earn extra rotation weight. Existing generated portraits remain distinct from the original guide illustration; unavailable saved images have an honest text status. No new artwork was generated for the spinner.
+Local reaction studio imports preserve media aspect ratio, plain-text captions and provenance. User-provided media and licensed sources stay distinguishable in credits and `docs/systems/REACTIONS.md`; duplicate media families do not earn extra rotation weight. Existing generated portraits remain distinct from the original guide illustration; unavailable saved images have an honest text status. No new artwork was generated for the spinner.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep the stage pure black and the saturated wheel dominant.
+- **Do** keep the saturated wheel dominant: black by default, and any chosen scene dimmed behind it.
 - **Do** preserve exact weighted sectors and a readable textual outcome list.
 - **Do** keep rarity energy local to each sector and distinguish rarity from character strength.
 - **Do** pause hidden or offscreen rendering, recycle particles and respect reduced motion.
