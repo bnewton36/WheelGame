@@ -115,6 +115,232 @@ Trigger: Always. Ruleset 2. Every character rolls a height band; some races run 
 | Towering (197–240 cm) | 9<br>×3 if (orc OR golem OR oni OR longarm OR longleg) | Always | towering | {"endurance":6,"agility":-4} |
 | Colossal (250–1200 cm) | 3<br>×25 if (giant OR ancient-giant) | NOT (human) | colossal | {"endurance":12,"agility":-10} |
 
+### Height [stature]
+
+Trigger: Always. Ruleset 8. Every character rolls a height from 3′11″ to 20 feet. Every height is equally likely; humans stop at 9 feet.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| 3′11″ (119–119 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′3″ (130–130 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′7″ (140–140 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′11″ (150–150 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′2″ (157–157 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′5″ (165–165 cm) | 1 | Always | — | {} |
+| 5′8″ (173–173 cm) | 1 | Always | — | {} |
+| 5′11″ (180–180 cm) | 1 | Always | — | {} |
+| 6′2″ (188–188 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′5″ (196–196 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′9″ (206–206 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′2″ (218–218 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 8′0″ (244–244 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 9′0″ (274–274 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′0″ (305–305 cm) | 1 | NOT (human) | colossal | {"endurance":12,"agility":-10} |
+| 12′0″ (366–366 cm) | 1 | NOT (human) | colossal | {"endurance":12,"agility":-10} |
+| 15′0″ (457–457 cm) | 1 | NOT (human) | colossal | {"endurance":12,"agility":-10} |
+| 20′0″ (610–610 cm) | 1 | NOT (human) | colossal | {"endurance":12,"agility":-10} |
+
+### Height [every-height]
+
+Trigger: Always. Ruleset 9. Every character rolls a height: any inch from 3′11″ to 20′0″, all equally likely.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| 3′11″ (119–119 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′0″ (122–122 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′1″ (124–124 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′2″ (127–127 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′3″ (130–130 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′4″ (132–132 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′5″ (135–135 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′6″ (137–137 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′7″ (140–140 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′8″ (142–142 cm) | 1 | Always | short-stature | {"agility":8,"endurance":-4} |
+| 4′9″ (145–145 cm) | 1 | Always | short-stature | {"agility":5} |
+| 4′10″ (147–147 cm) | 1 | Always | short-stature | {"agility":5} |
+| 4′11″ (150–150 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′0″ (152–152 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′1″ (155–155 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′2″ (157–157 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′3″ (160–160 cm) | 1 | Always | short-stature | {"agility":5} |
+| 5′4″ (163–163 cm) | 1 | Always | — | {} |
+| 5′5″ (165–165 cm) | 1 | Always | — | {} |
+| 5′6″ (168–168 cm) | 1 | Always | — | {} |
+| 5′7″ (170–170 cm) | 1 | Always | — | {} |
+| 5′8″ (173–173 cm) | 1 | Always | — | {} |
+| 5′9″ (175–175 cm) | 1 | Always | — | {} |
+| 5′10″ (178–178 cm) | 1 | Always | — | {} |
+| 5′11″ (180–180 cm) | 1 | Always | — | {} |
+| 6′0″ (183–183 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′1″ (185–185 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′2″ (188–188 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′3″ (191–191 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′4″ (193–193 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′5″ (196–196 cm) | 1 | Always | tall-stature | {"endurance":3} |
+| 6′6″ (198–198 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 6′7″ (201–201 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 6′8″ (203–203 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 6′9″ (206–206 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 6′10″ (208–208 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 6′11″ (211–211 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′0″ (213–213 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′1″ (216–216 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′2″ (218–218 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′3″ (221–221 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′4″ (224–224 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′5″ (226–226 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′6″ (229–229 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′7″ (231–231 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′8″ (234–234 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′9″ (236–236 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′10″ (239–239 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 7′11″ (241–241 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 8′0″ (244–244 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 8′1″ (246–246 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 8′2″ (249–249 cm) | 1 | Always | towering | {"endurance":6,"agility":-4} |
+| 8′3″ (251–251 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′4″ (254–254 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′5″ (257–257 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′6″ (259–259 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′7″ (262–262 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′8″ (264–264 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′9″ (267–267 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′10″ (269–269 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 8′11″ (272–272 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′0″ (274–274 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′1″ (277–277 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′2″ (279–279 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′3″ (282–282 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′4″ (284–284 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′5″ (287–287 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′6″ (290–290 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′7″ (292–292 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′8″ (295–295 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′9″ (297–297 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′10″ (300–300 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 9′11″ (302–302 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′0″ (305–305 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′1″ (307–307 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′2″ (310–310 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′3″ (312–312 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′4″ (315–315 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′5″ (318–318 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′6″ (320–320 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′7″ (323–323 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′8″ (325–325 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′9″ (328–328 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′10″ (330–330 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 10′11″ (333–333 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′0″ (335–335 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′1″ (338–338 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′2″ (340–340 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′3″ (343–343 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′4″ (345–345 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′5″ (348–348 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′6″ (351–351 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′7″ (353–353 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′8″ (356–356 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′9″ (358–358 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′10″ (361–361 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 11′11″ (363–363 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′0″ (366–366 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′1″ (368–368 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′2″ (371–371 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′3″ (373–373 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′4″ (376–376 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′5″ (378–378 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′6″ (381–381 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′7″ (384–384 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′8″ (386–386 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′9″ (389–389 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′10″ (391–391 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 12′11″ (394–394 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′0″ (396–396 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′1″ (399–399 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′2″ (401–401 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′3″ (404–404 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′4″ (406–406 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′5″ (409–409 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′6″ (411–411 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′7″ (414–414 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′8″ (417–417 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′9″ (419–419 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′10″ (422–422 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 13′11″ (424–424 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′0″ (427–427 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′1″ (429–429 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′2″ (432–432 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′3″ (434–434 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′4″ (437–437 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′5″ (439–439 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′6″ (442–442 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′7″ (445–445 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′8″ (447–447 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′9″ (450–450 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′10″ (452–452 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 14′11″ (455–455 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′0″ (457–457 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′1″ (460–460 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′2″ (462–462 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′3″ (465–465 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′4″ (467–467 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′5″ (470–470 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′6″ (472–472 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′7″ (475–475 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′8″ (478–478 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′9″ (480–480 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′10″ (483–483 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 15′11″ (485–485 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′0″ (488–488 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′1″ (490–490 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′2″ (493–493 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′3″ (495–495 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′4″ (498–498 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′5″ (500–500 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′6″ (503–503 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′7″ (505–505 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′8″ (508–508 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′9″ (511–511 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′10″ (513–513 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 16′11″ (516–516 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′0″ (518–518 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′1″ (521–521 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′2″ (523–523 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′3″ (526–526 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′4″ (528–528 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′5″ (531–531 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′6″ (533–533 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′7″ (536–536 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′8″ (538–538 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′9″ (541–541 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′10″ (544–544 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 17′11″ (546–546 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′0″ (549–549 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′1″ (551–551 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′2″ (554–554 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′3″ (556–556 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′4″ (559–559 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′5″ (561–561 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′6″ (564–564 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′7″ (566–566 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′8″ (569–569 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′9″ (572–572 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′10″ (574–574 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 18′11″ (577–577 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′0″ (579–579 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′1″ (582–582 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′2″ (584–584 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′3″ (587–587 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′4″ (589–589 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′5″ (592–592 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′6″ (594–594 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′7″ (597–597 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′8″ (599–599 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′9″ (602–602 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′10″ (605–605 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 19′11″ (607–607 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+| 20′0″ (610–610 cm) | 1 | Always | colossal | {"endurance":12,"agility":-10} |
+
 ### Background [background]
 
 Trigger: Always. Ruleset 2. Every character rolls a background. Your homeland shifts the odds.
@@ -131,6 +357,37 @@ Trigger: Always. Ruleset 2. Every character rolls a background. Your homeland sh
 | Escaped experiment | 4 | Always | experiment | {"endurance":8,"resistance":-6} |
 | Born under a curse | 3 | Always | curse-marked | {"resistance":-4} |
 | Child of prophecy | 2 | Always | prophesied | {"wisdom":5} |
+
+### Background [backstory]
+
+Trigger: Always. Ruleset 8. Every character rolls a background, and every background is equally likely.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Village upbringing | 1 | Always | humble-roots | {"endurance":6} |
+| Street survivor | 1 | Always | street-born | {"reflexes":8,"resistance":4} |
+| Scholar's household | 1 | Always | scholarly | {"iq":10} |
+| Noble house | 1 | Always | highborn | {"wisdom":3} |
+| Soldier's family | 1 | Always | military-family | {"battleIq":6} |
+| Orphaned young | 1 | Always | orphan | {"resistance":8} |
+| Raised at sea | 1 | Always | seafarer | {"agility":5} |
+| Escaped experiment | 1 | Always | experiment | {"endurance":8,"resistance":-6} |
+| Born under a curse | 1 | Always | curse-marked | {"resistance":-4} |
+| Child of prophecy | 1 | Always | prophesied | {"wisdom":5} |
+| Temple-raised | 1 | Always | temple-raised | Grew up on chores, chants and silence. |
+| Arena gladiator | 1 | Always | arena-raised | Learned to fight before learning to read. |
+| Travelling circus | 1 | Always | circus-raised | A new town every week, a new trick every night. |
+| Raised by assassins | 1 | Always | assassin-raised | Hide and seek was graded. |
+| Raised by beasts | 1 | Always | beast-raised | The pack taught everything except table manners. |
+| Fallen noble house | 1 | Always | highborn | The name survived. The money did not. |
+| Secret royal heir | 1 | Always | highborn | Someone hid them for a reason. |
+| Failed chosen one | 1 | Always | failed-hero | The prophecy came and went. They are still here. |
+| Reincarnated | 1 | Always | reincarnated | Remembers a life in a completely different world. |
+| Born in a prison | 1 | Always | prison-born | Freedom was a story the older inmates told. |
+| Child prodigy | 1 | Always | childhood-prodigy | Peaked early, or so everyone keeps saying. |
+| Child of a villain | 1 | Always | villain-born | The family name still empties a room. |
+| Raised by a forgotten god | 1 | Always | god-raised | Their guardian had no worshippers left, only time. |
+| No memory of it | 1 | Always | amnesiac | Woke up one day with a name and nothing else. |
 
 ### Innate potential [aptitude]
 
@@ -194,6 +451,25 @@ Trigger: Always. Ruleset 2. Every character rolls iq. It starts from the race's 
 | Sharp | 23<br>×1.6 if scholarly | Always | — | {"iq":12} |
 | Genius | 9<br>×2 if scholarly | Always | iq-genius | {"iq":25} |
 | Generational genius | 3<br>×2 if scholarly | Always | iq-genius | {"iq":40} |
+
+### IQ [intellect]
+
+Trigger: Always. Ruleset 8. Every character rolls an IQ from dumb as a rock to omniscient. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Dumb as a rock | 1 | Always | dim | The rock has a slight edge. |
+| Room temperature IQ | 1 | Always | dim | And it is a cold room. |
+| Below average IQ | 1 | Always | — | Gets there eventually. |
+| Average IQ | 1 | Always | — | Thinks like most people. |
+| Sharp | 1 | Always | — | Quick to notice, quick to learn. |
+| Genius | 1 | Always | iq-genius | Solves what experts cannot. |
+| Generational genius | 1 | Always | iq-genius | A mind that comes once in a generation. |
+| Superhuman intellect | 1 | Always | iq-genius | Past the limit of any mortal brain. |
+| Planetary mind | 1 | Always | iq-genius | Out-thinks an entire civilization at once. |
+| Universal intellect | 1 | Always | iq-genius | Holds the workings of a universe in mind. |
+| Outerversal IQ | 1 | Always | iq-genius | Reasons from outside space, time and logic. |
+| Omniscient | 1 | Always | iq-genius | Already knows. Everything. Always. |
 
 ### Battle IQ [battle-iq]
 
@@ -676,6 +952,32 @@ Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls 
 | Levels buildings | 9 | Always | — | {"power":15} |
 | Cracks mountains | 3 | Always | — | {"power":25} |
 
+### Strength [might]
+
+Trigger: Always. Ruleset 10, rolled after transformations. Every character rolls a strength from weak to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Weak | 1 | Always | — | Struggles with a full bucket. |
+| Average | 1 | Always | — | As strong as an ordinary person. |
+| Above average | 1 | Always | — | The one friends call on moving day. |
+| Street level | 1 | Always | — | Wins any fight on the block. |
+| Wall level | 1 | Always | — | Punches straight through brick. |
+| Building level | 1 | Always | — | Brings a building down with one blow. |
+| City level | 1 | Always | — | One strike flattens a city. |
+| Mountain level | 1 | Always | — | Splits mountains down the middle. |
+| Island level | 1 | Always | — | Sinks islands. |
+| Country level | 1 | Always | — | Wipes a country off the map. |
+| Continent level | 1 | Always | — | Breaks a continent apart. |
+| Moon level | 1 | Always | — | Shatters a moon. |
+| Planetary | 1 | Always | — | Destroys a planet in one hit. |
+| Star level | 1 | Always | — | Puts out stars by hand. |
+| Solar system level | 1 | Always | — | One blow clears an entire solar system. |
+| Galaxy level | 1 | Always | — | Tears galaxies apart. |
+| Multiversal | 1 | Always | — | Their punches land in every universe. |
+| Hyperversal | 1 | Always | — | Entire multiverses break in their hands. |
+| Boundless | 1 | Always | — | Beyond every concept of strength and size. |
+
 ### Speed [speed]
 
 Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls speed. It starts from the race's base stats; this roll moves it up or down.
@@ -688,6 +990,26 @@ Trigger: Always. Ruleset 3, rolled after transformations. Every character rolls 
 | Faster than the eye | 23 | Always | — | {"speed":7} |
 | Breaks the sound barrier | 9 | Always | — | {"speed":15} |
 | Outruns lightning | 3 | Always | — | {"speed":25} |
+
+### Speed [velocity]
+
+Trigger: Always. Ruleset 8, rolled after transformations. Every character rolls a speed from slow to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.
+
+| Outcome | Weight | Additional gate | Grants | Effect / limitation |
+|---|---:|---|---|---|
+| Slow | 1 | Always | — | Gets overtaken by a brisk walk. |
+| Normal | 1 | Always | — | Moves like an ordinary person. |
+| Athletic human | 1 | Always | — | As fast as a trained sprinter. |
+| Subsonic | 1 | Always | — | Beyond any human, still below the speed of sound. |
+| Transonic | 1 | Always | — | Right at the sound barrier. |
+| Supersonic | 1 | Always | — | Leaves their own sound behind. |
+| Relativistic | 1 | Always | — | A real fraction of light speed. Time bends around them. |
+| Light speed | 1 | Always | — | Moves exactly as fast as light. |
+| FTL | 1 | Always | — | Faster than light. Arrives before being seen. |
+| Infinite speed | 1 | Always | — | Crosses any distance in no time at all. |
+| Immeasurable | 1 | Always | — | Moves outside linear time; speed no longer applies. |
+| Omnipresent | 1 | Always | — | Already everywhere. Travel is unnecessary. |
+| Boundless | 1 | Always | — | Beyond every concept of motion and distance. |
 
 ### Fighting skills [fighting-skill]
 
@@ -878,7 +1200,7 @@ Trigger: 1+ transformation. Ruleset 2, rolled after transformations. Only charac
 
 ### What’s your power? [gift-1 to gift-5]
 
-One wheel per additional ability; see [the ability catalog](ABILITIES.md).
+One wheel per additional ability; see [the ability catalog](../systems/ABILITIES.md).
 
 ## Transformation graph
 

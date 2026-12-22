@@ -9,10 +9,10 @@ export const phaseForWheel=wheel=>wheel.form||wheel.id==='ultimate'?'awakenings'
 /** Progress stage shown above the wheel. Ruleset 2 adds Identity and Limits. */
 export const STAGES={1:[['origin','Origin'],['training','Training'],['powers','Powers'],['awakenings','Awakenings']],
  2:[['origin','Origin'],['identity','Identity'],['powers','Powers'],['awakenings','Awakenings'],['limits','Limits']]};
-STAGES[3]=STAGES[4]=STAGES[5]=STAGES[6]=STAGES[7]=STAGES[2];
+STAGES[3]=STAGES[4]=STAGES[5]=STAGES[6]=STAGES[7]=STAGES[8]=STAGES[9]=STAGES[10]=STAGES[2];
 export function stageForWheel(wheel,creation=1){
  if(creation<2)return phaseForWheel(wheel);
- if(wheel.form||wheel.id==='ultimate'||(wheel.since>=3&&wheel.group!=='origin'))return 'awakenings';
+ if(wheel.form||wheel.id==='ultimate'||(wheel.since>=3&&wheel.late))return 'awakenings';
  if(wheel.group==='limitation')return 'limits';
  if(['universe','identity','convergence'].includes(wheel.id)||wheel.group==='origin')return 'origin';
  if(['aptitude','training','catalyst'].includes(wheel.id)||['attribute','identity'].includes(wheel.group))return 'identity';

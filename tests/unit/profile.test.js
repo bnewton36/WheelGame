@@ -2,9 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createCharacter,generate,nextWheel,applyChoice,roll,replayCharacter,validateCatalog,rate,effectiveWeight,rangeValue,
- streamsFor,profileSummary,matches,portraitPrompt,CREATION} from '../src/engine.js';
-import {reactionHistory} from '../src/build-context.js';
-import {chooseCommentary,validateCommentary} from '../src/commentary.js';
+ streamsFor,profileSummary,matches,portraitPrompt,CREATION} from '../../src/core/engine.js';
+import {beginLife,nextJourneyWheel,applyJourneyChoice} from '../../src/journey/journey.js';
+import {eligibilityNote} from '../../src/ui/forge-view.js';
+import {stageForWheel} from '../../src/wheel/wheel-geometry.js';
+import {reactionHistory} from '../../src/core/build-context.js';
+import {chooseCommentary,validateCommentary} from '../../src/commentary/commentary.js';
 
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
 const library=JSON.parse(await readFile('public/commentary/lines.json','utf8'));
@@ -21,8 +24,8 @@ function ruleTags(rule={},out=new Set()){
 test('the catalog validates and every new wheel is a ruleset 2 profile wheel with its own random stream',()=>{
  assert.deepEqual(validateCatalog(catalog),[]);
  assert.ok(profileIds.size>=25);
- for(const w of catalog.wheels.filter(w=>w.since>1)){assert.equal(w.stream,({3:'extra',4:'magnitude',5:'gifts'})[w.since]??'profile',w.id);assert.ok(w.slot||w.gift,w.id);assert.ok(w.note,w.id);}
- assert.equal(CREATION,7);
+ for(const w of catalog.wheels.filter(w=>w.since>1)){assert.equal(w.stream,['velocity','might'].includes(w.id)?'extra':({3:'extra',4:'magnitude',5:'gifts'})[w.since]??'profile',w.id);assert.ok(w.slot||w.gift,w.id);assert.ok(w.note,w.id);}
+ assert.equal(CREATION,10);
 });
 
 test('profile wheels before transformations cannot change any original gate or stat',()=>{
@@ -52,7 +55,7 @@ test('records without a ruleset replay on the original sequence; full profiles r
  assert.ok(classic.history.every(h=>!profileIds.has(h.wheelId)));
  assert.deepEqual(replayCharacter(catalog,classic).history,classic.history);
  const full=generate(catalog,{seed:'modern'});
- assert.equal(full.selections.creation,7);
+ assert.equal(full.selections.creation,10);
  const again=replayCharacter(catalog,JSON.parse(JSON.stringify(full)));
  assert.deepEqual(again.profile,full.profile);assert.deepEqual(again.stats,full.stats);
  // A full-profile history cannot be replayed as a classic record, and vice versa.
@@ -220,4 +223,75 @@ test('ruleset 7 gives every eligible option of a feature wheel the same chance; 
  let s6=createCharacter(catalog,{seed:'e6',creation:6}),seen=false;
  for(let i=0;i<80&&!s6.complete;i++){const wheel=nextWheel(catalog,s6);if(!wheel)break;if(wheel.id==='iq'){seen=true;assert.ok(new Set(wheel.options.map(o=>o.weight)).size>1);}s6=applyChoice(catalog,s6,wheel,wheel.options[0].id);}
  assert.ok(seen);
+});
+
+test('ruleset 8 offers the longer height, background, IQ and speed wheels, and only replaces those four',()=>{
+ const names=id=>catalog.wheels.find(w=>w.id===id).options.map(o=>o.name);
+ const height=catalog.wheels.find(w=>w.id==='stature').options;
+ assert.equal(height[0].name,'3′11″');assert.equal(height.at(-1).name,'20′0″');
+ for(const o of height){const [ft,inch]=o.name.match(/\d+/g).map(Number);assert.equal(o.range[0],Math.round((ft*12+inch)*2.54));assert.equal(o.range[1],o.range[0]);}
+ assert.equal(names('intellect')[0],'Dumb as a rock');assert.deepEqual(names('intellect').slice(-2),['Outerversal IQ','Omniscient']);
+ assert.deepEqual(names('velocity'),['Slow','Normal','Athletic human','Subsonic','Transonic','Supersonic','Relativistic','Light speed','FTL','Infinite speed','Immeasurable','Omnipresent','Boundless']);
+ assert.ok(names('backstory').length>=2*names('background').length);
+ for(const id of ['intellect','velocity']){const d=catalog.wheels.find(w=>w.id===id).options.map(o=>Object.values(o.bonus)[0]??0);assert.deepEqual(d,[...d].sort((a,b)=>a-b));}
+ const swap={stature:'height',backstory:'background',intellect:'iq',velocity:'speed'},seen=new Set();
+ for(let i=0;i<400;i++){
+  const seed='eight-'+i,eight=generate(catalog,{seed,creation:8}),seven=generate(catalog,{seed,creation:7});
+  for(const h of eight.history)seen.add(h.wheelId+':'+h.optionId);
+  for(const old of Object.values(swap)){assert.ok(!eight.history.some(h=>h.wheelId===old));assert.equal(seven.history.filter(h=>h.wheelId===old).length,1);}
+  // Same wheel order up to the first wheel whose gate can depend on the new results.
+  const order=s=>s.history.slice(0,8).map(h=>swap[h.wheelId]??h.wheelId);assert.deepEqual(order(eight),order(seven),seed);
+  if(eight.tags.includes('human'))assert.ok(eight.profile.heightValue<=274,seed);
+  assert.deepEqual(replayCharacter(catalog,JSON.parse(JSON.stringify(eight))).stats,eight.stats);
+ }
+ for(const id of Object.keys(swap))for(const o of catalog.wheels.find(w=>w.id===id).options)assert.ok(seen.has(id+':'+o.id),id+':'+o.id+' never rolled');
+ assert.equal(stageForWheel(catalog.wheels.find(w=>w.id==='intellect'),8),'identity');
+});
+
+test('ruleset 9 offers every inch from 3′11″ to 20′0″ to every character, and changes only the height wheel',()=>{
+ const wheel=catalog.wheels.find(w=>w.id==='every-height');
+ assert.deepEqual(wheel.options.map(o=>o.name),Array.from({length:194},(_,i)=>`${Math.floor((47+i)/12)}′${(47+i)%12}″`));
+ assert.equal(new Set(wheel.options.map(o=>o.range[0])).size,194);
+ for(const race of catalog.races){
+  let s=createCharacter(catalog,{race:race.id,creation:9});
+  while(nextWheel(catalog,s).id!=='every-height'){const w=nextWheel(catalog,s);s=applyChoice(catalog,s,w,w.options[0].id);}
+  const {options}=nextWheel(catalog,s);assert.equal(options.length,194,race.id);assert.ok(options.every(o=>o.weight===1));
+ }
+ for(let i=0;i<150;i++){
+  const seed='nine-'+i,nine=generate(catalog,{seed,creation:9}),eight=generate(catalog,{seed,creation:8});
+  assert.equal(nine.history.filter(h=>h.wheelId==='every-height').length,1);assert.ok(!nine.history.some(h=>['height','stature'].includes(h.wheelId)));
+  const same=s=>s.history.slice(0,8).filter(h=>!['stature','every-height'].includes(h.wheelId)).map(h=>h.wheelId+':'+h.optionId);
+  assert.deepEqual(same(nine),same(eight),seed);
+  assert.deepEqual(replayCharacter(catalog,JSON.parse(JSON.stringify(nine))).stats,nine.stats);
+ }
+});
+
+test('ruleset 10 runs strength from Weak to Boundless, evenly, and changes only that wheel',()=>{
+ const wheel=catalog.wheels.find(w=>w.id==='might'),seen=new Set();
+ assert.deepEqual(wheel.options.map(o=>o.name),['Weak','Average','Above average','Street level','Wall level','Building level','City level','Mountain level','Island level','Country level','Continent level',
+  'Moon level','Planetary','Star level','Solar system level','Galaxy level','Multiversal','Hyperversal','Boundless']);
+ const deltas=wheel.options.map(o=>o.bonus.power??0);assert.ok(deltas.every((d,i)=>!i||d>deltas[i-1]));assert.ok(wheel.options.every(o=>o.weight===1)&&wheel.even);
+ for(let i=0;i<400;i++){
+  const seed='ten-'+i,ten=generate(catalog,{seed}),nine=generate(catalog,{seed,creation:9}),rolls=s=>s.history.filter(h=>!['strength','might'].includes(h.wheelId)).map(h=>h.wheelId+':'+h.optionId);
+  assert.deepEqual(rolls(ten),rolls(nine),seed);assert.equal(ten.history.filter(h=>h.wheelId==='might').length,1);assert.ok(!ten.history.some(h=>h.wheelId==='strength'));
+  assert.equal(nine.history.filter(h=>h.wheelId==='strength').length,1);seen.add(ten.profile.power);
+  assert.deepEqual(replayCharacter(catalog,JSON.parse(JSON.stringify(ten))).stats,ten.stats);
+ }
+ assert.equal(seen.size,19);
+});
+
+test('studying on the journey reopens the IQ wheel of the character’s own ruleset',()=>{
+ for(const [creation,last] of [[7,'beyond'],[8,'omniscient']]){
+  const life=beginLife(catalog,generate(catalog,{seed:'study',creation}));life.life.queue=['study'];
+  const wheel=nextJourneyWheel(catalog,life);assert.equal(wheel.options.at(-1).id,last);
+  assert.equal(applyJourneyChoice(catalog,life,wheel,last).profile.iq,last);
+ }
+});
+
+test('the odds note never claims shifted odds on an equal-odds wheel',()=>{
+ for(const creation of [6,7]){
+  let s=createCharacter(catalog,{creation,race:'db-earthling'});
+  while(nextWheel(catalog,s).id!=='background'){const w=nextWheel(catalog,s);s=applyChoice(catalog,s,w,w.id==='kingdom'?'ninefold':w.options[0].id);}
+  assert.equal(eligibilityNote(catalog,s,nextWheel(catalog,s)).includes('makes Noble house 2× as likely'),creation===6);
+ }
 });

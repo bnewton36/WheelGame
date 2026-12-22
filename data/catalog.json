@@ -5362,6 +5362,7 @@
       "id": "height",
       "name": "Height",
       "since": 2,
+      "until": 7,
       "stream": "profile",
       "group": "origin",
       "slot": "height",
@@ -5550,9 +5551,4233 @@
       "even": true
     },
     {
+      "id": "stature",
+      "name": "Height",
+      "since": 8,
+      "until": 8,
+      "stream": "profile",
+      "group": "origin",
+      "slot": "height",
+      "reactionCategory": "origin",
+      "requires": {},
+      "unit": "cm",
+      "note": "Every character rolls a height from 3′11″ to 20 feet. Every height is equally likely; humans stop at 9 feet.",
+      "options": [
+        {
+          "id": "ft-3-11",
+          "name": "3′11″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            119,
+            119
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-3",
+          "name": "4′3″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            130,
+            130
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-7",
+          "name": "4′7″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            140,
+            140
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-11",
+          "name": "4′11″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            150,
+            150
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-2",
+          "name": "5′2″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            157,
+            157
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-5",
+          "name": "5′5″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            165,
+            165
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-8",
+          "name": "5′8″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            173,
+            173
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-11",
+          "name": "5′11″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            180,
+            180
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-2",
+          "name": "6′2″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            188,
+            188
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-5",
+          "name": "6′5″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            196,
+            196
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-9",
+          "name": "6′9″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            206,
+            206
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-2",
+          "name": "7′2″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            218,
+            218
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-0",
+          "name": "8′0″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            244,
+            244
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-0",
+          "name": "9′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            274,
+            274
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-0",
+          "name": "10′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            305,
+            305
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-0",
+          "name": "12′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            366,
+            366
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-0",
+          "name": "15′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            457,
+            457
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-20-0",
+          "name": "20′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {
+            "not": {
+              "tags": [
+                "human"
+              ]
+            }
+          },
+          "range": [
+            610,
+            610
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        }
+      ],
+      "even": true
+    },
+    {
+      "id": "every-height",
+      "name": "Height",
+      "since": 9,
+      "stream": "profile",
+      "group": "origin",
+      "slot": "height",
+      "reactionCategory": "origin",
+      "requires": {},
+      "unit": "cm",
+      "note": "Every character rolls a height: any inch from 3′11″ to 20′0″, all equally likely.",
+      "options": [
+        {
+          "id": "ft-3-11",
+          "name": "3′11″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            119,
+            119
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-0",
+          "name": "4′0″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            122,
+            122
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-1",
+          "name": "4′1″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            124,
+            124
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-2",
+          "name": "4′2″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            127,
+            127
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-3",
+          "name": "4′3″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            130,
+            130
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-4",
+          "name": "4′4″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            132,
+            132
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-5",
+          "name": "4′5″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            135,
+            135
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-6",
+          "name": "4′6″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            137,
+            137
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-7",
+          "name": "4′7″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            140,
+            140
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-8",
+          "name": "4′8″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 8,
+            "endurance": -4
+          },
+          "requires": {},
+          "range": [
+            142,
+            142
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-9",
+          "name": "4′9″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            145,
+            145
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-10",
+          "name": "4′10″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            147,
+            147
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-4-11",
+          "name": "4′11″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            150,
+            150
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-0",
+          "name": "5′0″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            152,
+            152
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-1",
+          "name": "5′1″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            155,
+            155
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-2",
+          "name": "5′2″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            157,
+            157
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-3",
+          "name": "5′3″",
+          "weight": 1,
+          "tags": [
+            "short-stature"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "range": [
+            160,
+            160
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-4",
+          "name": "5′4″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            163,
+            163
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-5",
+          "name": "5′5″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            165,
+            165
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-6",
+          "name": "5′6″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            168,
+            168
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-7",
+          "name": "5′7″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            170,
+            170
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-8",
+          "name": "5′8″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            173,
+            173
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-9",
+          "name": "5′9″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            175,
+            175
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-10",
+          "name": "5′10″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            178,
+            178
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-5-11",
+          "name": "5′11″",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "range": [
+            180,
+            180
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-0",
+          "name": "6′0″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            183,
+            183
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-1",
+          "name": "6′1″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            185,
+            185
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-2",
+          "name": "6′2″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            188,
+            188
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-3",
+          "name": "6′3″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            191,
+            191
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-4",
+          "name": "6′4″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            193,
+            193
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-5",
+          "name": "6′5″",
+          "weight": 1,
+          "tags": [
+            "tall-stature"
+          ],
+          "bonus": {
+            "endurance": 3
+          },
+          "requires": {},
+          "range": [
+            196,
+            196
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-6",
+          "name": "6′6″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            198,
+            198
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-7",
+          "name": "6′7″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            201,
+            201
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-8",
+          "name": "6′8″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            203,
+            203
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-9",
+          "name": "6′9″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            206,
+            206
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-10",
+          "name": "6′10″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            208,
+            208
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-6-11",
+          "name": "6′11″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            211,
+            211
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-0",
+          "name": "7′0″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            213,
+            213
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-1",
+          "name": "7′1″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            216,
+            216
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-2",
+          "name": "7′2″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            218,
+            218
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-3",
+          "name": "7′3″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            221,
+            221
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-4",
+          "name": "7′4″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            224,
+            224
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-5",
+          "name": "7′5″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            226,
+            226
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-6",
+          "name": "7′6″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            229,
+            229
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-7",
+          "name": "7′7″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            231,
+            231
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-8",
+          "name": "7′8″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            234,
+            234
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-9",
+          "name": "7′9″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            236,
+            236
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-10",
+          "name": "7′10″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            239,
+            239
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-7-11",
+          "name": "7′11″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            241,
+            241
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-0",
+          "name": "8′0″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            244,
+            244
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-1",
+          "name": "8′1″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            246,
+            246
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-2",
+          "name": "8′2″",
+          "weight": 1,
+          "tags": [
+            "towering"
+          ],
+          "bonus": {
+            "endurance": 6,
+            "agility": -4
+          },
+          "requires": {},
+          "range": [
+            249,
+            249
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-3",
+          "name": "8′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            251,
+            251
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-4",
+          "name": "8′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            254,
+            254
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-5",
+          "name": "8′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            257,
+            257
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-6",
+          "name": "8′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            259,
+            259
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-7",
+          "name": "8′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            262,
+            262
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-8",
+          "name": "8′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            264,
+            264
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-9",
+          "name": "8′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            267,
+            267
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-10",
+          "name": "8′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            269,
+            269
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-8-11",
+          "name": "8′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            272,
+            272
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-0",
+          "name": "9′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            274,
+            274
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-1",
+          "name": "9′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            277,
+            277
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-2",
+          "name": "9′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            279,
+            279
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-3",
+          "name": "9′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            282,
+            282
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-4",
+          "name": "9′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            284,
+            284
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-5",
+          "name": "9′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            287,
+            287
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-6",
+          "name": "9′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            290,
+            290
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-7",
+          "name": "9′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            292,
+            292
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-8",
+          "name": "9′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            295,
+            295
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-9",
+          "name": "9′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            297,
+            297
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-10",
+          "name": "9′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            300,
+            300
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-9-11",
+          "name": "9′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            302,
+            302
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-0",
+          "name": "10′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            305,
+            305
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-1",
+          "name": "10′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            307,
+            307
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-2",
+          "name": "10′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            310,
+            310
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-3",
+          "name": "10′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            312,
+            312
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-4",
+          "name": "10′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            315,
+            315
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-5",
+          "name": "10′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            318,
+            318
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-6",
+          "name": "10′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            320,
+            320
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-7",
+          "name": "10′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            323,
+            323
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-8",
+          "name": "10′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            325,
+            325
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-9",
+          "name": "10′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            328,
+            328
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-10",
+          "name": "10′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            330,
+            330
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-10-11",
+          "name": "10′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            333,
+            333
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-0",
+          "name": "11′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            335,
+            335
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-1",
+          "name": "11′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            338,
+            338
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-2",
+          "name": "11′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            340,
+            340
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-3",
+          "name": "11′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            343,
+            343
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-4",
+          "name": "11′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            345,
+            345
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-5",
+          "name": "11′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            348,
+            348
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-6",
+          "name": "11′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            351,
+            351
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-7",
+          "name": "11′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            353,
+            353
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-8",
+          "name": "11′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            356,
+            356
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-9",
+          "name": "11′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            358,
+            358
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-10",
+          "name": "11′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            361,
+            361
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-11-11",
+          "name": "11′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            363,
+            363
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-0",
+          "name": "12′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            366,
+            366
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-1",
+          "name": "12′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            368,
+            368
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-2",
+          "name": "12′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            371,
+            371
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-3",
+          "name": "12′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            373,
+            373
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-4",
+          "name": "12′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            376,
+            376
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-5",
+          "name": "12′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            378,
+            378
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-6",
+          "name": "12′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            381,
+            381
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-7",
+          "name": "12′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            384,
+            384
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-8",
+          "name": "12′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            386,
+            386
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-9",
+          "name": "12′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            389,
+            389
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-10",
+          "name": "12′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            391,
+            391
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-12-11",
+          "name": "12′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            394,
+            394
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-0",
+          "name": "13′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            396,
+            396
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-1",
+          "name": "13′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            399,
+            399
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-2",
+          "name": "13′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            401,
+            401
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-3",
+          "name": "13′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            404,
+            404
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-4",
+          "name": "13′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            406,
+            406
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-5",
+          "name": "13′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            409,
+            409
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-6",
+          "name": "13′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            411,
+            411
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-7",
+          "name": "13′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            414,
+            414
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-8",
+          "name": "13′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            417,
+            417
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-9",
+          "name": "13′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            419,
+            419
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-10",
+          "name": "13′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            422,
+            422
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-13-11",
+          "name": "13′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            424,
+            424
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-0",
+          "name": "14′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            427,
+            427
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-1",
+          "name": "14′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            429,
+            429
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-2",
+          "name": "14′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            432,
+            432
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-3",
+          "name": "14′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            434,
+            434
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-4",
+          "name": "14′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            437,
+            437
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-5",
+          "name": "14′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            439,
+            439
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-6",
+          "name": "14′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            442,
+            442
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-7",
+          "name": "14′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            445,
+            445
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-8",
+          "name": "14′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            447,
+            447
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-9",
+          "name": "14′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            450,
+            450
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-10",
+          "name": "14′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            452,
+            452
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-14-11",
+          "name": "14′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            455,
+            455
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-0",
+          "name": "15′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            457,
+            457
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-1",
+          "name": "15′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            460,
+            460
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-2",
+          "name": "15′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            462,
+            462
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-3",
+          "name": "15′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            465,
+            465
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-4",
+          "name": "15′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            467,
+            467
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-5",
+          "name": "15′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            470,
+            470
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-6",
+          "name": "15′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            472,
+            472
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-7",
+          "name": "15′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            475,
+            475
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-8",
+          "name": "15′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            478,
+            478
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-9",
+          "name": "15′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            480,
+            480
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-10",
+          "name": "15′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            483,
+            483
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-15-11",
+          "name": "15′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            485,
+            485
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-0",
+          "name": "16′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            488,
+            488
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-1",
+          "name": "16′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            490,
+            490
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-2",
+          "name": "16′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            493,
+            493
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-3",
+          "name": "16′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            495,
+            495
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-4",
+          "name": "16′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            498,
+            498
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-5",
+          "name": "16′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            500,
+            500
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-6",
+          "name": "16′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            503,
+            503
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-7",
+          "name": "16′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            505,
+            505
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-8",
+          "name": "16′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            508,
+            508
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-9",
+          "name": "16′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            511,
+            511
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-10",
+          "name": "16′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            513,
+            513
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-16-11",
+          "name": "16′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            516,
+            516
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-0",
+          "name": "17′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            518,
+            518
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-1",
+          "name": "17′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            521,
+            521
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-2",
+          "name": "17′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            523,
+            523
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-3",
+          "name": "17′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            526,
+            526
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-4",
+          "name": "17′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            528,
+            528
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-5",
+          "name": "17′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            531,
+            531
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-6",
+          "name": "17′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            533,
+            533
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-7",
+          "name": "17′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            536,
+            536
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-8",
+          "name": "17′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            538,
+            538
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-9",
+          "name": "17′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            541,
+            541
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-10",
+          "name": "17′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            544,
+            544
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-17-11",
+          "name": "17′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            546,
+            546
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-0",
+          "name": "18′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            549,
+            549
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-1",
+          "name": "18′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            551,
+            551
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-2",
+          "name": "18′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            554,
+            554
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-3",
+          "name": "18′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            556,
+            556
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-4",
+          "name": "18′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            559,
+            559
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-5",
+          "name": "18′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            561,
+            561
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-6",
+          "name": "18′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            564,
+            564
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-7",
+          "name": "18′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            566,
+            566
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-8",
+          "name": "18′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            569,
+            569
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-9",
+          "name": "18′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            572,
+            572
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-10",
+          "name": "18′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            574,
+            574
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-18-11",
+          "name": "18′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            577,
+            577
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-0",
+          "name": "19′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            579,
+            579
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-1",
+          "name": "19′1″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            582,
+            582
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-2",
+          "name": "19′2″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            584,
+            584
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-3",
+          "name": "19′3″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            587,
+            587
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-4",
+          "name": "19′4″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            589,
+            589
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-5",
+          "name": "19′5″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            592,
+            592
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-6",
+          "name": "19′6″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            594,
+            594
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-7",
+          "name": "19′7″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            597,
+            597
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-8",
+          "name": "19′8″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            599,
+            599
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-9",
+          "name": "19′9″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            602,
+            602
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-10",
+          "name": "19′10″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            605,
+            605
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-19-11",
+          "name": "19′11″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            607,
+            607
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "ft-20-0",
+          "name": "20′0″",
+          "weight": 1,
+          "tags": [
+            "colossal"
+          ],
+          "bonus": {
+            "endurance": 12,
+            "agility": -10
+          },
+          "requires": {},
+          "range": [
+            610,
+            610
+          ],
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        }
+      ],
+      "even": true
+    },
+    {
       "id": "background",
       "name": "Background",
       "since": 2,
+      "until": 7,
       "stream": "profile",
       "group": "origin",
       "slot": "background",
@@ -5775,6 +10000,386 @@
           },
           "requires": {},
           "description": "",
+          "appearance": ""
+        }
+      ],
+      "even": true
+    },
+    {
+      "id": "backstory",
+      "name": "Background",
+      "since": 8,
+      "stream": "profile",
+      "group": "origin",
+      "slot": "background",
+      "reactionCategory": "origin",
+      "requires": {},
+      "note": "Every character rolls a background, and every background is equally likely.",
+      "options": [
+        {
+          "id": "village",
+          "name": "Village upbringing",
+          "weight": 1,
+          "tags": [
+            "humble-roots"
+          ],
+          "bonus": {
+            "endurance": 6
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "street",
+          "name": "Street survivor",
+          "weight": 1,
+          "tags": [
+            "street-born"
+          ],
+          "bonus": {
+            "reflexes": 8,
+            "resistance": 4
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "scholar",
+          "name": "Scholar's household",
+          "weight": 1,
+          "tags": [
+            "scholarly"
+          ],
+          "bonus": {
+            "iq": 10
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "noble",
+          "name": "Noble house",
+          "weight": 1,
+          "tags": [
+            "highborn"
+          ],
+          "bonus": {
+            "wisdom": 3
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "soldier",
+          "name": "Soldier's family",
+          "weight": 1,
+          "tags": [
+            "military-family"
+          ],
+          "bonus": {
+            "battleIq": 6
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "orphan",
+          "name": "Orphaned young",
+          "weight": 1,
+          "tags": [
+            "orphan"
+          ],
+          "bonus": {
+            "resistance": 8
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "sea",
+          "name": "Raised at sea",
+          "weight": 1,
+          "tags": [
+            "seafarer"
+          ],
+          "bonus": {
+            "agility": 5
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "experiment",
+          "name": "Escaped experiment",
+          "weight": 1,
+          "tags": [
+            "experiment"
+          ],
+          "bonus": {
+            "endurance": 8,
+            "resistance": -6
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "curse-born",
+          "name": "Born under a curse",
+          "weight": 1,
+          "tags": [
+            "curse-marked"
+          ],
+          "bonus": {
+            "resistance": -4
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "prophecy",
+          "name": "Child of prophecy",
+          "weight": 1,
+          "tags": [
+            "prophesied"
+          ],
+          "bonus": {
+            "wisdom": 5
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "",
+          "appearance": ""
+        },
+        {
+          "id": "temple",
+          "name": "Temple-raised",
+          "weight": 1,
+          "tags": [
+            "temple-raised"
+          ],
+          "bonus": {
+            "wisdom": 6
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Grew up on chores, chants and silence.",
+          "appearance": ""
+        },
+        {
+          "id": "gladiator",
+          "name": "Arena gladiator",
+          "weight": 1,
+          "tags": [
+            "arena-raised"
+          ],
+          "bonus": {
+            "battleIq": 5,
+            "endurance": 3
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Learned to fight before learning to read.",
+          "appearance": ""
+        },
+        {
+          "id": "circus",
+          "name": "Travelling circus",
+          "weight": 1,
+          "tags": [
+            "circus-raised"
+          ],
+          "bonus": {
+            "agility": 7
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "A new town every week, a new trick every night.",
+          "appearance": ""
+        },
+        {
+          "id": "assassins",
+          "name": "Raised by assassins",
+          "weight": 1,
+          "tags": [
+            "assassin-raised"
+          ],
+          "bonus": {
+            "reflexes": 6
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Hide and seek was graded.",
+          "appearance": ""
+        },
+        {
+          "id": "beasts",
+          "name": "Raised by beasts",
+          "weight": 1,
+          "tags": [
+            "beast-raised"
+          ],
+          "bonus": {
+            "reflexes": 7,
+            "iq": -4
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "The pack taught everything except table manners.",
+          "appearance": ""
+        },
+        {
+          "id": "fallen-noble",
+          "name": "Fallen noble house",
+          "weight": 1,
+          "tags": [
+            "highborn"
+          ],
+          "bonus": {
+            "resistance": 5
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "The name survived. The money did not.",
+          "appearance": ""
+        },
+        {
+          "id": "secret-heir",
+          "name": "Secret royal heir",
+          "weight": 1,
+          "tags": [
+            "highborn"
+          ],
+          "bonus": {
+            "wisdom": 4
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Someone hid them for a reason.",
+          "appearance": ""
+        },
+        {
+          "id": "failed-hero",
+          "name": "Failed chosen one",
+          "weight": 1,
+          "tags": [
+            "failed-hero"
+          ],
+          "bonus": {
+            "resistance": 7
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "The prophecy came and went. They are still here.",
+          "appearance": ""
+        },
+        {
+          "id": "reincarnated",
+          "name": "Reincarnated",
+          "weight": 1,
+          "tags": [
+            "reincarnated"
+          ],
+          "bonus": {
+            "wisdom": 8
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Remembers a life in a completely different world.",
+          "appearance": ""
+        },
+        {
+          "id": "prison",
+          "name": "Born in a prison",
+          "weight": 1,
+          "tags": [
+            "prison-born"
+          ],
+          "bonus": {
+            "endurance": 4,
+            "resistance": 5
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Freedom was a story the older inmates told.",
+          "appearance": ""
+        },
+        {
+          "id": "prodigy",
+          "name": "Child prodigy",
+          "weight": 1,
+          "tags": [
+            "childhood-prodigy"
+          ],
+          "bonus": {
+            "iq": 8
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Peaked early, or so everyone keeps saying.",
+          "appearance": ""
+        },
+        {
+          "id": "villain-child",
+          "name": "Child of a villain",
+          "weight": 1,
+          "tags": [
+            "villain-born"
+          ],
+          "bonus": {
+            "battleIq": 5
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "The family name still empties a room.",
+          "appearance": ""
+        },
+        {
+          "id": "forgotten-god",
+          "name": "Raised by a forgotten god",
+          "weight": 1,
+          "tags": [
+            "god-raised"
+          ],
+          "bonus": {
+            "wisdom": 8,
+            "resistance": 3
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Their guardian had no worshippers left, only time.",
+          "appearance": ""
+        },
+        {
+          "id": "amnesia",
+          "name": "No memory of it",
+          "weight": 1,
+          "tags": [
+            "amnesiac"
+          ],
+          "bonus": {
+            "resistance": 4
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Woke up one day with a name and nothing else.",
           "appearance": ""
         }
       ],
@@ -6203,6 +10808,7 @@
       "id": "iq",
       "name": "IQ",
       "since": 2,
+      "until": 7,
       "stream": "profile",
       "group": "attribute",
       "slot": "iq",
@@ -6314,6 +10920,192 @@
             }
           ],
           "description": "",
+          "appearance": ""
+        }
+      ],
+      "even": true
+    },
+    {
+      "id": "intellect",
+      "name": "IQ",
+      "since": 8,
+      "stream": "profile",
+      "group": "attribute",
+      "slot": "iq",
+      "reactionCategory": "attribute",
+      "requires": {},
+      "note": "Every character rolls an IQ from dumb as a rock to omniscient. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.",
+      "options": [
+        {
+          "id": "rock",
+          "name": "Dumb as a rock",
+          "weight": 1,
+          "tags": [
+            "dim"
+          ],
+          "bonus": {
+            "iq": -35
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "The rock has a slight edge.",
+          "appearance": ""
+        },
+        {
+          "id": "abysmal",
+          "name": "Room temperature IQ",
+          "weight": 1,
+          "tags": [
+            "dim"
+          ],
+          "bonus": {
+            "iq": -25
+          },
+          "requires": {},
+          "odds": 0.9166666666666666,
+          "description": "And it is a cold room.",
+          "appearance": ""
+        },
+        {
+          "id": "low",
+          "name": "Below average IQ",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "iq": -10
+          },
+          "requires": {},
+          "odds": 0.8333333333333334,
+          "description": "Gets there eventually.",
+          "appearance": ""
+        },
+        {
+          "id": "average",
+          "name": "Average IQ",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "odds": 0.75,
+          "description": "Thinks like most people.",
+          "appearance": ""
+        },
+        {
+          "id": "high",
+          "name": "Sharp",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "iq": 10
+          },
+          "requires": {},
+          "odds": 0.6666666666666666,
+          "description": "Quick to notice, quick to learn.",
+          "appearance": ""
+        },
+        {
+          "id": "peak",
+          "name": "Genius",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 18
+          },
+          "requires": {},
+          "odds": 0.5833333333333334,
+          "description": "Solves what experts cannot.",
+          "appearance": ""
+        },
+        {
+          "id": "beyond",
+          "name": "Generational genius",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 26
+          },
+          "requires": {},
+          "odds": 0.5,
+          "description": "A mind that comes once in a generation.",
+          "appearance": ""
+        },
+        {
+          "id": "superhuman",
+          "name": "Superhuman intellect",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 34
+          },
+          "requires": {},
+          "odds": 0.4166666666666667,
+          "description": "Past the limit of any mortal brain.",
+          "appearance": ""
+        },
+        {
+          "id": "planetary",
+          "name": "Planetary mind",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 42
+          },
+          "requires": {},
+          "odds": 0.3333333333333333,
+          "description": "Out-thinks an entire civilization at once.",
+          "appearance": ""
+        },
+        {
+          "id": "universal",
+          "name": "Universal intellect",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 50
+          },
+          "requires": {},
+          "odds": 0.25,
+          "description": "Holds the workings of a universe in mind.",
+          "appearance": ""
+        },
+        {
+          "id": "outerversal",
+          "name": "Outerversal IQ",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 58
+          },
+          "requires": {},
+          "odds": 0.16666666666666666,
+          "description": "Reasons from outside space, time and logic.",
+          "appearance": ""
+        },
+        {
+          "id": "omniscient",
+          "name": "Omniscient",
+          "weight": 1,
+          "tags": [
+            "iq-genius"
+          ],
+          "bonus": {
+            "iq": 65
+          },
+          "requires": {},
+          "odds": 0.08333333333333333,
+          "description": "Already knows. Everything. Always.",
           "appearance": ""
         }
       ],
@@ -11175,6 +15967,267 @@
           "appearance": ""
         }
       ],
+      "until": 9,
+      "even": true
+    },
+    {
+      "id": "might",
+      "name": "Strength",
+      "since": 10,
+      "stream": "extra",
+      "group": "attribute",
+      "slot": "power",
+      "reactionCategory": "attribute",
+      "requires": {},
+      "late": true,
+      "note": "Every character rolls a strength from weak to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.",
+      "options": [
+        {
+          "id": "weak",
+          "name": "Weak",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": -15
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Struggles with a full bucket.",
+          "appearance": ""
+        },
+        {
+          "id": "ordinary",
+          "name": "Average",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "odds": 0.9473684210526315,
+          "description": "As strong as an ordinary person.",
+          "appearance": ""
+        },
+        {
+          "id": "above-average",
+          "name": "Above average",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 5
+          },
+          "requires": {},
+          "odds": 0.8947368421052632,
+          "description": "The one friends call on moving day.",
+          "appearance": ""
+        },
+        {
+          "id": "street",
+          "name": "Street level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 9
+          },
+          "requires": {},
+          "odds": 0.8421052631578947,
+          "description": "Wins any fight on the block.",
+          "appearance": ""
+        },
+        {
+          "id": "wall",
+          "name": "Wall level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 13
+          },
+          "requires": {},
+          "odds": 0.7894736842105263,
+          "description": "Punches straight through brick.",
+          "appearance": ""
+        },
+        {
+          "id": "building",
+          "name": "Building level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 17
+          },
+          "requires": {},
+          "odds": 0.7368421052631579,
+          "description": "Brings a building down with one blow.",
+          "appearance": ""
+        },
+        {
+          "id": "city",
+          "name": "City level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 21
+          },
+          "requires": {},
+          "odds": 0.6842105263157895,
+          "description": "One strike flattens a city.",
+          "appearance": ""
+        },
+        {
+          "id": "mountain",
+          "name": "Mountain level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 25
+          },
+          "requires": {},
+          "odds": 0.631578947368421,
+          "description": "Splits mountains down the middle.",
+          "appearance": ""
+        },
+        {
+          "id": "island",
+          "name": "Island level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 29
+          },
+          "requires": {},
+          "odds": 0.5789473684210527,
+          "description": "Sinks islands.",
+          "appearance": ""
+        },
+        {
+          "id": "country",
+          "name": "Country level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 33
+          },
+          "requires": {},
+          "odds": 0.5263157894736842,
+          "description": "Wipes a country off the map.",
+          "appearance": ""
+        },
+        {
+          "id": "continent",
+          "name": "Continent level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 37
+          },
+          "requires": {},
+          "odds": 0.47368421052631576,
+          "description": "Breaks a continent apart.",
+          "appearance": ""
+        },
+        {
+          "id": "moon",
+          "name": "Moon level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 41
+          },
+          "requires": {},
+          "odds": 0.42105263157894735,
+          "description": "Shatters a moon.",
+          "appearance": ""
+        },
+        {
+          "id": "planetary",
+          "name": "Planetary",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 45
+          },
+          "requires": {},
+          "odds": 0.3684210526315789,
+          "description": "Destroys a planet in one hit.",
+          "appearance": ""
+        },
+        {
+          "id": "star",
+          "name": "Star level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 49
+          },
+          "requires": {},
+          "odds": 0.3157894736842105,
+          "description": "Puts out stars by hand.",
+          "appearance": ""
+        },
+        {
+          "id": "solar-system",
+          "name": "Solar system level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 52
+          },
+          "requires": {},
+          "odds": 0.2631578947368421,
+          "description": "One blow clears an entire solar system.",
+          "appearance": ""
+        },
+        {
+          "id": "galaxy",
+          "name": "Galaxy level",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 55
+          },
+          "requires": {},
+          "odds": 0.21052631578947367,
+          "description": "Tears galaxies apart.",
+          "appearance": ""
+        },
+        {
+          "id": "multiversal",
+          "name": "Multiversal",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 58
+          },
+          "requires": {},
+          "odds": 0.15789473684210525,
+          "description": "Their punches land in every universe.",
+          "appearance": ""
+        },
+        {
+          "id": "hyperversal",
+          "name": "Hyperversal",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 62
+          },
+          "requires": {},
+          "odds": 0.10526315789473684,
+          "description": "Entire multiverses break in their hands.",
+          "appearance": ""
+        },
+        {
+          "id": "boundless",
+          "name": "Boundless",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "power": 65
+          },
+          "requires": {},
+          "odds": 0.05263157894736842,
+          "description": "Beyond every concept of strength and size.",
+          "appearance": ""
+        }
+      ],
       "even": true
     },
     {
@@ -11257,6 +16310,189 @@
           },
           "requires": {},
           "description": "",
+          "appearance": ""
+        }
+      ],
+      "until": 7,
+      "even": true
+    },
+    {
+      "id": "velocity",
+      "name": "Speed",
+      "since": 8,
+      "stream": "extra",
+      "group": "attribute",
+      "slot": "speed",
+      "reactionCategory": "attribute",
+      "requires": {},
+      "late": true,
+      "note": "Every character rolls a speed from slow to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.",
+      "options": [
+        {
+          "id": "slow",
+          "name": "Slow",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": -15
+          },
+          "requires": {},
+          "odds": 1,
+          "description": "Gets overtaken by a brisk walk.",
+          "appearance": ""
+        },
+        {
+          "id": "normal",
+          "name": "Normal",
+          "weight": 1,
+          "tags": [],
+          "bonus": {},
+          "requires": {},
+          "odds": 0.9230769230769231,
+          "description": "Moves like an ordinary person.",
+          "appearance": ""
+        },
+        {
+          "id": "athletic",
+          "name": "Athletic human",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 7
+          },
+          "requires": {},
+          "odds": 0.8461538461538461,
+          "description": "As fast as a trained sprinter.",
+          "appearance": ""
+        },
+        {
+          "id": "subsonic",
+          "name": "Subsonic",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 14
+          },
+          "requires": {},
+          "odds": 0.7692307692307693,
+          "description": "Beyond any human, still below the speed of sound.",
+          "appearance": ""
+        },
+        {
+          "id": "transonic",
+          "name": "Transonic",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 20
+          },
+          "requires": {},
+          "odds": 0.6923076923076923,
+          "description": "Right at the sound barrier.",
+          "appearance": ""
+        },
+        {
+          "id": "supersonic",
+          "name": "Supersonic",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 26
+          },
+          "requires": {},
+          "odds": 0.6153846153846154,
+          "description": "Leaves their own sound behind.",
+          "appearance": ""
+        },
+        {
+          "id": "relativistic",
+          "name": "Relativistic",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 32
+          },
+          "requires": {},
+          "odds": 0.5384615384615384,
+          "description": "A real fraction of light speed. Time bends around them.",
+          "appearance": ""
+        },
+        {
+          "id": "light",
+          "name": "Light speed",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 38
+          },
+          "requires": {},
+          "odds": 0.46153846153846156,
+          "description": "Moves exactly as fast as light.",
+          "appearance": ""
+        },
+        {
+          "id": "ftl",
+          "name": "FTL",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 44
+          },
+          "requires": {},
+          "odds": 0.38461538461538464,
+          "description": "Faster than light. Arrives before being seen.",
+          "appearance": ""
+        },
+        {
+          "id": "infinite",
+          "name": "Infinite speed",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 50
+          },
+          "requires": {},
+          "odds": 0.3076923076923077,
+          "description": "Crosses any distance in no time at all.",
+          "appearance": ""
+        },
+        {
+          "id": "immeasurable",
+          "name": "Immeasurable",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 55
+          },
+          "requires": {},
+          "odds": 0.23076923076923078,
+          "description": "Moves outside linear time; speed no longer applies.",
+          "appearance": ""
+        },
+        {
+          "id": "omnipresent",
+          "name": "Omnipresent",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 60
+          },
+          "requires": {},
+          "odds": 0.15384615384615385,
+          "description": "Already everywhere. Travel is unnecessary.",
+          "appearance": ""
+        },
+        {
+          "id": "boundless",
+          "name": "Boundless",
+          "weight": 1,
+          "tags": [],
+          "bonus": {
+            "speed": 65
+          },
+          "requires": {},
+          "odds": 0.07692307692307693,
+          "description": "Beyond every concept of motion and distance.",
           "appearance": ""
         }
       ],
@@ -50119,7 +55355,7 @@
       "frontier-born": "a frontier homeland",
       "sanctum-born": "a sanctum homeland",
       "port-born": "a port homeland",
-      "dim": "room-temperature IQ",
+      "dim": "a very low IQ",
       "zero-battle-iq": "zero battle IQ",
       "fragile-mind": "a fragile psyche"
     }

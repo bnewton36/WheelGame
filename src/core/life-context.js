@@ -1,12 +1,12 @@
 // Reaction, commentary and audio context for one journey roll. Read-only: nothing here consumes the journey's
-// random stream or changes an outcome. It reuses the creation metrics (src/build-context.js), so existing reaction
+// random stream or changes an outcome. It reuses the creation metrics (src/core/build-context.js), so existing reaction
 // and commentary rules work during the journey, and adds journey metrics:
 //   phase 'journey' · journeyWheel · storyline · storyEvents · storyPath (outcome ids so far) · storyPrevious
 //   tone (good/bad/neutral/chaos) · deed (the current action) · actions · wealth/renown and their change · ended
 // tags also carry live profile slots as `slot:option`; template values are in `lifeVars` ({partner}, {rival}, {org}, {quest}, {place}, {spell}, {side}, {biz}, {focus}).
 import {rate} from './engine.js';
 import {rarityFor,auraChange,reactionHistory,PROFILE_STATS} from './build-context.js';
-import {meterTier,beginLife,applyJourneyChoice,nextJourneyWheel} from './journey.js';
+import {meterTier,beginLife,applyJourneyChoice,nextJourneyWheel} from '../journey/journey.js';
 
 /** Traits that come from creation (race, bloodlines, synergies). Compute once per character. */
 export function creationTraits(catalog,character){
@@ -22,6 +22,7 @@ export function lifeSnapshot(catalog,prev,next,traits){
  const rating=rate(catalog,next),previous=rate(catalog,prev);
  const rolls=next.history.length+next.life.history.length;
  const rare=entry.probability<=.08,bad=entry.tone==='bad',story=entry.story??null;
+ const verdict=bad?(next.life.ended==='fallen'?-2:-1):entry.tone==='good'?(next.forms.length>prev.forms.length?2:1):0;
  const earlier=next.life.history.slice(0,-1),lastBad=[...earlier].reverse().find(h=>h.tone==='bad');
  const reused=wheel.reuse&&!wheel.reuse.startsWith('@')?wheel.reuse:null;
  const vars=Object.fromEntries(Object.entries(next.life.vars).map(([k,v])=>[k,v?.name??String(v)]));
@@ -29,7 +30,7 @@ export function lifeSnapshot(catalog,prev,next,traits){
  vars.partner??=next.life.items.filter(i=>i.kind==='relationship'&&i.bond&&i.active).at(-1)?.name;if(!vars.partner)delete vars.partner;
  const context={...traits,
   phase:'journey',journeyWheel:entry.wheelId,wheelId:reused??entry.wheelId,wheelName:entry.wheelName,wheelCategory:'journey',wheelGroup:story?'story':'journey',profileSlot:'',
-  probability:entry.probability,rarity:rarityFor(entry.probability),rare:Number(rare),bad:Number(bad),tone:entry.tone,
+  probability:entry.probability,rarity:rarityFor(entry.probability),rare:Number(rare),bad:Number(bad),verdict,value:0,tone:entry.tone,
   rareStreak:next.life.streak.rare,badStreak:next.life.streak.bad,rareCount:next.life.streak.rareCount,badCount:next.life.streak.badCount,priorBad:prev.life.streak.badCount,
   miss:0,misses:0,priorMisses:0,awakened:Number(next.forms.length>prev.forms.length),
   combat:rating.combat,previousCombat:previous.combat,combatGain:rating.combat-previous.combat,raw:rating.raw,potential:rating.potential,
@@ -37,7 +38,7 @@ export function lifeSnapshot(catalog,prev,next,traits){
   ...Object.fromEntries(PROFILE_STATS.map(k=>[k,rating.stats[k]??0])),
   powerControlGap:gap(rating),previousGap:gap(previous),forms:next.forms.length,families:rating.active.length,previousFamilies:previous.active.length,
   systems:catalog.affinities.filter(a=>next.tags.includes(a.id)).length,rolls,complete:1,pinned:0,
-  recovery:Number(!bad&&prev.life.streak.bad>=2),crossed80:Number(previous.combat<80&&rating.combat>=80),crossed90:Number(previous.combat<90&&rating.combat>=90),
+  recovery:Number(verdict>0&&prev.life.streak.bad>=2),crossed80:Number(previous.combat<80&&rating.combat>=80),crossed90:Number(previous.combat<90&&rating.combat>=90),
   newContradiction:0,newAura:Number((rating.stats.will??0)>=85&&(previous.stats.will??0)<85),newSynergy:0,
   glassCannon:Number((rating.stats.power??0)>=75&&(rating.stats.durability??0)<=35),strategic:Number((rating.stats.skill??0)>=85&&(rating.stats.control??0)>=75),
   storyTags:[],unexpectedStory:Number(rare&&!!story),
@@ -52,7 +53,7 @@ export function lifeSnapshot(catalog,prev,next,traits){
  context.tags=[...new Set([...next.tags,'journey',
   // Live profile slots as `slot:option` (weakness:directions), so lines can call back to creation traits.
   ...Object.entries(next.profile??{}).filter(([k,v])=>typeof v==='string'&&!k.endsWith('Value')).map(([k,v])=>`${k}:${v}`),`tone-${entry.tone}`,...(story?[`storyline-${story.id}`]:[]),
-  ...['rare','bad','recovery','newAura','glassCannon','strategic','unexpectedStory'].filter(k=>context[k]),...(context.combat>=80?['powerful']:[]),...(context.auraDelta<0?['negative-aura']:[])])];
+  ...(verdict>0?['good']:[]),...(verdict===-2?['awful']:[]),...['rare','bad','recovery','newAura','glassCannon','strategic','unexpectedStory'].filter(k=>context[k]),...(context.combat>=80?['powerful']:[]),...(context.auraDelta<0?['negative-aura']:[])])];
  return {state:next,entry,context};
 }
 

@@ -1,7 +1,7 @@
 // Personalized ability descriptions. Pure: shared by the browser, the Node server and the cloud worker.
 // Writers (AI or the procedural fallback) only interpret rolls. They receive a brief built from a replayed
 // character and return text; nothing here can change a roll, a stat, a tag or a probability.
-import {profileSummary} from './engine.js';
+import {profileSummary,slotOption} from '../core/engine.js';
 import {ABILITY_FLAVOR} from './ability-flavor.js';
 import {DISCIPLINE_FLAVOR} from './discipline-flavor.js';
 
@@ -30,7 +30,7 @@ export function abilityBrief(catalog,character,life=null){
  const state=life??character,race=catalog.races.find(r=>r.id===character.raceId);
  const profile=new Map(profileSummary(catalog,character).map(p=>[p.slot,p]));
  // The journey can re-roll profile slots, so the live profile wins over the creation history.
- const slot=name=>catalog.wheels.find(w=>w.slot===name&&w.options.some(o=>o.id===state.profile?.[name]))?.options.find(o=>o.id===state.profile[name]);
+ const slot=name=>slotOption(catalog,state,name);
  const levelWheel=catalog.wheels.find(w=>w.slot==='powerLevel'),masteryWheel=catalog.wheels.find(w=>w.slot==='powerMastery');
  const level=slot('powerLevel'),mastery=slot('powerMastery');
  const items=kind=>(life?.life.items??[]).filter(i=>i.active&&i.kind===kind).map(i=>i.name);

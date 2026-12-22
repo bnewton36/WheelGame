@@ -2,7 +2,7 @@
 
 Phase 3 of the Character Journey brief. New characters roll a full profile across about 29 new wheels: origin details, identity, physical and mental attributes, combat, passive and ultimate abilities, and limitations. The 24 wheels that every character gets are added to the original 9 or so, so a typical run is 30–43 rolls (median 34). Players can still choose **Classic** depth (about 9 rolls) in Origin settings.
 
-Content is in [data/profile-authoring.mjs](../data/profile-authoring.mjs). `npm run catalog` merges it into `data/catalog.json` and regenerates `docs/CONDITIONAL_MAP.md`, which lists every wheel, gate and odds shift.
+Content is in [data/authoring/profile-authoring.mjs](../../data/authoring/profile-authoring.mjs). `npm run catalog` merges it into `data/catalog.json` and regenerates `docs/reference/CONDITIONAL_MAP.md`, which lists every wheel, gate and odds shift.
 
 ## Rulesets and compatibility
 
@@ -11,7 +11,7 @@ Content is in [data/profile-authoring.mjs](../data/profile-authoring.mjs). `npm 
 
 ## Original odds and seeds are preserved
 
-- **Separate random stream.** Profile wheels (`stream: "profile"`) draw from their own seeded stream (`seededStreams(seed)`). The original wheels keep the main stream, so a seed gives the same original-wheel results in both rulesets. `tests/profile.test.js` checks this on 600 seeds.
+- **Separate random stream.** Profile wheels (`stream: "profile"`) draw from their own seeded stream (`seededStreams(seed)`). The original wheels keep the main stream, so a seed gives the same original-wheel results in both rulesets. `tests/unit/profile.test.js` checks this on 600 seeds.
 - **No side effects before transformations.** Profile wheels that roll before transformations change only the new stats, and they grant only tags that no original wheel, option, transformation or incompatibility rule checks. A test enforces this.
 - **Late wheels.** Ultimate ability and the limitations are `late: true`. They roll after every transformation and may change any stat. Once a late wheel has rolled, no further transformation wheels open.
 - **Original weights unchanged.** No original wheel's weights were changed.
@@ -57,7 +57,7 @@ Conditional options include:
 - Scholar needs a scholarly background or IQ ≥ 60.
 - Tactician needs battle IQ ≥ 55.
 - The weapon list depends on the fighting style.
-- Ancient age and colossal height exclude humans.
+- Ancient age excludes humans. So does colossal height, up to ruleset 8.
 - Seawater weakness needs a Devil Fruit; sunlight weakness needs a vampire or demon.
 
 ## Data format
@@ -108,6 +108,29 @@ Rules gain two operators:
 ## Ruleset 3
 
 New characters also roll **Strength**, **Speed** and **Fighting skills**, and unarmed characters roll **Weapon** (how they fight without one). These are late wheels on their own `extra` random stream. Saved ruleset 1 and 2 characters replay unchanged, and a seed keeps its results on every wheel before the late ones.
+
+## Ruleset 8: longer Height, Background, IQ and Speed
+
+New characters get a longer version of four wheels. Every eligible option on them is equally likely.
+
+| Wheel | Replaces | Outcomes |
+|---|---|---|
+| `stature` | `height` | 18 exact heights from 3′11″ to 20′0″, stored in cm. Humans stop at 9′0″. |
+| `backstory` | `background` | 24: the original 10 plus 14 new ones |
+| `intellect` | `iq` | 12 tiers from Dumb as a rock to Omniscient |
+| `velocity` | `speed` | 13 tiers from Slow to Boundless |
+
+- The old wheels have `until: 7`, so characters from rulesets 1–7 replay unchanged.
+- The new wheels keep the old slots (`height`, `background`, `iq`, `speed`). Use `slotWheel` and `slotOption` from the engine to read a slot; they pick the wheel for the character's own ruleset. The journey's Study action uses them to reopen the right IQ wheel.
+- `odds` on these options only sets effects and reactions. It keeps a thin slice on a long wheel from counting as a rare roll.
+
+## Ruleset 9: every height
+
+`every-height` replaces `stature`. It holds every inch from 3′11″ to 20′0″ (194 options), all equally likely, and every character gets the whole wheel, humans included. `stature` has `until: 8`, so ruleset 8 characters replay unchanged. Because the range is even, about two thirds of new characters are taller than 9 feet.
+
+## Ruleset 10: longer Strength
+
+`might` replaces `strength` (which has `until: 9`, so earlier characters replay unchanged) and keeps its `power` slot. It has 19 equally likely tiers: Weak, Average, Above average, Street, Wall, Building, City, Mountain, Island, Country, Continent, Moon, Planetary, Star, Solar system, Galaxy, Multiversal, Hyperversal and Boundless. Every other wheel gives the same result for the same seed.
 
 ## Ruleset 4: Power and Power mastery
 

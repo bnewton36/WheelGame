@@ -10,7 +10,7 @@
 //   reuse:'@races'                  every identity in the catalog (a partner's or rival's race).
 // Wheels with `story` are ongoing storylines: they spin again until an option with `end` lands. Story flags
 // (option.sets/clears) are tags named "story:<flag>", so later events can require earlier ones.
-import {matches,effectiveWeight,weightedPick,random,formStatus,rate} from './engine.js';
+import {matches,slotWheel,effectiveWeight,weightedPick,random,formStatus,rate} from '../core/engine.js';
 
 export const JOURNEY_VERSION=1;
 export const MAX_JOURNEY_ROLLS=600;
@@ -94,7 +94,7 @@ function reuseOptions(catalog,s,def){
   }
   return out;
  }
- const w=catalog.wheels.find(w=>w.id===def.reuse);
+ const w=slotWheel(catalog,s,catalog.wheels.find(w=>w.id===def.reuse).slot);
  const current=w.options.find(o=>o.id===s.profile?.[w.slot]),floor=def.floor&&current?optionScore(current):-Infinity;
  return w.options.filter(o=>matches(o.requires,s)&&optionScore(o)>=floor).map(o=>{
   const delta=current?optionScore(o)-optionScore(current):optionScore(o);

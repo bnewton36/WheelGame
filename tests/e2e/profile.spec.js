@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile,mkdir} from 'node:fs/promises';
-import {generate} from '../src/engine.js';
+import {generate} from '../../src/core/engine.js';
 // Ruleset 2: the full character profile. ?spinScale speeds up the reference pacing for testing only.
 const catalog=JSON.parse(await readFile('data/catalog.json','utf8'));
 async function ready(page,{depth}={}){
@@ -14,11 +14,11 @@ async function spins(page,n){for(let i=0;i<n;i++){const count=await page.locator
 
 test('a full-profile character completes with origin, identity, attributes, combat and limitations',async({page})=>{
  test.setTimeout(150000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await ready(page);await expect(page.locator('#depth-select')).toHaveValue('7');
+ await ready(page);await expect(page.locator('#depth-select')).toHaveValue('10');
  await page.fill('#seed-input','profile-e2e');await page.click('#auto');
  await expect(page.locator('#spin')).toHaveText('Forge another',{timeout:140000});
  const character=await active(page);
- expect(character.selections.creation).toBe(7);expect(character.history.length).toBeGreaterThanOrEqual(30);
+ expect(character.selections.creation).toBe(10);expect(character.history.length).toBeGreaterThanOrEqual(30);
  expect(character.history.map(h=>`${h.wheelId}:${h.optionId}`)).toEqual(generate(catalog,{seed:'profile-e2e'}).history.map(h=>`${h.wheelId}:${h.optionId}`));
  const sheet=page.locator('.profile-sheet');await expect(sheet).toBeVisible();
  await expect(sheet.locator('.attribute-list li')).toHaveCount(12);
@@ -34,17 +34,17 @@ test('a full-profile character completes with origin, identity, attributes, comb
  expect(errors).toEqual([]);
 });
 
-test('seeded profile wheels match the engine, explain their gates and show shifted odds',async({page})=>{
+test('seeded profile wheels match the engine and explain their equal odds',async({page})=>{
  test.setTimeout(90000);
- // Find a seed whose homeland is a capital, so the Background wheel is shifted toward noble houses.
+ // A capital homeland used to favour noble houses; with equal odds the note must not claim that.
  const capitals=new Set(catalog.wheels.find(w=>w.id==='kingdom').options.filter(o=>o.tags.includes('capital-born')).map(o=>o.id));
  let seed='';for(let i=0;!seed;i++){const s=generate(catalog,{seed:`odds-${i}`});if(capitals.has(s.profile.kingdom))seed=`odds-${i}`;}
  await ready(page);await page.fill('#seed-input',seed);
- const expected=generate(catalog,{seed}).history,background=expected.findIndex(h=>h.wheelId==='background');
+ const expected=generate(catalog,{seed}).history,background=expected.findIndex(h=>h.wheelId==='backstory');
  await spins(page,background);
  await expect(page.locator('#wheel-title')).toHaveText('Background');
- await expect(page.locator('.eligibility-note')).toContainText('Your traits shift the odds');
- await expect(page.locator('.eligibility-note')).toContainText('makes Noble house 2× as likely');
+ await expect(page.locator('.eligibility-note')).toContainText('every background is equally likely');
+ await expect(page.locator('.eligibility-note')).not.toContainText('as likely;');
  await expect(page.locator('.roll-phases [aria-current]')).toHaveText('Origin');
  await expect(page.locator('.live-profile li')).toHaveCount(4);
  expect((await active(page)).history.map(h=>h.optionId)).toEqual(expected.slice(0,background).map(h=>h.optionId));
@@ -63,7 +63,20 @@ test('character depth is chosen before a run, persists and classic skips the pro
  await expect(page.locator('#depth-select')).toBeDisabled();
  await expect(page.locator('.roll-phases li')).toHaveText(['Origin','Training','Powers','Awakenings']);
  page.once('dialog',d=>d.accept());await page.click('#restart-run');
- await page.selectOption('#depth-select','7');await spins(page,4);
+ await page.selectOption('#depth-select','10');await spins(page,4);
  expect((await active(page)).history.map(h=>h.wheelId)).toEqual(['universe','identity','convergence','subrace']);
  await expect(page.locator('.roll-phases li')).toHaveText(['Origin','Identity','Powers','Awakenings','Limits']);
+});
+
+test('a new wheel announces itself, keeps playing into the next spin, and stays still with reduced motion',async({page})=>{
+ await ready(page);await expect(page.locator('.stage')).not.toHaveClass(/wheel-changed/);
+ const running=()=>page.evaluate(()=>document.getAnimations().filter(a=>a.animationName?.startsWith('wheel-')).length);
+ await spins(page,1);await expect(page.locator('#wheel-title')).toHaveText('Race & lineage');expect(await running()).toBe(0);
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.reload();await expect(page.locator('#spin')).toBeVisible();
+ await expect(page.locator('.stage')).not.toHaveClass(/wheel-changed/);// restoring a run is not a change
+ await page.click('#spin');await expect(page.locator('#wheel-title')).toHaveText('Affinity');
+ await expect(page.locator('.stage')).toHaveClass(/wheel-changed/);expect(await running()).toBeGreaterThan(0);
+ // Spinning straight away re-renders the forge: the entrance resumes part-way instead of restarting.
+ await page.waitForTimeout(150);await page.click('#spin');
+ expect(await page.locator('.stage').evaluate(el=>parseFloat(getComputedStyle(el).getPropertyValue('--change-delay')))).toBeLessThan(-100);
 });

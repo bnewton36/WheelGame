@@ -1,8 +1,8 @@
 // Content authoring for creation ruleset 2: the full character profile (origin details, identity,
 // physical and mental attributes, combat, passive/ultimate abilities and limitations).
-// scripts/build-catalog.mjs merges these wheels into data/catalog.json; the runtime never imports this file.
+// scripts/build/build-catalog.mjs merges these wheels into data/catalog.json; the runtime never imports this file.
 //
-// Balance contract (tested in tests/profile.test.js):
+// Balance contract (tested in tests/unit/profile.test.js):
 // - Every profile wheel draws from its own random stream ("profile"), so a seed gives the same results on
 //   the original wheels as before.
 // - Wheels that roll before transformations only change the new stats and grant profile tags that no original
@@ -17,7 +17,7 @@ const when=(rule,times)=>({when:rule,times});
 
 /** o(id, name, weight, {tags, bonus, requires, weightIf, range, description, appearance}) */
 const o=(id,name,weight,extra={})=>({id,name,weight,tags:extra.tags??[],bonus:extra.bonus??{},requires:extra.requires??{},
- ...(extra.weightIf?{weightIf:extra.weightIf}:{}),...(extra.range?{range:extra.range}:{}),description:extra.description??'',appearance:extra.appearance??''});
+ ...(extra.weightIf?{weightIf:extra.weightIf}:{}),...(extra.range?{range:extra.range}:{}),...(extra.odds?{odds:extra.odds}:{}),description:extra.description??'',appearance:extra.appearance??''});
 /** w(id, name, group, slot, options, {after, requires, late, note, unit}) */
 const w=(id,name,group,slot,options,extra={})=>({id,name,since:extra.since??2,...(extra.until?{until:extra.until}:{}),stream:'profile',group,slot,reactionCategory:group,
  requires:extra.requires??{},...(extra.late?{late:true}:{}),...(extra.unit?{unit:extra.unit}:{}),note:extra.note??'',after:extra.after,options});
@@ -25,9 +25,79 @@ const w=(id,name,group,slot,options,extra={})=>({id,name,since:extra.since??2,..
 // Attribute bands: six results from disastrous to off the charts. Deltas apply to the stat's starting value,
 // which is derived from the race's base stats (rules.derivedStats).
 const BAND=[['abysmal',8,-25],['low',20,-10],['average',37,0],['high',23,12],['peak',9,25],['beyond',3,40]];
-function band(id,name,stat,labels,{after,weightIf={},tags={},note}){
- return w(id,name,'attribute',stat,BAND.map(([key,weight,delta],i)=>o(key,labels[i],weight,{bonus:delta?{[stat]:delta}:{},tags:tags[key]??[],weightIf:weightIf[key]})),{after,note:note??`Every character rolls ${name.toLowerCase()}. It starts from the race's base stats; this roll moves it up or down.`});
+function band(id,name,stat,labels,{after,until,weightIf={},tags={},note}){
+ return w(id,name,'attribute',stat,BAND.map(([key,weight,delta],i)=>o(key,labels[i],weight,{bonus:delta?{[stat]:delta}:{},tags:tags[key]??[],weightIf:weightIf[key]})),{after,until,note:note??`Every character rolls ${name.toLowerCase()}. It starts from the race's base stats; this roll moves it up or down.`});
 }
+
+// ── Ruleset 8 spectrums ──────────────────────────────────────────────────────────────────────────────────────
+// Height, background, IQ and speed get longer wheels. Every eligible option has the same chance (EVEN in
+// build-catalog). odds only drives effects and reactions, never the roll: on these wheels a small slice is not
+// special by itself. ladder() uses the chance of rolling this tier or better, so only the top can read as rare.
+const ladder=rows=>rows.map(([id,name,stat,delta,description,tags],i)=>o(id,name,1,{bonus:delta?{[stat]:delta}:{},tags:tags??[],odds:(rows.length-i)/rows.length,description}));
+const COMMON={odds:1};
+// Exact heights in feet and inches; the stored value is centimetres.
+const heightOption=([ft,inch],extra={})=>{
+ const cm=Math.round((ft*12+inch)*2.54);
+ const build=cm<145?{tags:['short-stature'],bonus:{agility:8,endurance:-4}}:cm<163?{tags:['short-stature'],bonus:{agility:5}}:cm<181?{}:cm<197?{tags:['tall-stature'],bonus:{endurance:3}}
+  :cm<250?{tags:['towering'],bonus:{endurance:6,agility:-4}}:{tags:['colossal'],bonus:{endurance:12,agility:-10}};
+ return o(`ft-${ft}-${inch}`,`${ft}′${inch}″`,1,{...COMMON,...build,range:[cm,cm],...extra});
+};
+// Ruleset 8: 18 sample heights; humans stop at 9 feet.
+const heights=[[3,11],[4,3],[4,7],[4,11],[5,2],[5,5],[5,8],[5,11],[6,2],[6,5],[6,9],[7,2],[8,0],[9,0],[10,0],[12,0],[15,0],[20,0]].map(h=>heightOption(h,h[0]>=10?{requires:not(has('human'))}:{}));
+// Ruleset 9: every inch from 3′11″ (47) to 20′0″ (240), for every character.
+const everyHeight=Array.from({length:240-47+1},(_,i)=>heightOption([Math.floor((47+i)/12),(47+i)%12]));
+const intellect=ladder([
+ ['rock','Dumb as a rock','iq',-35,'The rock has a slight edge.',['dim']],
+ ['abysmal','Room temperature IQ','iq',-25,'And it is a cold room.',['dim']],
+ ['low','Below average IQ','iq',-10,'Gets there eventually.'],
+ ['average','Average IQ','iq',0,'Thinks like most people.'],
+ ['high','Sharp','iq',10,'Quick to notice, quick to learn.'],
+ ['peak','Genius','iq',18,'Solves what experts cannot.',['iq-genius']],
+ ['beyond','Generational genius','iq',26,'A mind that comes once in a generation.',['iq-genius']],
+ ['superhuman','Superhuman intellect','iq',34,'Past the limit of any mortal brain.',['iq-genius']],
+ ['planetary','Planetary mind','iq',42,'Out-thinks an entire civilization at once.',['iq-genius']],
+ ['universal','Universal intellect','iq',50,'Holds the workings of a universe in mind.',['iq-genius']],
+ ['outerversal','Outerversal IQ','iq',58,'Reasons from outside space, time and logic.',['iq-genius']],
+ ['omniscient','Omniscient','iq',65,'Already knows. Everything. Always.',['iq-genius']]
+]);
+const velocity=ladder([
+ ['slow','Slow','speed',-15,'Gets overtaken by a brisk walk.'],
+ ['normal','Normal','speed',0,'Moves like an ordinary person.'],
+ ['athletic','Athletic human','speed',7,'As fast as a trained sprinter.'],
+ ['subsonic','Subsonic','speed',14,'Beyond any human, still below the speed of sound.'],
+ ['transonic','Transonic','speed',20,'Right at the sound barrier.'],
+ ['supersonic','Supersonic','speed',26,'Leaves their own sound behind.'],
+ ['relativistic','Relativistic','speed',32,'A real fraction of light speed. Time bends around them.'],
+ ['light','Light speed','speed',38,'Moves exactly as fast as light.'],
+ ['ftl','FTL','speed',44,'Faster than light. Arrives before being seen.'],
+ ['infinite','Infinite speed','speed',50,'Crosses any distance in no time at all.'],
+ ['immeasurable','Immeasurable','speed',55,'Moves outside linear time; speed no longer applies.'],
+ ['omnipresent','Omnipresent','speed',60,'Already everywhere. Travel is unnecessary.'],
+ ['boundless','Boundless','speed',65,'Beyond every concept of motion and distance.']
+]);
+
+// Ruleset 10: strength is named by the largest thing one blow can destroy.
+const might=ladder([
+ ['weak','Weak','power',-15,'Struggles with a full bucket.'],
+ ['ordinary','Average','power',0,'As strong as an ordinary person.'],
+ ['above-average','Above average','power',5,'The one friends call on moving day.'],
+ ['street','Street level','power',9,'Wins any fight on the block.'],
+ ['wall','Wall level','power',13,'Punches straight through brick.'],
+ ['building','Building level','power',17,'Brings a building down with one blow.'],
+ ['city','City level','power',21,'One strike flattens a city.'],
+ ['mountain','Mountain level','power',25,'Splits mountains down the middle.'],
+ ['island','Island level','power',29,'Sinks islands.'],
+ ['country','Country level','power',33,'Wipes a country off the map.'],
+ ['continent','Continent level','power',37,'Breaks a continent apart.'],
+ ['moon','Moon level','power',41,'Shatters a moon.'],
+ ['planetary','Planetary','power',45,'Destroys a planet in one hit.'],
+ ['star','Star level','power',49,'Puts out stars by hand.'],
+ ['solar-system','Solar system level','power',52,'One blow clears an entire solar system.'],
+ ['galaxy','Galaxy level','power',55,'Tears galaxies apart.'],
+ ['multiversal','Multiversal','power',58,'Their punches land in every universe.'],
+ ['hyperversal','Hyperversal','power',62,'Entire multiverses break in their hands.'],
+ ['boundless','Boundless','power',65,'Beyond every concept of strength and size.']
+]);
 
 // Homelands are original places, grouped by the power system that is native to them.
 const homeland=(system,entries)=>entries.map(([id,name,weight,kind,description])=>o(id,name,weight,{tags:[kind],requires:has(system),description}));
@@ -83,7 +153,9 @@ export const profileWheels=[
   o('tall','Tall',26,{tags:['tall-stature'],range:[181,196],bonus:{endurance:3}}),
   o('towering','Towering',9,{tags:['towering'],range:[197,240],bonus:{endurance:6,agility:-4},weightIf:[when(anyTag('orc','golem','oni','longarm','longleg'),3)]}),
   o('colossal','Colossal',3,{tags:['colossal'],range:[250,1200],requires:not(has('human')),bonus:{endurance:12,agility:-10},weightIf:[when(anyTag('giant','ancient-giant'),25)]})
- ],{after:'age-span',unit:'cm',note:'Every character rolls a height band; some races run small or large.'}),
+ ],{until:7,after:'age-span',unit:'cm',note:'Every character rolls a height band; some races run small or large.'}),
+ w('stature','Height','origin','height',heights,{since:8,until:8,after:'height',unit:'cm',note:'Every character rolls a height from 3′11″ to 20 feet. Every height is equally likely; humans stop at 9 feet.'}),
+ w('every-height','Height','origin','height',everyHeight,{since:9,after:'stature',unit:'cm',note:'Every character rolls a height: any inch from 3′11″ to 20′0″, all equally likely.'}),
  w('background','Background','origin','background',[
   o('village','Village upbringing',20,{tags:['humble-roots'],bonus:{endurance:6},weightIf:[when(has('frontier-born'),1.4)]}),
   o('street','Street survivor',15,{tags:['street-born'],bonus:{reflexes:8,resistance:4},weightIf:[when(has('frontier-born'),1.6),when(has('capital-born'),1.3)]}),
@@ -95,14 +167,41 @@ export const profileWheels=[
   o('experiment','Escaped experiment',4,{tags:['experiment'],bonus:{endurance:8,resistance:-6}}),
   o('curse-born','Born under a curse',3,{tags:['curse-marked'],bonus:{resistance:-4}}),
   o('prophecy','Child of prophecy',2,{tags:['prophesied'],bonus:{wisdom:5}})
- ],{after:'height',note:'Every character rolls a background. Your homeland shifts the odds.'}),
+ ],{until:7,after:'every-height',note:'Every character rolls a background. Your homeland shifts the odds.'}),
+ w('backstory','Background','origin','background',[
+  o('village','Village upbringing',1,{...COMMON,tags:['humble-roots'],bonus:{endurance:6}}),
+  o('street','Street survivor',1,{...COMMON,tags:['street-born'],bonus:{reflexes:8,resistance:4}}),
+  o('scholar','Scholar\'s household',1,{...COMMON,tags:['scholarly'],bonus:{iq:10}}),
+  o('noble','Noble house',1,{...COMMON,tags:['highborn'],bonus:{wisdom:3}}),
+  o('soldier','Soldier\'s family',1,{...COMMON,tags:['military-family'],bonus:{battleIq:6}}),
+  o('orphan','Orphaned young',1,{...COMMON,tags:['orphan'],bonus:{resistance:8}}),
+  o('sea','Raised at sea',1,{...COMMON,tags:['seafarer'],bonus:{agility:5}}),
+  o('experiment','Escaped experiment',1,{...COMMON,tags:['experiment'],bonus:{endurance:8,resistance:-6}}),
+  o('curse-born','Born under a curse',1,{...COMMON,tags:['curse-marked'],bonus:{resistance:-4}}),
+  o('prophecy','Child of prophecy',1,{...COMMON,tags:['prophesied'],bonus:{wisdom:5}}),
+  o('temple','Temple-raised',1,{...COMMON,tags:['temple-raised'],bonus:{wisdom:6},description:'Grew up on chores, chants and silence.'}),
+  o('gladiator','Arena gladiator',1,{...COMMON,tags:['arena-raised'],bonus:{battleIq:5,endurance:3},description:'Learned to fight before learning to read.'}),
+  o('circus','Travelling circus',1,{...COMMON,tags:['circus-raised'],bonus:{agility:7},description:'A new town every week, a new trick every night.'}),
+  o('assassins','Raised by assassins',1,{...COMMON,tags:['assassin-raised'],bonus:{reflexes:6},description:'Hide and seek was graded.'}),
+  o('beasts','Raised by beasts',1,{...COMMON,tags:['beast-raised'],bonus:{reflexes:7,iq:-4},description:'The pack taught everything except table manners.'}),
+  o('fallen-noble','Fallen noble house',1,{...COMMON,tags:['highborn'],bonus:{resistance:5},description:'The name survived. The money did not.'}),
+  o('secret-heir','Secret royal heir',1,{...COMMON,tags:['highborn'],bonus:{wisdom:4},description:'Someone hid them for a reason.'}),
+  o('failed-hero','Failed chosen one',1,{...COMMON,tags:['failed-hero'],bonus:{resistance:7},description:'The prophecy came and went. They are still here.'}),
+  o('reincarnated','Reincarnated',1,{...COMMON,tags:['reincarnated'],bonus:{wisdom:8},description:'Remembers a life in a completely different world.'}),
+  o('prison','Born in a prison',1,{...COMMON,tags:['prison-born'],bonus:{endurance:4,resistance:5},description:'Freedom was a story the older inmates told.'}),
+  o('prodigy','Child prodigy',1,{...COMMON,tags:['childhood-prodigy'],bonus:{iq:8},description:'Peaked early, or so everyone keeps saying.'}),
+  o('villain-child','Child of a villain',1,{...COMMON,tags:['villain-born'],bonus:{battleIq:5},description:'The family name still empties a room.'}),
+  o('forgotten-god','Raised by a forgotten god',1,{...COMMON,tags:['god-raised'],bonus:{wisdom:8,resistance:3},description:'Their guardian had no worshippers left, only time.'}),
+  o('amnesia','No memory of it',1,{...COMMON,tags:['amnesiac'],bonus:{resistance:4},description:'Woke up one day with a name and nothing else.'})
+ ],{since:8,after:'background',note:'Every character rolls a background, and every background is equally likely.'}),
 
  // ── Attributes (strength, speed, durability and potential are the original stats) ─────────────────────────────
  band('endurance','Endurance','endurance',['Gassed in a minute','Below average stamina','Average stamina','Tireless','Iron lungs','Never tires'],{after:'aptitude',weightIf:{high:[when(has('humble-roots'),1.5)],peak:[when(has('humble-roots'),1.5)],abysmal:[when(has('elder'),2)]}}),
  band('agility','Agility','agility',['Clumsy','Stiff','Nimble enough','Acrobatic','Fluid','Untouchable'],{after:'endurance',weightIf:{abysmal:[when(has('elder'),2.5),when(has('colossal'),2)],peak:[when(has('young-adult'),1.5),when(has('short-stature'),1.5)],beyond:[when(has('young-adult'),1.5)]}}),
  band('reflexes','Reflexes','reflexes',['Slow on the draw','A beat behind','Normal reflexes','Quick','Lightning reflexes','Reacts before the attack'],{after:'agility',weightIf:{high:[when(has('street-born'),1.5)],peak:[when(has('street-born'),1.5)]}}),
- band('iq','IQ','iq',['Room temperature IQ','Below average IQ','Average IQ','Sharp','Genius','Generational genius'],{after:'reflexes',tags:{abysmal:['dim'],peak:['iq-genius'],beyond:['iq-genius']},weightIf:{high:[when(has('scholarly'),1.6)],peak:[when(has('scholarly'),2)],beyond:[when(has('scholarly'),2)]}}),
- band('battle-iq','Battle IQ','battleIq',['Zero battle IQ','Reckless','Competent fighter','Tactician','Battle genius','Sees ten moves ahead'],{after:'iq',tags:{abysmal:['zero-battle-iq'],peak:['battle-genius'],beyond:['battle-genius']},weightIf:{high:[when(anyTag('seasoned','elder','military-family'),1.5)],peak:[when(anyTag('seasoned','elder','military-family'),1.8)],abysmal:[when(has('young-adult'),1.4)]}}),
+ band('iq','IQ','iq',['Room temperature IQ','Below average IQ','Average IQ','Sharp','Genius','Generational genius'],{until:7,after:'reflexes',tags:{abysmal:['dim'],peak:['iq-genius'],beyond:['iq-genius']},weightIf:{high:[when(has('scholarly'),1.6)],peak:[when(has('scholarly'),2)],beyond:[when(has('scholarly'),2)]}}),
+ w('intellect','IQ','attribute','iq',intellect,{since:8,after:'iq',note:'Every character rolls an IQ from dumb as a rock to omniscient. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.'}),
+ band('battle-iq','Battle IQ','battleIq',['Zero battle IQ','Reckless','Competent fighter','Tactician','Battle genius','Sees ten moves ahead'],{after:'intellect',tags:{abysmal:['zero-battle-iq'],peak:['battle-genius'],beyond:['battle-genius']},weightIf:{high:[when(anyTag('seasoned','elder','military-family'),1.5)],peak:[when(anyTag('seasoned','elder','military-family'),1.8)],abysmal:[when(has('young-adult'),1.4)]}}),
  band('wisdom','Wisdom','wisdom',['Naive','Impulsive','Grounded','Insightful','Sage-like','Ancient wisdom'],{after:'battle-iq',weightIf:{peak:[when(anyTag('elder','ancient-age'),2.5)],beyond:[when(anyTag('elder','ancient-age'),4)],abysmal:[when(has('young-adult'),1.5)]}}),
  band('mental-resistance','Mental resistance','resistance',['Fragile psyche','Easily rattled','Steady','Strong-willed','Iron mind','Unbreakable mind'],{after:'wisdom',tags:{abysmal:['fragile-mind'],peak:['iron-mind'],beyond:['iron-mind']},weightIf:{high:[when(anyTag('orphan','street-born'),1.4)],peak:[when(anyTag('orphan','prophesied'),1.6)]}}),
 
@@ -301,7 +400,7 @@ export const STAT_LABELS={power:'Strength',speed:'Speed',durability:'Durability'
 // Readable names for profile tags that several options share (used when explaining gates and odds).
 export const TAG_LABELS={'align-good':'a good alignment','align-evil':'an evil alignment','align-lawful':'a lawful alignment','align-chaotic':'a chaotic alignment','align-neutral':'a neutral alignment',
  armed:'an armed fighting style',unarmed:'an unarmed fighting style','iq-genius':'genius IQ','battle-genius':'battle genius','iron-mind':'an iron mind','weapon-master':'weapon mastery',
- 'short-lived':'a shortened life','capital-born':'a capital homeland','frontier-born':'a frontier homeland','sanctum-born':'a sanctum homeland','port-born':'a port homeland',dim:'room-temperature IQ',
+ 'short-lived':'a shortened life','capital-born':'a capital homeland','frontier-born':'a frontier homeland','sanctum-born':'a sanctum homeland','port-born':'a port homeland',dim:'a very low IQ',
  'zero-battle-iq':'zero battle IQ','fragile-mind':'a fragile psyche'};
 
 // ── Ruleset 3 ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -313,8 +412,12 @@ const combatBand=(id,name,slot,labels)=>({id,name,since:3,stream:'extra',group:'
  note:`Every character rolls ${name.toLowerCase()}. It starts from the race's base stats; this roll moves it up or down.`,
  options:BAND.map(([key,weight],i)=>o(key,labels[i],weight,{bonus:BONUS[i]?{[slot]:BONUS[i]}:{}}))});
 export const combatWheels=[
- combatBand('strength','Strength','power',['Struggles with a full bucket','Below average strength','Average strength','Breaks stone','Levels buildings','Cracks mountains']),
- combatBand('speed','Speed','speed',['Painfully slow','Below average speed','Average speed','Faster than the eye','Breaks the sound barrier','Outruns lightning']),
+ {...combatBand('strength','Strength','power',['Struggles with a full bucket','Below average strength','Average strength','Breaks stone','Levels buildings','Cracks mountains']),until:9},
+ {id:'might',name:'Strength',since:10,stream:'extra',group:'attribute',slot:'power',reactionCategory:'attribute',requires:{},late:true,
+  note:'Every character rolls a strength from weak to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.',options:might},
+ {...combatBand('speed','Speed','speed',['Painfully slow','Below average speed','Average speed','Faster than the eye','Breaks the sound barrier','Outruns lightning']),until:7},
+ {id:'velocity',name:'Speed',since:8,stream:'extra',group:'attribute',slot:'speed',reactionCategory:'attribute',requires:{},late:true,
+  note:'Every character rolls a speed from slow to boundless. Every tier is equally likely. It starts from the race’s base stats; this roll moves it up or down.',options:velocity},
  combatBand('fighting-skill','Fighting skills','skill',['Can’t throw a punch','Sloppy','Capable','Skilled','Elite','Legendary']),
  {id:'unarmed-weapon',name:'Weapon',since:3,stream:'extra',group:'combat',slot:'sidearm',reactionCategory:'combat',requires:not(has('armed')),late:true,
   note:'Characters who carry no weapon roll how they fight without one.',

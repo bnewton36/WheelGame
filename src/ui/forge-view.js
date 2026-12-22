@@ -1,4 +1,4 @@
-import {activeForms,rate,formatOdds,matches,profileSummary} from './engine.js';
+import {activeForms,isEven,rate,formatOdds,matches,profileSummary} from '../core/engine.js';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const title=value=>value.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase());
@@ -34,7 +34,7 @@ export function eligibilityNote(catalog,state,wheel){
  ];
  if(wheel.since>1){
   if(wheel.gift)return wheel.note;
-  const gates=describe(wheel.requires),shifts=wheel.options.flatMap(o=>(o.weightIf??[]).filter(x=>matches(x.when,state)).map(x=>`${describe(x.when).join(' + ')} makes ${o.name} ${x.times}× as likely`));
+  const gates=describe(wheel.requires),shifts=isEven(wheel,state)?[]:wheel.options.flatMap(o=>(o.weightIf??[]).filter(x=>matches(x.when,state)).map(x=>`${describe(x.when).join(' + ')} makes ${o.name} ${x.times}× as likely`));
   const base=gates.length?`Available because: ${gates.join(' · ')}.`:wheel.note||'Every character rolls this.';
   return shifts.length?`${base} Your traits shift the odds: ${shifts.slice(0,3).join('; ')}${shifts.length>3?`; and ${shifts.length-3} more`:''}.`:base;
  }
@@ -63,9 +63,9 @@ export function completedDossier(catalog,state,{portraitUrl,portraitEnabled,port
    </div>
    ${profile.size?profileSheet(catalog,state,profile,rating):''}
   </div>
-  <aside class="character-art">${state.portrait?`<div class="portrait"><img src="${esc(portraitUrl)}" alt="AI portrait of this rolled character"><span class="portrait-label">Generated character portrait</span></div>`:''}
-   <div class="portrait-workspace"><h3>Character portrait</h3><p>${state.portrait?'Generated from this character’s anatomy, powers and equipment.':'Create an original portrait from this character’s rolled traits and equipment.'}</p>
-    <div class="dossier-buttons"><button id="portrait-button" class="${portraitEnabled?'primary':'secondary'}" ${!portraitEnabled||portraitBusy?'disabled':''} aria-describedby="portrait-service">${portraitBusy?'Generating portrait…':!portraitEnabled?'AI portraits unavailable':state.portrait?'Load generated portrait':'Generate AI portrait'}</button><button id="prompt-button" class="secondary">Copy portrait prompt</button></div>
+  <aside class="character-art">${state.portrait?`<div class="portrait"><img src="${esc(portraitUrl)}" alt="Portrait of this rolled character"></div>`:''}
+   <div class="portrait-workspace"><h3>Character portrait</h3><p>${state.portrait?'Drawn from this character’s anatomy, powers and equipment.':'Create an original portrait from this character’s rolled traits and equipment.'}</p>
+    <div class="dossier-buttons"><button id="portrait-button" class="${portraitEnabled?'primary':'secondary'}" ${!portraitEnabled||portraitBusy?'disabled':''} aria-describedby="portrait-service">${portraitBusy?'Drawing portrait…':!portraitEnabled?'Portraits unavailable':state.portrait?'Load portrait':'Draw portrait'}</button><button id="prompt-button" class="secondary">Copy portrait prompt</button></div>
     <p id="portrait-service">${portraitEnabled?'Uses the configured image service; API charges may apply.':'An image service is not connected. You can still copy the complete character prompt.'}</p>
     ${!portraitEnabled?'<details class="portrait-setup"><summary>How to enable portraits</summary><p>Set OPENAI_API_KEY in the local server environment and restart the server. Your saved characters will stay available.</p></details>':''}
     <p id="portrait-error" class="error" role="alert" ${portraitError?'':'hidden'}>${esc(portraitError)}</p>

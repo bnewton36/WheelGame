@@ -1,4 +1,5 @@
 // Markup for the life journey: the live "life so far" panel and the final legacy card. No game logic.
+import {slotOption} from '../core/engine.js';
 import {lifeSummary} from './journey.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const signed=n=>n>0?`+${n}`:String(n);
@@ -33,12 +34,12 @@ const change=(now,start)=>now!==start?` <span class="legacy-change ${now>start?'
 export function legacyCard(catalog,state,life,{portraitUrl}){
  const s=lifeSummary(catalog,life),race=catalog.races.find(r=>r.id===life.raceId);
  // Current slots: the journey can replace a profile result (Study re-rolls IQ), so read the live profile, not the creation history.
- const value=slot=>catalog.wheels.find(w=>w.slot===slot)?.options.find(o=>o.id===life.profile?.[slot])?.name;
+ const value=slot=>slotOption(catalog,life,slot)?.name;
  const stat=k=>Math.round(s.rating.stats[k]??0),startStat=k=>Math.round(s.startRating.stats[k]??0);
  const ending=s.ended==='fallen'?`Fell after ${s.deeds} deed${s.deeds===1?'':'s'}`:`Retired after ${s.deeds} deed${s.deeds===1?'':'s'}`;
  const fighting=[value('skill'),value('fightingStyle'),value('mastery')].filter(Boolean).join(' · ');
- const art=state.portrait?`<img src="${esc(portraitUrl)}" alt="AI portrait of ${esc(state.name)}"><span class="legacy-art-label">Generated portrait</span>`
-  :`<img src="/public/rift-wanderer.png" alt="Original guide artwork, not this character"><span class="legacy-art-label">Guide art · not this character. Generate a portrait below.</span>`;
+ const art=state.portrait?`<img src="${esc(portraitUrl)}" alt="Portrait of ${esc(state.name)}">`
+  :`<img src="/public/images/rift-wanderer.png" alt="Original guide artwork, not this character"><span class="legacy-art-label">Guide art · not this character. Generate a portrait below.</span>`;
  const items=(title,entries,format=i=>`<strong>${esc(i.name)}</strong>${i.detail?`<span>${esc(i.detail)}</span>`:''}`)=>entries.length?`<section><h3>${title} <span>${entries.length}</span></h3><ul class="earned-list">${entries.map(i=>`<li><div>${format(i)}</div></li>`).join('')}</ul></section>`:'';
  return `<section class="legacy" aria-labelledby="legacy-heading">
   <div class="legacy-card ${s.ended==='fallen'?'fallen':''}">

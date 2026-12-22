@@ -21,7 +21,8 @@ export function seededRandom(seed) {
 /** Independent seeded streams: the original wheels use "main"; ruleset 2 profile wheels use their own stream. */
 export function seededStreams(seed) {return {main:seededRandom(seed),profile:seededRandom(`${seed}\u0000profile`),extra:seededRandom(`${seed}\u0000extra`),magnitude:seededRandom(`${seed}\u0000magnitude`),gifts:seededRandom(`${seed}\u0000gifts`)};}
 const sourceFor=(rng,wheel)=>typeof rng==='function'?rng:(rng[wheel.stream]??rng.main);
-export const CREATION=7;
+export const CREATION=10;
+const RULESETS=[1,2,3,4,5,6,7,8,9,10];
 const BASE_STATS=['power','speed','durability','control','skill','will','potential'];
 const creationOf=state=>state.selections?.creation??1;
 export function random() {const n=new Uint32Array(1);globalThis.crypto.getRandomValues(n);return n[0]/4294967296;}
@@ -37,9 +38,13 @@ export function weightedPick(options,rng=random) {
 // 3 = profile plus strength, speed, fighting skill and a weapon answer for everyone,
 // 4 = also Power and Power mastery, separate from abilities and physical stats,
 // 5 = also additional abilities: eligibility, count and ability type,
-// 6 = Age runs from young adult to older than the galaxy.
+// 6 = Age runs from young adult to older than the galaxy,
+// 7 = feature wheels give every eligible option the same chance,
+// 8 = longer Height, Background, IQ and Speed wheels,
+// 9 = the Height wheel holds every inch from 3′11″ to 20′0″,
+// 10 = longer Strength wheel, from Weak to Boundless.
 export function createCharacter(catalog,{universe='',race='',seed='',creation=1}={}) {
-  if(![1,2,3,4,5,6,7].includes(creation))throw new Error('Unknown creation ruleset');
+  if(!RULESETS.includes(creation))throw new Error('Unknown creation ruleset');
   if(universe&&!catalog.universes.some(u=>u.id===universe))throw new Error('Unknown universe');
   const pinned=race&&catalog.races.find(r=>r.id===race);
   if(race&&!pinned)throw new Error('Unknown identity');
@@ -80,7 +85,7 @@ export function nextWheel(catalog,state) {
   const open=w=>{
     if(done.has(w.id)||(w.since??1)>creation||(w.until??Infinity)<creation||!matches(w.requires,safe))return null;
     // Ruleset 7 even wheels give every eligible option the same chance (no race or build weighting).
-    const even=w.even&&creation>=7,options=w.options.filter(o=>matches(o.requires,safe)).map(even?o=>({...o,weight:1}):o=>o.weightIf?{...o,weight:effectiveWeight(o,safe)}:o);
+    const even=isEven(w,state),options=w.options.filter(o=>matches(o.requires,safe)).map(even?o=>({...o,weight:1}):o=>o.weightIf?{...o,weight:effectiveWeight(o,safe)}:o);
     return options.length?{...w,options}:null;
   };
   for(const w of catalog.wheels){if(w.late)continue;const wheel=open(w);if(wheel)return wheel;}
@@ -95,6 +100,17 @@ export function nextWheel(catalog,state) {
   for(const w of catalog.wheels){if(!w.late)continue;const wheel=open(w);if(wheel)return wheel;}
   return null;
 }
+/** The wheel that fills a profile slot in this character's ruleset (a later ruleset can replace a slot's wheel). */
+export function slotWheel(catalog,state,slot) {
+  const creation=creationOf(state),wheels=catalog.wheels.filter(w=>w.slot===slot);
+  return wheels.find(w=>(w.since??1)<=creation&&(w.until??Infinity)>=creation)??wheels[0];
+}
+/** The option currently held in a profile slot, including journey re-rolls. */
+export function slotOption(catalog,state,slot) {
+  return slotWheel(catalog,state,slot)?.options.find(o=>o.id===state.profile?.[slot]);
+}
+/** Whether this wheel ignores weightIf for this character and gives every eligible option the same chance. */
+export const isEven=(wheel,state)=>!!wheel.even&&creationOf(state)>=7;
 /** An option's weight after its weightIf multipliers (each applies while its rule holds). */
 export function effectiveWeight(option,state) {
   return (option.weightIf??[]).reduce((weight,shift)=>matches(shift.when,state)?weight*shift.times:weight,option.weight);
@@ -246,7 +262,7 @@ export function validateCatalog(c) {
   const slots=new Map();
   for(const w of c.wheels){
     unique(w.options,`option in ${w.id}`);rule(w.requires);if(!w.options.length)errors.push(`Empty wheel ${w.id}`);
-    if(w.since!==undefined&&![1,2,3,4,5,6,7].includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
+    if(w.since!==undefined&&!RULESETS.includes(w.since))errors.push(`Unknown ruleset: ${w.id}`);
     if(w.slot!==undefined){const earlier=slots.get(w.slot);if(!/^[a-zA-Z]+$/.test(w.slot)||(earlier&&!(earlier.until<w.since)))errors.push(`Invalid or repeated profile slot: ${w.id}`);slots.set(w.slot,w);if(!(w.since>1))errors.push(`Profile wheels belong to ruleset 2: ${w.id}`);}
     for(const o of w.options){
       if(!(o.weight>0))errors.push(`Invalid weight: ${o.id}`);rule(o.requires);
